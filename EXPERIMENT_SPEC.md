@@ -1594,3 +1594,13 @@ prompt's MRR; grounded ensembles against item-KNN (paired sign-flip, as in
 v20); the hybrid test; the all-tied answer rate; and, descriptively, the same
 quantities next to Qwen 3B grounded on the same sessions. A Llama
 Experiment 1 run would complete the v20 primary comparisons.
+
+### Added the same day, before any Llama result: Experiment 1 on Llama
+
+The Llama title-only runs (`--experiment strategy`, the eight Experiment 1
+prompts with `context_title_v1`) are added so the v20 primary comparisons can
+be computed for Llama with `scripts/compare_grounding.py`, unchanged: Film
+and TV at 600 sessions per level, Games at 500/300, as for Qwen 3B. Each
+prompt's candidate order equals its order in the grounded run (the grounded
+run keys its shuffle to `context_title_v1`). Pushed as GPU slots free up:
+Film/TV first, then Games.
