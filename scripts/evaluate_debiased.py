@@ -38,6 +38,7 @@ from scipy.stats import kendalltau
 
 from llm_session_reco.baselines import load_item_popularity
 from llm_session_reco.debiasing import (
+    CALIBRATION_PROTOCOL,
     MemberAnswer,
     calibrated_scores,
     fit_slot_priors,
@@ -228,6 +229,7 @@ def evaluate(
 
     pool_type = pools[0]["pool_type"]
     summary = {
+        "calibration_protocol": CALIBRATION_PROTOCOL,
         "pool_type": pool_type,
         "members": members,
         "excluded_members": excluded,

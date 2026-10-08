@@ -7,7 +7,7 @@ implemented so they can be compared directly:
 
 - ``aggregate_naive_mean``: a plain self-consistency baseline (unweighted
   average).
-- ``compute_reliability_weights`` + ``aggregate_reliability_weighted``
+- ``compute_score_reliability_weights`` + ``aggregate_reliability_weighted``
   (Reliability-Weighted Rank Aggregation, RWRA): members are weighted, per
   trial, by how much they agree with the rest of the ensemble, so a variant
   that produced an outlier ranking for this specific session is downweighted
@@ -30,7 +30,9 @@ import math
 from collections.abc import Sequence
 from dataclasses import dataclass
 
-from .stability import kendall_tau, pairwise_agreement
+from .stability import kendall_tau, pairwise_agreement, score_kendall_tau
+
+RWRA_PROTOCOL = "aligned_score_tau_b_v2"
 
 
 @dataclass(frozen=True)
@@ -90,7 +92,7 @@ def aggregate_naive_mean(
 def compute_reliability_weights(
     member_rankings: Sequence[Sequence[int]],
 ) -> tuple[float, ...]:
-    """Per-trial weight for each member based on agreement with the ensemble.
+    """Legacy strict-ranking weights, retained for historical reproduction.
 
     Each member's weight is its mean Kendall's tau against every other
     member, shifted from [-1, 1] into [0, 2] so a member that disagrees with
@@ -118,6 +120,42 @@ def compute_reliability_weights(
     if total <= 0:
         return tuple(1.0 / n for _ in range(n))
     return tuple(score / total for score in raw_scores)
+
+
+def _score_reliability(member_scores: Sequence[Sequence[float]]) -> tuple[tuple[float, ...], float | None]:
+    """Return weights and mean agreement from one shared tau-b calculation."""
+    n = len(member_scores)
+    if not n:
+        raise ValueError("member_scores cannot be empty")
+    length = len(member_scores[0])
+    if any(len(scores) != length for scores in member_scores):
+        raise ValueError("all members must score the same number of candidate positions")
+    if any(not math.isfinite(value) for scores in member_scores for value in scores):
+        raise ValueError("scores must be finite")
+    if n == 1:
+        return (1.0,), None
+    sums = [0.0] * n
+    pair_sum = 0.0
+    for i in range(n):
+        for j in range(i + 1, n):
+            tau = score_kendall_tau(member_scores[i], member_scores[j])
+            sums[i] += tau
+            sums[j] += tau
+            pair_sum += tau
+    raw = [max(0.0, 1.0 + value / (n - 1)) for value in sums]
+    total = sum(raw)
+    weights = tuple(value / total for value in raw) if total > 0 else (1.0 / n,) * n
+    return weights, pair_sum / (n * (n - 1) / 2)
+
+
+def compute_score_reliability_weights(member_scores: Sequence[Sequence[float]]) -> tuple[float, ...]:
+    """Agreement weights from aligned scores, with ties preserved.
+
+    Constant members contribute zero pairwise agreement. If all members are
+    constant or the shifted weights sum to zero, weights are uniform. Inputs
+    must use the same item order; a common permutation leaves weights unchanged.
+    """
+    return _score_reliability(member_scores)[0]
 
 
 def aggregate_reliability_weighted(
@@ -305,9 +343,11 @@ def combine_ensemble(
     ]
 
     naive_scores = aggregate_naive_mean(member_position_scores)
-    weights = compute_reliability_weights(member_rankings)
+    weights, score_agreement = _score_reliability(member_position_scores)
     rwra_scores = aggregate_reliability_weighted(member_position_scores, weights)
     drift = pairwise_agreement(member_rankings)
+    # Jaccard still uses deterministic top-k tie breaking; Kendall preserves ties.
+    drift["mean_kendall_tau"] = score_agreement
 
     long_tail_result: AggregatedRanking | None = None
     long_tail_beta: float | None = None

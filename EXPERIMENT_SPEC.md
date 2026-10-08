@@ -1516,3 +1516,81 @@ own family).
   already uses the titles better. Neither model reaches item-KNN; only the
   7B model adds anything measurable on top of the non-LLM rankers, and only
   in two Film cells.
+
+## Addendum v22: Tie-preserving aggregation and flat-answer calibration
+
+Recorded 2026-10-08 after inspection of the existing results. This is an
+exploratory correctness and sensitivity analysis, not a preregistration or an
+untouched confirmatory evaluation. The original trial and result files are
+retained unchanged.
+
+Two implementation corrections apply to future runs and reevaluations:
+
+1. RWRA calculates Kendall tau-b on candidate-aligned score vectors, preserving
+   ties. Constant vectors contribute zero pairwise agreement; a zero total of
+   shifted weights falls back to uniform weights. New trials record
+   `rwra_protocol=aligned_score_tau_b_v2`. The old strict-permutation weighting
+   helper remains explicitly marked legacy for historical reproduction.
+2. Slot calibration leaves constant answers at zero, preventing unequal slot
+   corrections from manufacturing an item preference. Nonconstant answers and
+   validation fitting retain their previous behavior. New evaluation summaries
+   record `calibration_protocol=flat_safe_slot_v2`. Recorded RWRA vectors remain
+   historical unless explicitly recomputed.
+
+The CPU-only script `scripts/explore_aggregation.py` compares nine combiners
+and a rebuilt item-KNN reference on 36 saved model/domain/level/context cells:
+Qwen2.5 3B and 7B, Games/Film/TV, L1-L3, title-only and grounded. Complete test
+histories are identical across methods within each cell. Slot priors and
+partial-correction selection use validation only. RRF uses k=60 and midranks
+for ties; partial correction uses the flat safeguard and a fixed five-point
+lambda grid. No new inference is performed.
+
+Equal-cell macro MRR: historical debiased 0.356521, flat-safe debiased 0.356247,
+validation-selected partial correction 0.355485, historical RWRA 0.348851,
+corrected RWRA 0.347639, naive mean 0.346675, raw RRF 0.342225,
+historical-corrected-score RRF 0.334432, and item-KNN 0.485486.
+
+No tested alternative combiner improves over historical debiasing
+significantly in any cell at unadjusted p<0.05. This is evidence about these
+methods on these saved outputs, not proof that aggregation cannot improve
+accuracy. The flat safeguard has one negative raw-p comparison (3B TV L2,
+title), which is not significant after the within-cell Holm correction.
+Correctness takes priority over retaining the historical macro advantage.
+
+Results, confidence intervals, input fingerprints and raw/within-cell/study
+Holm p-values are in `results/exploratory_aggregation_2026-10-08/`.
+The macro means are descriptive: users and conditions overlap. Original
+temporal-exposure, sampled-pool and strategy/order limitations remain, and no
+claim of publication readiness is made by this addendum.
+
+## Addendum v23: Experiment 3 on Llama 3.2 3B (second model family)
+
+Recorded 2026-10-08, before any Llama run. A replication of the Addendum v20
+design on a second model family, to test whether the Qwen findings are
+specific to Qwen. The protocol is unchanged (static leave-one-out pools,
+same sessions and candidates as the Qwen 3B runs); the design issues noted in
+the 2026-10-08 review (temporal exposure, prompt/order confounding in Exp1
+and Exp2b) are not addressed here and remain for a later redesigned protocol.
+
+### Runs
+
+- Model `llama3.2:3b` via Ollama, digest `a80c4f17acd5` (pinned in
+  `kaggle/pilot_job.py`); temperature 0, top-p 1, same JSON score schema and
+  parser. RWRA uses the Addendum v22 tie-preserving weights
+  (`rwra_protocol=aligned_score_tau_b_v2`).
+- Experiment 3 only (`--experiment grounded`): Film and TV at 600 sessions
+  per level, Games at 500 (L2) and 300 (L1, L3) -- the Qwen 3B sizes, so
+  every session matches a Qwen 3B session. Candidate order per (session,
+  prompt) is keyed to the title context, as in v20.
+- Kernels have their own names (`llm-reco-llama32-3b-...`), never a Qwen
+  kernel's.
+
+### Analysis
+
+Without a Llama title-only (Experiment 1) run, the v20 grounded-vs-title
+comparisons cannot be computed for Llama. Reported from these runs alone:
+grounded RWRA, debiased and naive MRR; prompt agreement (tau-b); each
+prompt's MRR; grounded ensembles against item-KNN (paired sign-flip, as in
+v20); the hybrid test; the all-tied answer rate; and, descriptively, the same
+quantities next to Qwen 3B grounded on the same sessions. A Llama
+Experiment 1 run would complete the v20 primary comparisons.

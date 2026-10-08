@@ -42,3 +42,13 @@ def test_grounded_experiment_reuses_title_orders(tmp_path):
     script = (tmp_path / "run_pilot.py").read_text(encoding="utf-8")
     assert "EXPERIMENT = 'grounded'" in script
     assert '"--shuffle-key-context", "context_title_v1"' in script
+
+
+def test_other_model_family_never_reuses_a_qwen_kernel_slug(tmp_path):
+    args = ("--experiment", "strategy", "--domains", "amazon_film,amazon_tv",
+            "--pools", "random,popularity_matched,attribute_matched", "--conditions", "shuffled")
+    qwen = _metadata(tmp_path, *args)
+    llama = _metadata(tmp_path, *args, "--model", "llama3.2:3b")
+    assert llama["id"] != qwen["id"]
+    assert "llama32-3b" in llama["id"]
+    assert len(llama["title"]) <= 50

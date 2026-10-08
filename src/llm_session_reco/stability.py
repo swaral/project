@@ -1,15 +1,33 @@
 """Ranking-agreement metrics used to quantify prompt/context drift.
 
-These functions operate on candidate *positions* (1..N, as presented to the
-LLM) or *item IDs*, not on arbitrary values, so every ranking passed in must
-be a permutation of the same underlying set.
+The ranking functions take permutations of the same item set. The separate
+score_kendall_tau function takes numeric scores aligned to the same items
+and preserves ties.
 """
 
 from __future__ import annotations
 
 from collections.abc import Sequence
 
+import math
+
 from scipy.stats import kendalltau
+
+
+def score_kendall_tau(scores_a: Sequence[float], scores_b: Sequence[float]) -> float:
+    """Tau-b of scores aligned to the same items, preserving score ties.
+
+    Undefined agreement (constant vectors or fewer than two items) contributes
+    zero, not an arbitrary ranking inferred from item storage order.
+    """
+    if len(scores_a) != len(scores_b):
+        raise ValueError("score vectors must have the same length")
+    if any(not math.isfinite(value) for values in (scores_a, scores_b) for value in values):
+        raise ValueError("scores must be finite")
+    if len(scores_a) < 2 or len(set(scores_a)) < 2 or len(set(scores_b)) < 2:
+        return 0.0
+    tau = kendalltau(scores_a, scores_b, variant="b").statistic
+    return 0.0 if math.isnan(tau) else float(tau)
 
 
 def kendall_tau(rank_a: Sequence[int], rank_b: Sequence[int]) -> float:

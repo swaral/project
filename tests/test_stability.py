@@ -1,6 +1,15 @@
 import pytest
 
-from llm_session_reco.stability import jaccard_at_k, kendall_tau, pairwise_agreement
+from llm_session_reco.stability import jaccard_at_k, kendall_tau, pairwise_agreement, score_kendall_tau
+
+
+def test_score_tau_preserves_ties_and_handles_undefined_agreement():
+    assert score_kendall_tau([1, 1, 0], [9, 9, 2]) == pytest.approx(1.0)
+    assert score_kendall_tau([1, 1, 0], [2, 2, 9]) == pytest.approx(-1.0)
+    assert score_kendall_tau([0, 0, 0], [1, 2, 3]) == 0.0
+    assert score_kendall_tau([], []) == 0.0
+    with pytest.raises(ValueError, match='same length'):
+        score_kendall_tau([1], [1, 2])
 
 
 def test_identical_rankings_have_tau_one():

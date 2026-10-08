@@ -5,6 +5,7 @@ from __future__ import annotations
 import random
 
 import numpy as np
+import pytest
 
 from llm_session_reco.debiasing import (
     MemberAnswer,
@@ -33,6 +34,16 @@ def test_zscore_handles_constant_answers():
     assert zscore({1: 3.0, 2: 3.0}) == {1: 0.0, 2: 0.0}
     z = zscore({1: 1.0, 2: 3.0})
     assert z[2] > 0 > z[1]
+
+
+@pytest.mark.parametrize('constant', [0.0, 50.0, 100.0])
+def test_slot_calibration_cannot_manufacture_preference_from_constant_answer(constant):
+    answer = MemberAnswer('m', {10: constant, 20: constant, 30: constant}, {10: 2, 20: 0, 30: 1})
+    corrected = calibrated_scores(answer, {'m': {0: 0.8, 1: -0.5, 2: -0.3}})
+    assert corrected == {10: 0.0, 20: 0.0, 30: 0.0}
+    metrics = tie_aware_metrics(corrected, 20)
+    assert metrics['HR@1'] == pytest.approx(1 / 3)
+    assert metrics['RR'] == pytest.approx((1 + 1 / 2 + 1 / 3) / 3)
 
 
 def test_calibration_removes_a_learned_slot_preference():

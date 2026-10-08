@@ -40,6 +40,7 @@ if str(_PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(_PROJECT_ROOT))
 
 from llm_session_reco.debiasing import (  # noqa: E402
+    CALIBRATION_PROTOCOL,
     MemberAnswer,
     calibrated_scores,
     fit_slot_priors,
@@ -174,6 +175,7 @@ def evaluate(title_trials: list[dict], grounded_trials: list[dict], pools: list[
     return {
         "prompts": prompts,
         "test_sessions_compared": len(values["item_knn"]),
+        "calibration_protocol": CALIBRATION_PROTOCOL,
         "sessions_with_a_different_candidate_order": order_mismatches,
         "mean": {name: float(np.mean(v)) for name, v in values.items()},
         "primary_comparisons": primary,

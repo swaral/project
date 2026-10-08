@@ -27,7 +27,13 @@ import urllib.request
 from pathlib import Path
 
 MODEL = os.environ.get("PILOT_MODEL", "qwen2.5:3b-instruct")
-EXPECTED_DIGEST = "357c53fb659c"  # Ollama ID of the frozen 3B baseline
+# Ollama IDs of the frozen models (Addendum v5 for 3B; recorded at first use for the others).
+EXPECTED_DIGESTS = {
+    "qwen2.5:3b-instruct": "357c53fb659c",
+    "qwen2.5:7b-instruct": "845dbda0ea48",
+    "llama3.2:3b": "a80c4f17acd5",
+}
+EXPECTED_DIGEST = EXPECTED_DIGESTS.get(MODEL)
 OLLAMA_VERSION = "0.32.15"  # pinned in EXPERIMENT_SPEC.md Addendum v5
 CONTEXT_LENGTH = 32768
 PILOT_SESSIONS = int(os.environ.get("PILOT_SESSIONS", "300"))
@@ -539,7 +545,7 @@ def main():
         start_server(port, index % max(len(gpus), 1))
     run(["ollama", "pull", MODEL], env=dict(os.environ, OLLAMA_HOST="127.0.0.1:11434"))
     digest = model_digest()
-    if MODEL == "qwen2.5:3b-instruct" and digest != EXPECTED_DIGEST:
+    if EXPECTED_DIGEST is not None and digest != EXPECTED_DIGEST:
         log(f"WARNING: model digest {digest} differs from frozen {EXPECTED_DIGEST}")
     for port in GPU_PORTS:
         warm_up(port)

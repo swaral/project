@@ -7,6 +7,7 @@ from llm_session_reco.ensemble import (
     aggregate_reliability_weighted,
     combine_ensemble,
     compute_reliability_weights,
+    compute_score_reliability_weights,
     long_tail_coefficient,
     long_tail_weight,
 )
@@ -40,6 +41,28 @@ def test_reliability_weights_downweight_a_divergent_member():
     assert weight_c < weight_a
     assert weight_c == pytest.approx(0.0)
     assert sum(weights) == pytest.approx(1.0)
+
+
+def test_score_reliability_preserves_ties_under_every_common_item_permutation():
+    from itertools import permutations
+    vectors = [(50.0, 50.0, 50.0), (90.0, 80.0, 70.0), (70.0, 80.0, 90.0)]
+    expected = compute_score_reliability_weights(vectors)
+    for order in permutations(range(3)):
+        assert compute_score_reliability_weights(
+            [tuple(v[i] for i in order) for v in vectors]
+        ) == pytest.approx(expected)
+    assert expected == pytest.approx((0.5, 0.25, 0.25))
+
+
+def test_score_reliability_uses_tau_b_and_neutral_constant_policy():
+    weights = compute_score_reliability_weights([(10, 10, 0), (90, 90, 20), (70, 70, 70)])
+    assert weights == pytest.approx((0.375, 0.375, 0.25))
+    assert compute_score_reliability_weights([(0, 0), (50, 50)]) == (0.5, 0.5)
+    assert compute_score_reliability_weights([(0, 1), (1, 0)]) == (0.5, 0.5)
+    with pytest.raises(ValueError, match="same number"):
+        compute_score_reliability_weights([(1, 2), (1, 2, 3)])
+    with pytest.raises(ValueError, match="finite"):
+        compute_score_reliability_weights([(1, float('nan'))])
 
 
 def test_aggregate_reliability_weighted_matches_naive_when_weights_are_uniform():
@@ -122,6 +145,24 @@ def test_combine_ensemble_rejects_missing_target():
     ]
     with pytest.raises(ValueError, match="not present in candidate_item_ids"):
         combine_ensemble(members, CANDIDATES, target_item_id=999)
+
+
+def test_combined_scores_and_agreement_are_invariant_to_storage_order_with_ties():
+    candidates = (10, 20, 30)
+    scores = [(50, 50, 50), (90, 80, 70), (70, 80, 90)]
+    original = combine_ensemble([_member(str(i), s) for i, s in enumerate(scores)], candidates, 10)
+    order = (0, 2, 1)
+    permuted_ids = tuple(candidates[i] for i in order)
+    permuted = combine_ensemble(
+        [_member(str(i), tuple(s[j] for j in order)) for i, s in enumerate(scores)], permuted_ids, 10
+    )
+    assert original.member_weights == pytest.approx(permuted.member_weights)
+    assert dict(zip(candidates, original.reliability_weighted.position_scores)) == pytest.approx(
+        dict(zip(permuted_ids, permuted.reliability_weighted.position_scores))
+    )
+    assert original.drift['mean_kendall_tau'] == pytest.approx(-1 / 3)
+    flat = combine_ensemble([_member('a', (50, 50, 50)), _member('b', (20, 20, 20))], candidates, 10)
+    assert flat.drift['mean_kendall_tau'] == 0.0
 
 
 # --- Option A: long-tail-aware weighting (adapted from Llama4Rec) ---

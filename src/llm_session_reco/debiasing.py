@@ -1,8 +1,8 @@
 """Debiased prompt-ensemble aggregation: shuffle, normalize, calibrate.
 
-The pilots showed that the ensemble's gains came from removing list-position
-bias, not from RWRA's agreement weights (which stay within about 0.25 +/- 0.03,
-i.e. a plain mean). This module aggregates members in three steps:
+This module estimates average slot effects on validation answers and combines
+calibrated scores. Whether correction improves accuracy is an empirical
+question. It aggregates members in three steps:
 
 1. Shuffle: each member saw its own seeded permutation of the pool
    (``run_ensemble.py --shuffle-candidates``), so a slot preference falls on
@@ -22,6 +22,8 @@ from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 
 import numpy as np
+
+CALIBRATION_PROTOCOL = "flat_safe_slot_v2"
 
 
 @dataclass(frozen=True)
@@ -84,8 +86,15 @@ def fit_slot_priors(answers: Iterable[MemberAnswer]) -> dict[str, dict[int, floa
 
 
 def calibrated_scores(answer: MemberAnswer, priors: Mapping[str, Mapping[int, float]]) -> dict[int, float]:
-    """z-scored answer with the member's validation slot prior removed."""
+    """Remove the validation slot prior, keeping constant answers uninformative.
 
+    A constant answer expresses no item preference. Subtracting unequal slot
+    priors from its zero z-scores would manufacture a preference, so it remains
+    all zeros instead. Nonconstant answers use the existing correction.
+    """
+
+    if len(set(answer.item_scores.values())) <= 1:
+        return {item: 0.0 for item in answer.item_scores}
     prior = priors.get(answer.member, {})
     return {
         item: value - prior.get(answer.slot_of_item[item], 0.0)

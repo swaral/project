@@ -21,7 +21,7 @@ from pathlib import Path
 from llm_session_reco.amazon_games import load_items as load_amazon_items
 from llm_session_reco.amazon_media import CATEGORIES as MEDIA_CATEGORIES
 from llm_session_reco.domains import AMAZON_MOVIES_MEDIA, DOMAINS
-from llm_session_reco.ensemble import AggregatedRanking, EnsembleMember, combine_ensemble
+from llm_session_reco.ensemble import RWRA_PROTOCOL, AggregatedRanking, EnsembleMember, combine_ensemble
 from llm_session_reco.llm_client import (
     LLMRequestError,
     create_client,
@@ -687,6 +687,7 @@ def main() -> None:
                 "client_config": client.config,
                 "valid_member_count": result.valid_member_count,
                 "member_weights": list(result.member_weights),
+                "rwra_protocol": RWRA_PROTOCOL,
                 "failure_reason": result.failure_reason,
                 "drift": result.drift,
                 "naive_mean": _aggregated_ranking_to_dict(result.naive),

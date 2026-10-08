@@ -31,7 +31,7 @@ import numpy as np
 
 from llm_session_reco.baselines import build_item_popularity
 from llm_session_reco.benchmark import ItemKNNRetriever
-from llm_session_reco.debiasing import calibrated_scores, fit_slot_priors, mean_scores, member_answers
+from llm_session_reco.debiasing import CALIBRATION_PROTOCOL, calibrated_scores, fit_slot_priors, mean_scores, member_answers
 from llm_session_reco.domains import DOMAINS, load_domain
 from llm_session_reco.hybrid import blend, fit_llm_weight, fit_weights
 from llm_session_reco.metrics import tie_aware_metrics
@@ -126,6 +126,7 @@ def evaluate(trials: list[dict], pools: list[dict], rankers: dict, examples: dic
         secondary[key]["p_holm"] = p
 
     summary = {
+        "calibration_protocol": CALIBRATION_PROTOCOL,
         "pool_type": pool_type,
         "members": members,
         "validation_sessions": len(validation),

@@ -21,6 +21,7 @@ import argparse
 import base64
 import io
 import json
+import re
 import sys
 import tarfile
 from pathlib import Path
@@ -115,6 +116,10 @@ def main() -> None:
     # The original fixed-order 3B run keeps the base kernel; every other setup
     # gets its own kernel so a new run never replaces earlier outputs.
     size = args.model.split(":")[-1].split("-")[0]
+    family = args.model.split(":")[0].lower()
+    if not family.startswith("qwen"):
+        # Other model families get their own kernels, never a Qwen kernel's slug.
+        size = re.sub(r"[^a-z0-9]", "", family) + f"-{size}"
     suffix = f"{size}-{'-'.join(conditions)}"
     if pools != ["stress"]:
         suffix = f"{size}-" + "-".join(p.replace("popularity_", "") for p in pools)
@@ -135,6 +140,8 @@ def main() -> None:
     title = "LLM Session Reco Pilot" + ("" if slug == KERNEL_SLUG else f" {suffix}")
     if len(title) > KAGGLE_TITLE_LIMIT:
         # Kaggle rejects longer titles, and a new kernel's slug must match its title.
+        if len(f"LLM Reco {suffix}") > KAGGLE_TITLE_LIMIT:
+            suffix = suffix.replace("-ladder", "")
         title, slug = f"LLM Reco {suffix}", f"llm-reco-{suffix}"
         if len(title) > KAGGLE_TITLE_LIMIT:
             parser.error(f"kernel title '{title}' exceeds {KAGGLE_TITLE_LIMIT} characters")
