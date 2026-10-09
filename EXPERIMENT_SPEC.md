@@ -1740,3 +1740,40 @@ Random MRR with 13 candidates is 0.245.
 - Hybrid with the non-LLM blend: no significant gain in any cell (largest
   +0.005, Games L2, p = 0.27).
 - All-tied answers: 7-9% (Games) and 12-16% (Books) of member answers.
+
+## Addendum v26: Experiments 1 and 3 on Gemma 3 4B (Games)
+
+Recorded 2026-10-09, before any Gemma run. A third model family on one
+domain, to test whether the Qwen and Llama findings hold for Gemma. The
+protocol is unchanged from v20/v23 (static leave-one-out pools, same Games
+sessions and candidates as the Qwen 3B and Llama 3B runs); the design issues
+noted in v23 remain.
+
+### Runs
+
+- Model `gemma3:4b` via Ollama, digest `68ceab7e468a` (pinned in
+  `kaggle/pilot_job.py`); temperature 0, top-p 1, same JSON score schema and
+  parser; RWRA with the v22 tie-preserving weights.
+- Experiment 1 (`--experiment strategy`, title only) and Experiment 3
+  (`--experiment grounded`, `context_collab_v2`) on Games only: L1 random and
+  L3 attribute-matched at 300 sessions, L2 popularity-matched at 500. The
+  grounded run keys its candidate order to `context_title_v1`, so each
+  prompt sees the same order in both runs.
+- Kernels `llm-reco-gemma3-4b-strategy-ladder-games` and
+  `llm-reco-gemma3-4b-grounded-ladder-games` on `swaralgaur09`.
+
+### Pre-registered comparisons
+
+`scripts/compare_grounding.py` with the v25 debiased primary, per level:
+agreement (tau-b), debiased grounded vs title only, debiased grounded vs
+item-KNN (Holm across the three); RWRA as the secondary family; each prompt
+grounded vs title only (Holm across eight). Descriptively, next to Qwen 3B
+and Llama 3B on the same sessions.
+
+Also, prospectively for Gemma (the rule was defined on 2026-10-09 in an
+exploratory analysis of the Qwen 3B and Llama 3B grounded runs): the
+evidence-only rule, which ranks candidates by the `context_collab_v2` fields
+alone (score = 2 x link level, strong 3 / medium 2 / weak 1 / none 0, plus 1
+if `follows` is not none), against the grounded debiased ensemble, paired
+sign-flip test, Holm across the three levels. On Qwen 3B and Llama 3B this
+rule scored above the grounded debiased ensemble in 9 and 8 of 9 cells.
