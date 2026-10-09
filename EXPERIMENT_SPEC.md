@@ -1712,3 +1712,31 @@ with the v22 flat-answer handling). RWRA is kept as a secondary comparison.
   seeing these data, the re-analysis is labelled post hoc.
 - Addendum v24 (13 candidates) already names the debiased ensemble as its
   primary comparison and is unaffected.
+
+### Results (recorded 2026-10-09, after both runs)
+
+Kernels on `swaralgaur09`: Games 11:42-13:32, Books 11:42-13:13 UTC; digest
+`357c53fb659c`, pool size 13, every planned session scored. The kernels'
+pools match the local `data/processed/p13/` pools exactly (candidates and
+targets, all six cells). Comparison:
+`results/pilot_3b_grounded_p13_books_2026-10-09/debiased_vs_item_knn_p13.json`.
+
+| Domain | L | n | Debiased | RWRA | Naive | item-KNN | Debiased - item-KNN [95% CI] | Holm p |
+|---|---|---|---|---|---|---|---|---|
+| Games | L1 | 191 | 0.552 | 0.544 | 0.547 | 0.643 | -0.092 [-0.139, -0.046] | 0.0006 |
+| Games | L2 | 326 | 0.461 | 0.450 | 0.444 | 0.533 | -0.072 [-0.110, -0.034] | 0.0006 |
+| Games | L3 | 191 | 0.412 | 0.413 | 0.408 | 0.484 | -0.072 [-0.123, -0.022] | 0.0058 |
+| Books | L1 | 226 | 0.528 | 0.519 | 0.517 | 0.621 | -0.093 [-0.135, -0.052] | 0.0006 |
+| Books | L2 | 371 | 0.478 | 0.468 | 0.465 | 0.572 | -0.094 [-0.130, -0.059] | 0.0006 |
+| Books | L3 | 226 | 0.417 | 0.408 | 0.408 | 0.529 | -0.111 [-0.156, -0.068] | 0.0006 |
+
+Random MRR with 13 candidates is 0.245.
+
+- The grounded debiased ensemble does not beat item-KNN in any cell; item-KNN
+  is significantly better in all six (by 0.07-0.11 MRR). RWRA vs item-KNN is
+  the same (all six significant).
+- The debiased ensemble is the best of the three LLM aggregations in five of
+  six cells (Games L3: RWRA 0.413 vs 0.412).
+- Hybrid with the non-LLM blend: no significant gain in any cell (largest
+  +0.005, Games L2, p = 0.27).
+- All-tied answers: 7-9% (Games) and 12-16% (Books) of member answers.
