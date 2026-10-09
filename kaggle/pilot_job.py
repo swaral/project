@@ -59,6 +59,8 @@ BENCHMARK_POOLS = (
 # "context2b" (baseline wording x the five semantic contexts, no co-purchase).
 # Addendum v20 adds "grounded" (the eight strategy prompts x the co-purchase
 # context, each shown the candidate order it saw in the title-only run).
+# Addendum v27 adds "evidence" (the same, with the evidence-rule score added
+# to the co-purchase fields; Experiment 4).
 EXPERIMENT = os.environ.get("PILOT_EXPERIMENT", "wording")
 STRATEGY_PROMPTS = (
     "baseline_scores_v1", "next_step_v2", "long_term_taste_v2", "closest_match_v2",
@@ -71,6 +73,7 @@ SEMANTIC_CONTEXTS = (
 )
 CONTEXT_EXPERIMENTS = ("context", "context2b")
 GROUNDING_CONTEXT = "context_collab_v2"
+EVIDENCE_CONTEXT = "context_evidence_v1"
 # Ladder levels L1 (random), L3 (attribute_matched) and L4 (recency_matched)
 # use a seeded subset of the L2 (popularity_matched) sample, so every level
 # scores the same users (L4 only those of them that are matchable).
@@ -333,6 +336,8 @@ def member_args():
         members = [f"{p}:context_title_v1" for p in STRATEGY_PROMPTS]
     elif EXPERIMENT == "grounded":
         members = [f"{p}:{GROUNDING_CONTEXT}" for p in STRATEGY_PROMPTS]
+    elif EXPERIMENT == "evidence":
+        members = [f"{p}:{EVIDENCE_CONTEXT}" for p in STRATEGY_PROMPTS]
     elif EXPERIMENT == "context":
         members = [f"baseline_scores_v1:{c}" for c in FIELD_CONTEXTS]
     elif EXPERIMENT == "context2b":
@@ -400,7 +405,7 @@ def run_unit(unit, port, minutes):
            "--output", str(unit["output"])]
     if unit["condition"] == "shuffled":
         cmd += ["--shuffle-candidates", "--shuffle-seed", "0"]
-        if EXPERIMENT == "grounded":
+        if EXPERIMENT in ("grounded", "evidence"):
             # Same order per (session, prompt) as Experiment 1, so only the context changes.
             cmd += ["--shuffle-key-context", "context_title_v1"]
     log(f"starting {unit['label']} on port {port}: " + " ".join(cmd))

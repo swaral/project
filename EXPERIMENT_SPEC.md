@@ -1777,3 +1777,50 @@ alone (score = 2 x link level, strong 3 / medium 2 / weak 1 / none 0, plus 1
 if `follows` is not none), against the grounded debiased ensemble, paired
 sign-flip test, Holm across the three levels. On Qwen 3B and Llama 3B this
 rule scored above the grounded debiased ensemble in 9 and 8 of 9 cells.
+
+## Addendum v27: Experiment 4, grounding with the evidence-rule score (Qwen 3B, Games)
+
+Recorded 2026-10-10, before any Experiment 4 run. The evidence rule (v26)
+was defined in exploratory analyses of the Experiment 3 runs, where a
+simple sort of the grounding evidence ranked better than the grounded LLM
+ensembles. Experiment 4 asks whether showing that score to the LLM helps it
+use the evidence, while the LLM stays the only ranker: the score is prompt
+content, never used to rank in code.
+
+### Design
+
+- Context `context_evidence_v1`: the `context_collab_v2` fields unchanged
+  (`co_chosen_with`, `link`, `follows`) plus `evidence_score` = 2 x link
+  level (strong 3, medium 2, weak 1, none 0) + 1 if `follows` names a
+  history item, so 0 to 7 (`ContextFeatureBuilder.evidence_scores`). The
+  context description in the prompt states this rule. History items show
+  the title only, as in Experiment 3.
+- Model `qwen2.5:3b-instruct` (digest `357c53fb659c`), the eight Experiment 1
+  strategy prompts, temperature 0, `OLLAMA_NUM_PARALLEL=1` on each of the two
+  T4 GPUs, as in Experiments 1 and 3.
+- Games only, the Qwen 3B Experiment 1 and 3 sessions and candidates: L1
+  random and L3 attribute-matched at 300 sessions, L2 popularity-matched at
+  500. Candidate order per (session, prompt) is keyed to `context_title_v1`,
+  so each prompt sees the same order in Experiments 1, 3 and 4.
+- Kernel built with `--experiment evidence` (its own kernel name).
+
+### Pre-registered comparisons (`scripts/compare_evidence_grounding.py`)
+
+Test sessions where all eight prompts parsed in Experiments 4, 3 and 1.
+Each run's debiased ensemble uses slot priors fitted on its own validation
+sessions where all eight prompts parsed (complete-session policy).
+
+- Primary, one Holm family over the six tests (two comparisons x three
+  levels): (P1) Experiment 4 debiased vs Experiment 3 debiased; (P2)
+  Experiment 4 debiased vs the evidence rule alone. Paired sign-flip test on
+  reciprocal rank with a paired bootstrap 95% CI.
+- Secondary, Holm across the three levels per comparison: Experiment 4 vs
+  item-KNN; Experiment 4 vs Experiment 1 (title only).
+- Descriptive: prompt agreement (tau-b) in Experiments 3 and 4, the all-tied
+  answer share, and the share of sessions whose top candidate has the
+  session's highest evidence score.
+
+Reading: a significant positive P1 means the explicit score helps the LLM
+use the evidence; a significant positive P2 means the LLM adds ranking
+information beyond the score it is shown. A non-significant difference is
+not evidence that two methods are equal.

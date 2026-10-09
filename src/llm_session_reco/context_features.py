@@ -20,6 +20,11 @@ fields stored by the Amazon domain modules (``item_metadata``):
 - ``context_format_v2``: format, listed price, and whether the price is
   low, mid or high for this catalog (tertiles over all priced items).
 
+Addendum v27 (Experiment 4) adds ``context_evidence_v1``: the
+``context_collab_v2`` fields unchanged plus ``evidence_score``, the evidence
+rule E = 2 x link level (strong 3, medium 2, weak 1, none 0) + 1 if the
+candidate follows a recent history item, so 0 to 7.
+
 All statistics come from the leave-one-out training frame, so no evaluated
 target contributes. Candidates never show a rating by this user. Fields are
 rendered for the last ``history_window`` history items only, which keeps long
@@ -44,7 +49,17 @@ CONTEXT_V2_VARIANTS = (
     "context_collab_v2",
     "context_subgenre_v2",
     "context_format_v2",
+    "context_evidence_v1",
 )
+
+#: Points per link level in the evidence rule (Addendum v27).
+EVIDENCE_LINK_POINTS = {"strong": 3, "medium": 2, "weak": 1, "none": 0}
+
+
+def evidence_rule_score(link: str, follows: bool) -> int:
+    """E = 2 x link level + 1 if the candidate follows a recent history item."""
+
+    return 2 * EVIDENCE_LINK_POINTS[link] + int(follows)
 
 _YEAR = re.compile(r"\((\d{4})\)\s*$")
 _ORDINALS = {1: "most recent", 2: "2nd most recent", 3: "3rd most recent"}
@@ -203,6 +218,13 @@ class ContextFeatureBuilder:
         if variant == "context_collab_v2":
             return {}, self._collab_fields(recent, candidate_item_ids)
 
+        if variant == "context_evidence_v1":
+            return {}, {
+                item: (f"co_chosen_with={co_with}; link={link}; follows={follows}; "
+                       f"evidence_score={evidence_rule_score(link, follows != 'none')}")
+                for item, (co_with, link, follows) in self._collab_evidence(recent, candidate_item_ids).items()
+            }
+
         if variant in ("context_subgenre_v2", "context_format_v2"):
             if self.item_meta is None:
                 raise ValueError(f"{variant} needs item metadata (item_meta)")
@@ -236,6 +258,23 @@ class ContextFeatureBuilder:
         return str((self.item_meta or {}).get(item, {}).get(field) or "")
 
     def _collab_fields(self, recent: Sequence[int], candidates: Sequence[int]) -> dict[int, str]:
+        return {
+            item: f"co_chosen_with={co_with}; link={link}; follows={follows}"
+            for item, (co_with, link, follows) in self._collab_evidence(recent, candidates).items()
+        }
+
+    def evidence_scores(self, prefix_item_ids: Sequence[int], candidate_item_ids: Sequence[int]) -> dict[int, int]:
+        """The evidence rule (0 to 7) for each candidate, from the collab fields."""
+
+        recent = list(prefix_item_ids[-self.history_window:])
+        return {
+            item: evidence_rule_score(link, follows != "none")
+            for item, (_, link, follows) in self._collab_evidence(recent, candidate_item_ids).items()
+        }
+
+    def _collab_evidence(self, recent: Sequence[int], candidates: Sequence[int]) -> dict[int, tuple[str, str, str]]:
+        """(co_chosen_with, link, follows) per candidate, as shown in the prompt."""
+
         r = self.retriever
         history_cols = [(i, r.column[i]) for i in recent if i in r.column]
         best: dict[int, tuple[float, int | None]] = {}
@@ -269,6 +308,5 @@ class ContextFeatureBuilder:
                 _short(self.titles[follows])
                 if follows is not None and self.transitions[follows][item] > 0 else "none"
             )
-            out[item] = (f"co_chosen_with={co_with}; link={strength.get(item, 'none')}; "
-                         f"follows={follows_text}")
+            out[item] = (co_with, strength.get(item, "none"), follows_text)
         return out

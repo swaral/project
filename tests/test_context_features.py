@@ -6,7 +6,7 @@ import pandas as pd
 import pytest
 
 from llm_session_reco.benchmark import ItemKNNRetriever
-from llm_session_reco.context_features import ContextFeatureBuilder, series_base
+from llm_session_reco.context_features import ContextFeatureBuilder, evidence_rule_score, series_base
 from llm_session_reco.prompts import STRATEGY_PROMPT_SET, render_baseline_prompt
 
 TITLES = {
@@ -63,6 +63,26 @@ def test_collab_fields_link_candidates_to_history():
     assert history == {}
     assert candidates[2] == "co_chosen_with=Toy Story (1995); link=strong; follows=Toy Story (1995)"
     assert candidates[6] == "co_chosen_with=none; link=none; follows=none"
+
+
+def test_evidence_fields_add_the_rule_score_to_the_collab_fields():
+    builder = _builder()
+    collab = builder.fields("context_collab_v2", 99, [1], [2, 5, 6])[1]
+    history, evidence = builder.fields("context_evidence_v1", 99, [1], [2, 5, 6])
+    assert history == {}
+    # Strong link (3 x 2) plus a follows link (1) gives 7; no evidence gives 0.
+    assert evidence[2] == collab[2] + "; evidence_score=7"
+    assert evidence[6] == collab[6] + "; evidence_score=0"
+    assert builder.evidence_scores([1], [2, 5, 6]) == {2: 7, 5: 0, 6: 0}
+    prompt = render_baseline_prompt([1], [2, 5, 6], TITLES, context_variant_id="context_evidence_v1",
+                                    item_fields=(history, evidence))
+    assert "evidence score from 0 to 7" in prompt.user_message
+    assert "; evidence_score=7" in prompt.user_message
+
+
+def test_evidence_rule_score_covers_every_link_level():
+    assert [evidence_rule_score(link, False) for link in ("none", "weak", "medium", "strong")] == [0, 2, 4, 6]
+    assert evidence_rule_score("strong", True) == 7
 
 
 def test_prompt_shows_fields_only_inside_the_history_window():

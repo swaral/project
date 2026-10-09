@@ -98,6 +98,14 @@ CONTEXT_VARIANT_DESCRIPTION_TEMPLATES: dict[str, str] = {
         "how strong that link is compared with the other candidates, and the recent "
         "past {noun} it most often follows"
     ),
+    # Addendum v27 (Experiment 4): the co-purchase fields plus the evidence rule.
+    "context_evidence_v1": (
+        "{noun} title, the past {noun} it is most often chosen with by other users, "
+        "how strong that link is compared with the other candidates, the recent past "
+        "{noun} it most often follows, and an evidence score from 0 to 7 (2 points per "
+        "link level: strong 3, medium 2, weak 1, none 0; plus 1 if it follows a recent "
+        "past {noun}); a higher evidence score means more evidence from other users"
+    ),
     # Addendum v15 (Experiment 2b): two more semantic variants.
     "context_subgenre_v2": (
         "{noun} title, its sub-genre, the wider category that sub-genre belongs to, "
@@ -112,7 +120,7 @@ CONTEXT_VARIANT_DESCRIPTION_TEMPLATES: dict[str, str] = {
 #: Context variants whose fields are supplied by the caller via ``item_fields``.
 FIELD_CONTEXT_VARIANTS: frozenset[str] = frozenset({
     "context_content_v2", "context_crowd_v2", "context_personal_v2", "context_collab_v2",
-    "context_subgenre_v2", "context_format_v2",
+    "context_subgenre_v2", "context_format_v2", "context_evidence_v1",
 })
 
 #: Experiment 2b (Addendum v15): the semantic contexts. The co-purchase

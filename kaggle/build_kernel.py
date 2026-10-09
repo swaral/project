@@ -67,10 +67,11 @@ def main() -> None:
     parser.add_argument(
         "--experiment",
         default="wording",
-        choices=("wording", "strategy", "context", "context2b", "grounded"),
+        choices=("wording", "strategy", "context", "context2b", "grounded", "evidence"),
         help="ensemble members: original wordings, 8 strategy prompts (Experiment 1), "
         "5 semantic contexts (Experiment 2b), the 8 strategy prompts grounded with "
-        "co-purchase evidence (Experiment 3, Addendum v20), or the retired 4 contexts "
+        "co-purchase evidence (Experiment 3, Addendum v20), the same plus the evidence-rule "
+        "score (Experiment 4, Addendum v27), or the retired 4 contexts "
         "with co-purchase (context; only to reproduce Experiment 2)",
     )
     parser.add_argument("--ladder-sessions", type=int, default=300,

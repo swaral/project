@@ -61,3 +61,14 @@ def test_smaller_pool_gets_its_own_kernel_and_reaches_the_job(tmp_path):
     small = _metadata(tmp_path, *args, "--pool-size", "13")
     assert small["id"] != default["id"] and small["id"].endswith("-p13")
     assert "POOL_SIZE = 13" in (tmp_path / "run_pilot.py").read_text(encoding="utf-8")
+
+
+def test_evidence_experiment_gets_its_own_kernel_and_reuses_title_orders(tmp_path):
+    args = ("--domains", "amazon_games", "--pools", "random,popularity_matched,attribute_matched",
+            "--conditions", "shuffled", "--sessions", "500")
+    grounded = _metadata(tmp_path, "--experiment", "grounded", *args)
+    evidence = _metadata(tmp_path, "--experiment", "evidence", *args)
+    assert evidence["id"] != grounded["id"] and "evidence" in evidence["id"]
+    script = (tmp_path / "run_pilot.py").read_text(encoding="utf-8")
+    assert "EXPERIMENT = 'evidence'" in script
+    assert 'EXPERIMENT in ("grounded", "evidence")' in script
