@@ -1604,3 +1604,38 @@ and TV at 600 sessions per level, Games at 500/300, as for Qwen 3B. Each
 prompt's candidate order equals its order in the grounded run (the grounded
 run keys its shuffle to `context_title_v1`). Pushed as GPU slots free up:
 Film/TV first, then Games.
+
+### Results (recorded 2026-10-09, after the four Llama runs)
+
+Kernels on `swaralgaur09` (T4 x2, digest `a80c4f17acd5` as pinned):
+grounded Games 02:36-04:56 and Film/TV 02:36-09:03 UTC on 2026-10-08; title
+Games 16:46-18:41 and Film/TV 16:46-23:07 UTC. Every planned session was
+scored; 0 candidate-order mismatches in all nine cells. Comparisons:
+`grounded_vs_title/` in the two `pilot_llama32_3b_grounded_*` directories;
+Llama vs Qwen 3B grounded on common sessions in
+`pilot_llama32_3b_grounded_film_tv_2026-10-08/llama_vs_qwen3b_vs_itemknn.json`.
+
+| Domain | L | n | Agreement | RWRA | Debiased | item-KNN | RWRA - item-KNN | Prompts up |
+|---|---|---|---|---|---|---|---|---|
+| Games | L1 | 191 | 0.002 -> 0.103* | 0.250 -> 0.441* | 0.236 -> 0.440* | 0.582 | -0.141* | 8/8 |
+| Games | L2 | 325 | 0.010 -> 0.101* | 0.212 -> 0.362* | 0.217 -> 0.368* | 0.463 | -0.100* | 8/8 |
+| Games | L3 | 190 | 0.009 -> 0.093* | 0.176 -> 0.319* | 0.190 -> 0.321* | 0.385 | -0.066* | 6/8 |
+| Film | L1 | 427 | 0.014 -> 0.101* | 0.218 -> 0.321* | 0.213 -> 0.330* | 0.405 | -0.084* | 8/8 |
+| Film | L2 | 427 | 0.015 -> 0.099* | 0.227 -> 0.297* | 0.231 -> 0.311* | 0.393 | -0.096* | 8/8 |
+| Film | L3 | 427 | 0.015 -> 0.107* | 0.203 -> 0.312* | 0.206 -> 0.320* | 0.366 | -0.054* | 7/8 |
+| TV | L1 | 412 | 0.014 -> 0.091* | 0.243 -> 0.461* | 0.244 -> 0.480* | 0.605 | -0.144* | 8/8 |
+| TV | L2 | 412 | 0.012 -> 0.091* | 0.218 -> 0.421* | 0.229 -> 0.433* | 0.592 | -0.171* | 8/8 |
+| TV | L3 | 412 | 0.011 -> 0.091* | 0.212 -> 0.393* | 0.227 -> 0.406* | 0.571 | -0.179* | 8/8 |
+
+`*` Holm p < 0.05 in its v20 family. Llama's RWRA uses the v22 tie-preserving
+weights, Qwen's recorded RWRA the original ones.
+
+- Same pattern as Qwen 3B, slightly stronger: grounding raises agreement and
+  RWRA in all nine cells (Qwen 3B: 9/9 and 8/9), and 69 of 72 single prompts
+  improve significantly, none worsens.
+- Grounded Llama stays significantly below item-KNN in all nine cells, and
+  the hybrid gives no significant gain over the non-LLM blend in any cell.
+- Llama vs Qwen 3B, both grounded, same sessions: no significant accuracy
+  difference in any cell (debiased MRR differences -0.021 to +0.030).
+- Llama gives an all-equal score vector in 8-20% of grounded answers, as
+  Qwen 3B does.
