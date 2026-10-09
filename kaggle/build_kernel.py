@@ -63,6 +63,7 @@ def main() -> None:
     parser.add_argument("--context", default="title", choices=("title", "genre"),
                         help="item context shown to every ensemble member")
     parser.add_argument("--sessions", type=int, default=300, help="sessions per domain and pool")
+    parser.add_argument("--pool-size", type=int, default=20, help="candidates per pool (target included)")
     parser.add_argument(
         "--experiment",
         default="wording",
@@ -132,10 +133,13 @@ def main() -> None:
             suffix += "-l4"
     if domains != ["movielens", "amazon_games"]:
         suffix += "-" + "-".join(d.replace("amazon_", "") for d in domains)
+    if args.pool_size != 20:
+        # A different pool size is a different benchmark: never reuse a 20-item kernel.
+        suffix += f"-p{args.pool_size}"
     slug = KERNEL_SLUG
     if (args.model != DEFAULT_MODEL or conditions != ["fixed"] or pools != ["stress"]
             or args.context != "title" or args.experiment != "wording"
-            or domains != ["movielens", "amazon_games"]):
+            or domains != ["movielens", "amazon_games"] or args.pool_size != 20):
         slug = f"{KERNEL_SLUG}-{suffix}"
     title = "LLM Session Reco Pilot" + ("" if slug == KERNEL_SLUG else f" {suffix}")
     if len(title) > KAGGLE_TITLE_LIMIT:
@@ -157,6 +161,8 @@ def main() -> None:
             'os.environ.get("PILOT_POOLS", "stress").split(",")', repr(pools)
         ).replace(
             'int(os.environ.get("PILOT_SESSIONS", "300"))', repr(args.sessions)
+        ).replace(
+            'int(os.environ.get("PILOT_POOL_SIZE", "20"))', repr(args.pool_size)
         ).replace(
             'os.environ.get("PILOT_CONTEXT", "title")', repr(args.context)
         ).replace(

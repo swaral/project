@@ -1639,3 +1639,40 @@ weights, Qwen's recorded RWRA the original ones.
   difference in any cell (debiased MRR differences -0.021 to +0.030).
 - Llama gives an all-equal score vector in 8-20% of grounded answers, as
   Qwen 3B does.
+
+## Addendum v24: Grounded debiased ensemble vs item-KNN with 13 candidates
+
+Recorded 2026-10-09, before any 13-candidate LLM run.
+
+### Question
+
+Can the grounded debiased ensemble of Qwen2.5-3B beat item-KNN when each pool
+has 13 candidates (target plus 12 negatives) instead of 20? Item-KNN is the
+benchmark to beat. No comparison with the 20-candidate results is made.
+
+### Design
+
+- Model `qwen2.5:3b-instruct` (digest `357c53fb659c`), Experiment 3 members
+  only (`--experiment grounded`: the eight strategy prompts with
+  `context_collab_v2`), shuffled candidates, temperature 0.
+- Pools built by `scripts/build_benchmark.py --pool-size 13` (seed 0), the
+  same builder and sessions as the 20-candidate benchmark; kernels pass
+  `--pool-size 13` (`kaggle/pilot_job.py` POOL_SIZE) and are named `...-p13`.
+- Domains Games and Books; L1 random, L2 popularity-matched, L3
+  attribute-matched; 500 sessions at L2 and 300 at L1 and L3.
+- Shortcut checks on the local 13-candidate pools (`data/processed/p13/`,
+  `check_benchmark.py`): popularity and inverse popularity are at the random
+  level (MRR 0.244) on L2 for both domains. Random MRR with 13 candidates is
+  0.245. Item-KNN MRR over 3,000 seeded test sessions: Games L1 0.629,
+  L2 0.503, L3 0.458; Books L1 0.609, L2 0.552, L3 0.507.
+
+### Pre-registered comparisons (`scripts/compare_with_item_knn.py`)
+
+Test split, sessions where all eight prompts parsed. Primary: debiased
+ensemble (validation slot priors, Addendum v22 flat-answer handling) vs
+item-KNN, paired sign-flip test on reciprocal rank with a paired bootstrap
+95% CI, Holm across the six domain x level cells. Secondary, Holm as its own
+family: RWRA vs item-KNN. Also reported: naive mean, the all-tied answer
+rate and the kernel's hybrid test. "Beats item-KNN" means a positive
+difference with Holm p < 0.05; a non-significant difference is not evidence
+that the two are equal.

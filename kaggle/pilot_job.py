@@ -37,6 +37,8 @@ EXPECTED_DIGEST = EXPECTED_DIGESTS.get(MODEL)
 OLLAMA_VERSION = "0.32.15"  # pinned in EXPERIMENT_SPEC.md Addendum v5
 CONTEXT_LENGTH = 32768
 PILOT_SESSIONS = int(os.environ.get("PILOT_SESSIONS", "300"))
+# Candidates per pool (target plus negatives); 20 unless a run says otherwise.
+POOL_SIZE = int(os.environ.get("PILOT_POOL_SIZE", "20"))
 PLANNED_SESSIONS = 3000
 # "fixed" keeps the stored pool order; "shuffled" gives every prompt its own
 # seeded candidate order (run_ensemble.py --shuffle-candidates).
@@ -262,7 +264,8 @@ def prepare_data():
              spec["popularity_domain"]], cwd=PROJECT)
     if set(POOLS) & set(BENCHMARK_POOLS):
         for domain, spec in DOMAINS.items():
-            run([python, "scripts/build_benchmark.py", "--domain", domain], cwd=PROJECT)
+            run([python, "scripts/build_benchmark.py", "--domain", domain,
+                 "--pool-size", str(POOL_SIZE)], cwd=PROJECT)
             # Rerankers only matter where the retriever found the target; an
             # unretrieved target is a miss end to end whatever the reranker does.
             processed = PROJECT / "data/processed"
@@ -561,6 +564,7 @@ def main():
         "num_parallel": 1,
         "gpus": gpus,
         "pilot_sessions_per_domain": PILOT_SESSIONS,
+        "pool_size": POOL_SIZE,
         "conditions": CONDITIONS,
         "pools": POOLS,
         "domains": list(DOMAINS),

@@ -52,3 +52,12 @@ def test_other_model_family_never_reuses_a_qwen_kernel_slug(tmp_path):
     assert llama["id"] != qwen["id"]
     assert "llama32-3b" in llama["id"]
     assert len(llama["title"]) <= 50
+
+
+def test_smaller_pool_gets_its_own_kernel_and_reaches_the_job(tmp_path):
+    args = ("--experiment", "grounded", "--domains", "amazon_games",
+            "--pools", "random,popularity_matched,attribute_matched", "--conditions", "shuffled")
+    default = _metadata(tmp_path, *args)
+    small = _metadata(tmp_path, *args, "--pool-size", "13")
+    assert small["id"] != default["id"] and small["id"].endswith("-p13")
+    assert "POOL_SIZE = 13" in (tmp_path / "run_pilot.py").read_text(encoding="utf-8")
