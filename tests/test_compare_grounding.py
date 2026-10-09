@@ -39,7 +39,7 @@ def _blind_knn(prefix, candidates):
 
 def test_grounding_that_sees_the_target_raises_agreement_and_accuracy():
     title, grounded, pools = _data()
-    summary = evaluate(title, grounded, pools, _blind_knn, n_boot=200)
+    summary = evaluate(title, grounded, pools, _blind_knn, n_boot=200, primary_method="rwra")
     assert summary["test_sessions_compared"] == 200
     assert summary["sessions_with_a_different_candidate_order"] == 0
     primary = summary["primary_comparisons"]
@@ -59,7 +59,8 @@ def test_item_knn_that_finds_the_target_is_not_beaten():
     for record in grounded:
         record["prefix_item_ids"] = [record["target_item_id"]]
     summary = evaluate(title, grounded, pools,
-                       lambda prefix, candidates: {i: float(i == prefix[0]) for i in candidates}, n_boot=200)
+                       lambda prefix, candidates: {i: float(i == prefix[0]) for i in candidates}, n_boot=200,
+                       primary_method="rwra")
     assert summary["mean"]["item_knn"] == 1.0
     assert summary["secondary_comparisons"]["debiased_grounded_vs_item_knn"]["mean_difference"] < 0
 
@@ -76,3 +77,13 @@ def test_sessions_scored_on_different_candidates_are_rejected():
     title[5]["candidate_item_ids"] = list(reversed(title[5]["candidate_item_ids"]))
     with pytest.raises(ValueError, match="different candidates"):
         evaluate(title, grounded, pools, _blind_knn, n_boot=50)
+
+
+def test_debiased_ensemble_is_the_primary_method_by_default():
+    title, grounded, pools = _data()
+    summary = evaluate(title, grounded, pools, _blind_knn, n_boot=200)
+    assert summary["primary_method"] == "debiased"
+    assert set(summary["primary_comparisons"]) == {"agreement_grounded_vs_title_only",
+                                                   "debiased_grounded_vs_title_only",
+                                                   "debiased_grounded_vs_item_knn"}
+    assert set(summary["secondary_comparisons"]) == {"rwra_grounded_vs_title_only", "rwra_grounded_vs_item_knn"}

@@ -1676,3 +1676,39 @@ family: RWRA vs item-KNN. Also reported: naive mean, the all-tied answer
 rate and the kernel's hybrid test. "Beats item-KNN" means a positive
 difference with Holm p < 0.05; a non-significant difference is not evidence
 that the two are equal.
+
+## Addendum v25: The debiased ensemble becomes the primary method
+
+Recorded 2026-10-09 by the author's decision, after the Experiment 1-3
+results (v18-v23) and the exploratory aggregation comparison (v22) were seen.
+This is a change of the proposed method, not a pre-registered result.
+
+### Decision
+
+The project's primary aggregation method is the **grounded debiased ensemble**
+(z-score each prompt's scores within the session, subtract that prompt's
+validation-fitted slot prior, average the prompts with equal weights; v7,
+with the v22 flat-answer handling). RWRA is kept as a secondary comparison.
+
+### Why
+
+- RWRA's agreement weights stay close to uniform (prompt agreement is low),
+  so RWRA behaves like the naive mean in almost every cell (v7, v17, v22).
+- Across the 36 exploratory cells of v22 the debiased ensemble had the
+  highest mean MRR of the nine aggregation variants; no variant was
+  significantly better than it in any cell.
+- The largest systematic error in the data is list-position bias, which the
+  debiased ensemble targets and RWRA does not.
+
+### What changes
+
+- `scripts/compare_grounding.py`: the primary family is now agreement,
+  debiased grounded vs title only, and debiased grounded vs item-KNN; RWRA
+  moves to the secondary family. `--primary-method rwra` reproduces the
+  v20-v23 reports exactly; those reports stay as recorded.
+- Existing Experiment 3 cells (Qwen 3B, Qwen 7B, Llama 3B) are re-analysed
+  with the debiased primary into `grounded_vs_title_debiased/` beside the
+  original `grounded_vs_title/`. Because the primary method was chosen after
+  seeing these data, the re-analysis is labelled post hoc.
+- Addendum v24 (13 candidates) already names the debiased ensemble as its
+  primary comparison and is unaffected.

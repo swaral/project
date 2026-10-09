@@ -104,7 +104,13 @@ def _priors(records: list[dict], split: dict[str, str], context: str) -> dict:
 
 
 def evaluate(title_trials: list[dict], grounded_trials: list[dict], pools: list[dict],
-             item_knn: Ranker, *, n_boot: int = 2000, seed: int = 0) -> dict:
+             item_knn: Ranker, *, n_boot: int = 2000, seed: int = 0,
+             primary_method: str = "debiased") -> dict:
+    """``primary_method`` is the ensemble tested in the primary family: the
+    debiased ensemble since Addendum v25, RWRA in Addenda v20-v23 (pass
+    ``"rwra"`` to reproduce those reports). The other one is secondary."""
+    if primary_method not in ("debiased", "rwra"):
+        raise ValueError("primary_method must be 'debiased' or 'rwra'")
     split = {p["session_id"]: p["split"] for p in pools}
     title = {r["session_id"]: r for r in title_trials if r["session_id"] in split}
     grounded = [r for r in grounded_trials if r["session_id"] in split]
@@ -161,14 +167,15 @@ def evaluate(title_trials: list[dict], grounded_trials: list[dict], pools: list[
     def cmp(a: str, b: str, metric: str = "reciprocal_rank") -> dict:
         return _compare(values, a, b, metric, n_boot=n_boot, seed=seed)
 
+    main, other = ("debiased", "rwra") if primary_method == "debiased" else ("rwra", "debiased")
     primary = _holm({
         "agreement_grounded_vs_title_only": cmp("agreement_grounded", "agreement_title_only", "tau_b"),
-        "rwra_grounded_vs_title_only": cmp("rwra_grounded", "rwra_title_only"),
-        "rwra_grounded_vs_item_knn": cmp("rwra_grounded", "item_knn"),
+        f"{main}_grounded_vs_title_only": cmp(f"{main}_grounded", f"{main}_title_only"),
+        f"{main}_grounded_vs_item_knn": cmp(f"{main}_grounded", "item_knn"),
     })
     secondary = _holm({
-        "debiased_grounded_vs_title_only": cmp("debiased_grounded", "debiased_title_only"),
-        "debiased_grounded_vs_item_knn": cmp("debiased_grounded", "item_knn"),
+        f"{other}_grounded_vs_title_only": cmp(f"{other}_grounded", f"{other}_title_only"),
+        f"{other}_grounded_vs_item_knn": cmp(f"{other}_grounded", "item_knn"),
     })
     per_prompt = _holm({f"{p}_grounded_vs_title_only": cmp(f"{p}:grounded", f"{p}:title_only")
                         for p in prompts})
@@ -181,7 +188,9 @@ def evaluate(title_trials: list[dict], grounded_trials: list[dict], pools: list[
         "primary_comparisons": primary,
         "secondary_comparisons": secondary,
         "per_prompt_comparisons": per_prompt,
-        "note": "pre-registered (Addendum v20); mean of agreement_* is tau-b, the rest MRR",
+        "primary_method": primary_method,
+        "note": "Addendum v20 design; primary ensemble per Addendum v25. "
+                "Mean of agreement_* is tau-b, the rest MRR",
     }
 
 
@@ -214,11 +223,13 @@ def main() -> None:
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--n-boot", type=int, default=2000)
     parser.add_argument("--seed", type=int, default=0)
+    parser.add_argument("--primary-method", choices=("debiased", "rwra"), default="debiased",
+                        help="ensemble in the primary family (rwra reproduces Addenda v20-v23)")
     args = parser.parse_args()
     summary = evaluate(
         read_jsonl(args.title_trials), read_jsonl(args.grounded_trials), read_jsonl(args.pools),
         _item_knn_ranker(args.domain, args.data_root, args.processed_dir),
-        n_boot=args.n_boot, seed=args.seed,
+        n_boot=args.n_boot, seed=args.seed, primary_method=args.primary_method,
     )
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(summary, indent=2), encoding="utf-8")
