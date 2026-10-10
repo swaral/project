@@ -64,6 +64,8 @@ BENCHMARK_POOLS = (
 # "evidence_guided" (Experiment 5: Experiment 4 plus a sentence suggesting the
 # score be given weight) and "choice" (Experiment 6: the Experiment 3 context,
 # answered with one letter whose token probabilities score the candidates).
+# Addendum v29 adds "strict_choice" (Experiment 7: the evidence fields plus a
+# strict sentence to choose the highest evidence score, answered with letters).
 EXPERIMENT = os.environ.get("PILOT_EXPERIMENT", "wording")
 STRATEGY_PROMPTS = (
     "baseline_scores_v1", "next_step_v2", "long_term_taste_v2", "closest_match_v2",
@@ -78,9 +80,12 @@ CONTEXT_EXPERIMENTS = ("context", "context2b")
 GROUNDING_CONTEXT = "context_collab_v2"
 EVIDENCE_CONTEXT = "context_evidence_v1"
 GUIDED_EVIDENCE_CONTEXT = "context_evidence_v2"
+STRICT_EVIDENCE_CONTEXT = "context_evidence_v3"
 # Experiments whose candidate order per (session, prompt) is keyed to the
 # title-only run, so only the context or answer format changes.
-TITLE_KEYED_EXPERIMENTS = ("grounded", "evidence", "evidence_guided", "choice")
+TITLE_KEYED_EXPERIMENTS = ("grounded", "evidence", "evidence_guided", "choice", "strict_choice")
+# Experiments answered with one letter scored by its token probabilities.
+CHOICE_EXPERIMENTS = ("choice", "strict_choice")
 # Addendum v28 diagnostics: the first EXTRA_CHUNKS chunks of the L2 sample
 # (100 sessions) run once more, unchanged (Experiment 5: repeat noise) or
 # with the letters reversed (Experiment 6: label bias). Not part of the
@@ -371,6 +376,8 @@ def member_args():
         members = [f"{p}:{GUIDED_EVIDENCE_CONTEXT}" for p in STRATEGY_PROMPTS]
     elif EXPERIMENT == "choice":
         members = [f"{p}:{GROUNDING_CONTEXT}" for p in STRATEGY_PROMPTS]
+    elif EXPERIMENT == "strict_choice":
+        members = [f"{p}:{STRICT_EVIDENCE_CONTEXT}" for p in STRATEGY_PROMPTS]
     elif EXPERIMENT == "context":
         members = [f"baseline_scores_v1:{c}" for c in FIELD_CONTEXTS]
     elif EXPERIMENT == "context2b":
@@ -428,7 +435,7 @@ def plan_units(plan):
 
 
 def answer_args():
-    return ["--answer-format", "choice"] if EXPERIMENT == "choice" else []
+    return ["--answer-format", "choice"] if EXPERIMENT in CHOICE_EXPERIMENTS else []
 
 
 def extra_units(plan):
@@ -617,7 +624,7 @@ def main():
         log(f"WARNING: model digest {digest} differs from frozen {EXPECTED_DIGEST}")
     for port in GPU_PORTS:
         warm_up(port)
-    top_logprobs = [check_logprobs(port) for port in GPU_PORTS] if EXPERIMENT == "choice" else None
+    top_logprobs = [check_logprobs(port) for port in GPU_PORTS] if EXPERIMENT in CHOICE_EXPERIMENTS else None
 
     manifest = {
         "started_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(started)),
@@ -636,7 +643,7 @@ def main():
         "domains": list(DOMAINS),
         "context": CONTEXT,
         "experiment": EXPERIMENT,
-        "answer_format": "choice" if EXPERIMENT == "choice" else "scores",
+        "answer_format": "choice" if EXPERIMENT in CHOICE_EXPERIMENTS else "scores",
         "top_logprobs_returned": top_logprobs,
         "ladder_sessions_per_domain": LADDER_SESSIONS,
         "sample_seed": 0,

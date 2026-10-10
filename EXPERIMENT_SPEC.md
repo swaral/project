@@ -1891,3 +1891,45 @@ reciprocal rank with a paired bootstrap 95% CI.
   returned tokens.
 
 A non-significant difference is not evidence that two methods are equal.
+
+## Addendum v29: Experiment 7, strict evidence sentence with letter answers (Qwen 3B, Games L2-L3)
+
+Recorded 2026-10-10, before any Experiment 7 run and after the Experiment 4,
+5 and 6 results were seen (v27, v28). The author's request: combine the
+evidence score, a strict instruction to follow it, and the letter-probability
+answers of Experiment 6. The LLM stays the only ranker: the score is prompt
+content and the code does not use it to rank.
+
+### Design
+
+- Context `context_evidence_v3`: the Experiment 4 fields (`co_chosen_with`,
+  `link`, `follows`, `evidence_score`), and after every prompt's instruction:
+  "Each candidate has an evidence_score from 0 to 7 showing how strongly other
+  users connect it to this user's games. You must choose a candidate with the
+  highest evidence_score. If several candidates share the highest score,
+  choose the one whose title fits the user's history best. Never choose a
+  candidate with a lower evidence_score than another candidate."
+- Answers as in Experiment 6: candidates labelled A to T, one letter, scored
+  by its token probabilities (`--answer-format choice`, v28 rule).
+- `qwen2.5:3b-instruct` (digest `357c53fb659c`), the eight strategy prompts
+  in their letter wording, temperature 0, the Experiment 6 sessions,
+  candidates and per-prompt orders. Games L2 (popularity-matched, 500
+  sessions) and L3 (attribute-matched, 300) only; no diagnostic units.
+  Kernel `--experiment strict_choice`.
+
+### Pre-registered comparisons (`scripts/compare_evidence_grounding.py`,
+`--evidence-context context_evidence_v3 --baseline-context context_collab_v2`)
+
+Test sessions where all eight prompts parsed in Experiments 7, 6 and 1;
+debiased ensembles with slot priors fitted on each run's complete validation
+sessions; paired sign-flip test on reciprocal rank, paired bootstrap 95% CI.
+
+- Primary, one Holm family of four (two comparisons x L2, L3): Experiment 7
+  vs Experiment 6 (does the score with a strict sentence help?), and
+  Experiment 7 vs the evidence rule alone (does the LLM add to the rule?).
+- Secondary, Holm across the two levels per comparison: vs item-KNN and vs
+  Experiment 1.
+- Descriptive: MRR, HR@1/5/10 and NDCG@5/10; how often the top letter is a
+  candidate with the session's highest evidence score; prompt agreement.
+
+A non-significant difference is not evidence that two methods are equal.

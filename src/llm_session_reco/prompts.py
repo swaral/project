@@ -166,6 +166,15 @@ CONTEXT_VARIANT_DESCRIPTION_TEMPLATES: dict[str, str] = {
         "link level: strong 3, medium 2, weak 1, none 0; plus 1 if it follows a recent "
         "past {noun}); a higher evidence score means more evidence from other users"
     ),
+    # Addendum v29 (Experiment 7): the same fields, plus a strict sentence
+    # after the instruction (CONTEXT_INSTRUCTION_SUFFIXES).
+    "context_evidence_v3": (
+        "{noun} title, the past {noun} it is most often chosen with by other users, "
+        "how strong that link is compared with the other candidates, the recent past "
+        "{noun} it most often follows, and an evidence score from 0 to 7 (2 points per "
+        "link level: strong 3, medium 2, weak 1, none 0; plus 1 if it follows a recent "
+        "past {noun}); a higher evidence score means more evidence from other users"
+    ),
     # Addendum v15 (Experiment 2b): two more semantic variants.
     "context_subgenre_v2": (
         "{noun} title, its sub-genre, the wider category that sub-genre belongs to, "
@@ -181,6 +190,7 @@ CONTEXT_VARIANT_DESCRIPTION_TEMPLATES: dict[str, str] = {
 FIELD_CONTEXT_VARIANTS: frozenset[str] = frozenset({
     "context_content_v2", "context_crowd_v2", "context_personal_v2", "context_collab_v2",
     "context_subgenre_v2", "context_format_v2", "context_evidence_v1", "context_evidence_v2",
+    "context_evidence_v3",
 })
 
 #: Lines added after every prompt's instruction for a context (Addendum v28).
@@ -191,6 +201,14 @@ CONTEXT_INSTRUCTION_SUFFIXES: dict[str, tuple[str, ...]] = {
         "this score a lot of weight, because it reflects what similar users actually",
         "chose. When candidates have similar scores, consider which title fits the",
         "user's history best.",
+    ),
+    # Addendum v29: the strict version, worded for one-letter answers.
+    "context_evidence_v3": (
+        "Each candidate has an evidence_score from 0 to 7 showing how strongly other",
+        "users connect it to this user's {noun}s. You must choose a candidate with the",
+        "highest evidence_score. If several candidates share the highest score, choose",
+        "the one whose title fits the user's history best. Never choose a candidate",
+        "with a lower evidence_score than another candidate.",
     ),
 }
 

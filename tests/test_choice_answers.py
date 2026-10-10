@@ -96,3 +96,14 @@ def test_choice_client_asks_for_one_token_with_logprobs(monkeypatch):
 def test_choice_client_fails_when_the_server_gives_no_logprobs(monkeypatch):
     with pytest.raises(LLMRequestError, match="logprobs"):
         _client_with(monkeypatch, {"choices": [{"message": {"content": "B"}}]}, []).generate("s", "u")
+
+
+def test_strict_sentence_follows_the_choice_instruction():
+    fields = ({}, {i: f"co_chosen_with=none; link=none; follows=none; evidence_score={i}" for i in (2, 3, 4)})
+    prompt = render_baseline_prompt([1], [2, 3, 4], TITLES, variant_id="skip_risk_v2",
+                                    context_variant_id="context_evidence_v3", item_fields=fields,
+                                    domain_noun="game", answer_format="choice")
+    text = prompt.user_message
+    strict = text.index("You must choose a candidate with the")
+    assert text.index("least likely to skip") < strict < text.index("Candidates (exactly 3")
+    assert "C. title=Heat (1995); co_chosen_with=none; link=none; follows=none; evidence_score=4" in text
