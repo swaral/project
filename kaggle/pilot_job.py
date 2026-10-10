@@ -64,8 +64,8 @@ BENCHMARK_POOLS = (
 # "evidence_guided" (Experiment 5: Experiment 4 plus a sentence suggesting the
 # score be given weight) and "choice" (Experiment 6: the Experiment 3 context,
 # answered with one letter whose token probabilities score the candidates).
-# Addendum v29 adds "strict_choice" (Experiment 7: the evidence fields plus a
-# strict sentence to choose the highest evidence score, answered with letters).
+# Addendum v29 adds "strict_choice" (Experiment 7: the Experiment 3 fields
+# plus the evidence rule as a strict sentence in words, answered with letters).
 EXPERIMENT = os.environ.get("PILOT_EXPERIMENT", "wording")
 STRATEGY_PROMPTS = (
     "baseline_scores_v1", "next_step_v2", "long_term_taste_v2", "closest_match_v2",

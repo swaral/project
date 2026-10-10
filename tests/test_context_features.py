@@ -140,3 +140,9 @@ def test_new_contexts_need_item_metadata_and_render():
                                     item_fields=fields, domain_noun="book")
     assert "2. title=Shrek (2001); format=DVD; price=$10.00; price_level=mid" in prompt.user_message
     assert "Item context format: book title, its format, its listed price" in prompt.user_message
+
+
+def test_strict_evidence_context_shows_the_collab_fields_unchanged():
+    builder = _builder()
+    assert (builder.fields("context_evidence_v3", 99, [1], [2, 5, 6])
+            == builder.fields("context_collab_v2", 99, [1], [2, 5, 6]))

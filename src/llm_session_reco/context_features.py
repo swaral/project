@@ -217,10 +217,11 @@ class ContextFeatureBuilder:
             }
             return history, candidates
 
-        if variant == "context_collab_v2":
+        if variant in ("context_collab_v2", "context_evidence_v3"):
+            # v3 (Addendum v29) shows the collab fields; only its instruction differs.
             return {}, self._collab_fields(recent, candidate_item_ids)
 
-        if variant in ("context_evidence_v1", "context_evidence_v2", "context_evidence_v3"):
+        if variant in ("context_evidence_v1", "context_evidence_v2"):
             # v2 (Addendum v28) shows the same fields; only its instruction differs.
             return {}, {
                 item: (f"co_chosen_with={co_with}; link={link}; follows={follows}; "

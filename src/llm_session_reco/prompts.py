@@ -166,14 +166,13 @@ CONTEXT_VARIANT_DESCRIPTION_TEMPLATES: dict[str, str] = {
         "link level: strong 3, medium 2, weak 1, none 0; plus 1 if it follows a recent "
         "past {noun}); a higher evidence score means more evidence from other users"
     ),
-    # Addendum v29 (Experiment 7): the same fields, plus a strict sentence
-    # after the instruction (CONTEXT_INSTRUCTION_SUFFIXES).
+    # Addendum v29 (Experiment 7): the context_collab_v2 fields (no score),
+    # plus a strict sentence in words after the instruction
+    # (CONTEXT_INSTRUCTION_SUFFIXES).
     "context_evidence_v3": (
         "{noun} title, the past {noun} it is most often chosen with by other users, "
-        "how strong that link is compared with the other candidates, the recent past "
-        "{noun} it most often follows, and an evidence score from 0 to 7 (2 points per "
-        "link level: strong 3, medium 2, weak 1, none 0; plus 1 if it follows a recent "
-        "past {noun}); a higher evidence score means more evidence from other users"
+        "how strong that link is compared with the other candidates, and the recent "
+        "past {noun} it most often follows"
     ),
     # Addendum v15 (Experiment 2b): two more semantic variants.
     "context_subgenre_v2": (
@@ -202,13 +201,15 @@ CONTEXT_INSTRUCTION_SUFFIXES: dict[str, tuple[str, ...]] = {
         "chose. When candidates have similar scores, consider which title fits the",
         "user's history best.",
     ),
-    # Addendum v29: the strict version, worded for one-letter answers.
+    # Addendum v29: the evidence rule in words, strict, for one-letter answers.
     "context_evidence_v3": (
-        "Each candidate has an evidence_score from 0 to 7 showing how strongly other",
-        "users connect it to this user's {noun}s. You must choose a candidate with the",
-        "highest evidence_score. If several candidates share the highest score, choose",
-        "the one whose title fits the user's history best. Never choose a candidate",
-        "with a lower evidence_score than another candidate.",
+        "Use the evidence about other users strictly. A candidate with link=strong",
+        "that also follows one of the user's recent {noun}s has the strongest",
+        "evidence; next comes link=strong without follows; then link=medium with",
+        "follows; then link=medium; then link=weak with follows; then link=weak;",
+        "candidates with link=none have no evidence. You must choose a candidate",
+        "from the strongest evidence group that is present. If several candidates",
+        "are in that group, choose the one whose title fits the user's history best.",
     ),
 }
 

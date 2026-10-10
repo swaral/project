@@ -75,7 +75,8 @@ def main() -> None:
         "score (Experiment 4, Addendum v27), Experiment 4 with a sentence suggesting the "
         "score be weighted (evidence_guided, Experiment 5) or the Experiment 3 context "
         "answered with one letter scored by its probabilities (choice, Experiment 6; both "
-        "Addendum v28), the evidence fields with a strict sentence answered with letters "
+        "Addendum v28), the Experiment 3 fields with the evidence rule as a strict sentence, "
+        "answered with letters "
         "(strict_choice, Experiment 7, Addendum v29), or the retired 4 contexts "
         "with co-purchase (context; only to reproduce Experiment 2)",
     )
