@@ -50,6 +50,7 @@ CONTEXT_V2_VARIANTS = (
     "context_subgenre_v2",
     "context_format_v2",
     "context_evidence_v1",
+    "context_evidence_v2",
 )
 
 #: Points per link level in the evidence rule (Addendum v27).
@@ -218,7 +219,8 @@ class ContextFeatureBuilder:
         if variant == "context_collab_v2":
             return {}, self._collab_fields(recent, candidate_item_ids)
 
-        if variant == "context_evidence_v1":
+        if variant in ("context_evidence_v1", "context_evidence_v2"):
+            # v2 (Addendum v28) shows the same fields; only its instruction differs.
             return {}, {
                 item: (f"co_chosen_with={co_with}; link={link}; follows={follows}; "
                        f"evidence_score={evidence_rule_score(link, follows != 'none')}")

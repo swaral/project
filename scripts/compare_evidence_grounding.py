@@ -19,6 +19,13 @@ has the session's highest evidence score.
 Accuracy uses reciprocal rank with the paired sign-flip test and a paired
 bootstrap 95% CI. Each run's debiased ensemble uses slot priors fitted on its
 own validation sessions where all eight prompts parsed.
+
+Addendum v28 reuses this design for Experiments 5 and 6: ``--evidence-context``
+and ``--baseline-context`` name the run under test and the run it is compared
+with (Experiment 5: ``context_evidence_v2`` vs ``context_evidence_v1``;
+Experiment 6: its ``context_collab_v2`` choice run vs Experiment 3). It also
+reports, per run, the share of test sessions where the target is in the top
+five of all eight prompts, of none, or of some (correct-and-stable).
 """
 
 from __future__ import annotations
@@ -68,12 +75,24 @@ def _debiased(answers: dict[str, dict], split: dict[str, str]) -> dict[str, dict
     return {s: mean_scores([calibrated_scores(a, priors) for a in aa.values()]) for s, aa in answers.items()}
 
 
+def _stability(answers: dict, target: int) -> str:
+    """Target in the top five of all prompts, of none, or of some (tie-aware)."""
+
+    hits = [tie_aware_metrics(a.item_scores, target)["HR@5"] for a in answers.values()]
+    if all(h == 1.0 for h in hits):
+        return "all_prompts_top5"
+    if all(h == 0.0 for h in hits):
+        return "no_prompt_top5"
+    return "some_prompts_top5"
+
+
 def evaluate_cell(evidence_trials: list[dict], grounded_trials: list[dict], title_trials: list[dict],
                   pools: list[dict], evidence_rule: Ranker, item_knn: Ranker, *,
-                  n_boot: int = 2000, seed: int = 0) -> dict:
+                  n_boot: int = 2000, seed: int = 0, evidence_context: str = EVIDENCE_CONTEXT,
+                  baseline_context: str = GROUNDING_CONTEXT) -> dict:
     split = {p["session_id"]: p["split"] for p in pools}
-    runs = {"evidence": _complete(evidence_trials, split, EVIDENCE_CONTEXT),
-            "grounded": _complete(grounded_trials, split, GROUNDING_CONTEXT),
+    runs = {"evidence": _complete(evidence_trials, split, evidence_context),
+            "grounded": _complete(grounded_trials, split, baseline_context),
             "title_only": _complete(title_trials, split, TITLE_CONTEXT)}
     debiased = {name: _debiased(answers, split) for name, answers in runs.items()}
     records = {r["session_id"]: r for r in evidence_trials if r["session_id"] in split}
@@ -87,6 +106,7 @@ def evaluate_cell(evidence_trials: list[dict], grounded_trials: list[dict], titl
     rr: dict[str, list[float]] = {k: [] for k in ("evidence", "grounded", "title_only", "rule", "item_knn")}
     agreement = {"evidence": [], "grounded": []}
     follows_rule = []
+    stability = {name: [] for name in runs}
     for s in test:
         record = records[s]
         pool, target, prefix = list(record["candidate_item_ids"]), record["target_item_id"], record["prefix_item_ids"]
@@ -97,13 +117,22 @@ def evaluate_cell(evidence_trials: list[dict], grounded_trials: list[dict], titl
         rr["item_knn"].append(tie_aware_metrics(item_knn(prefix, pool), target)["RR"])
         for name in agreement:
             agreement[name].append(_agreement(runs[name][s], pool))
+        for name in stability:
+            stability[name].append(_stability(runs[name][s], target))
         top = max(debiased["evidence"][s].values())
         best = [i for i, v in debiased["evidence"][s].items() if v == top]
         follows_rule.append(float(np.mean([rule[i] == max(rule.values()) for i in best])))
     flat = [len(set(a.item_scores.values())) == 1 for aa in runs["evidence"].values() for a in aa.values()]
     cmp = lambda a, b: _compare(rr[a], rr[b], n_boot=n_boot, seed=seed)  # noqa: E731
     return {
+        "evidence_context": evidence_context,
+        "baseline_context": baseline_context,
         "test_sessions_compared": len(test),
+        "correct_and_stable": {
+            name: {kind: float(np.mean([v == kind for v in values])) if values else None
+                   for kind in ("all_prompts_top5", "some_prompts_top5", "no_prompt_top5")}
+            for name, values in stability.items()
+        },
         "mrr": {k: float(np.mean(v)) for k, v in rr.items()},
         "agreement_tau_b": {k: float(np.mean(v)) for k, v in agreement.items()},
         "flat_answer_share_evidence": float(np.mean(flat)),
@@ -145,6 +174,10 @@ def main() -> None:
                         metavar=("NAME", "POOLS", "EVIDENCE_TRIALS", "GROUNDED_TRIALS", "TITLE_TRIALS"),
                         help="one cell: a label, its pools JSONL and the Experiment 4, 3 and 1 trials JSONL")
     parser.add_argument("--domain", required=True)
+    parser.add_argument("--evidence-context", default=EVIDENCE_CONTEXT,
+                        help="context of the run under test (EVIDENCE_TRIALS)")
+    parser.add_argument("--baseline-context", default=GROUNDING_CONTEXT,
+                        help="context of the run it is compared with (GROUNDED_TRIALS)")
     parser.add_argument("--items-file", type=Path, required=True)
     parser.add_argument("--data-root", type=Path, default=Path("data/raw"))
     parser.add_argument("--processed-dir", type=Path, default=Path("data/processed"))
@@ -155,11 +188,13 @@ def main() -> None:
     evidence_rule, item_knn = _rankers(args.domain, args.data_root, args.processed_dir, args.items_file)
     cells = {name: evaluate_cell(read_jsonl(Path(e)), read_jsonl(Path(g)), read_jsonl(Path(t)),
                                  read_jsonl(Path(pools)), evidence_rule, item_knn,
-                                 n_boot=args.n_boot, seed=args.seed)
+                                 n_boot=args.n_boot, seed=args.seed,
+                                 evidence_context=args.evidence_context,
+                                 baseline_context=args.baseline_context)
              for name, pools, e, g, t in args.cell}
     holm_across_cells(cells)
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps({"cells": cells, "note": "pre-registered in Addendum v27"}, indent=2),
+    args.output.write_text(json.dumps({"cells": cells, "note": "pre-registered in Addenda v27/v28"}, indent=2),
                            encoding="utf-8")
     for name, c in cells.items():
         m = c["mrr"]

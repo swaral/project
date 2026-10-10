@@ -81,6 +81,57 @@ STRATEGY_PROMPT_SET: tuple[str, ...] = (
 PROMPT_VARIANT_INSTRUCTIONS = PROMPT_VARIANT_INSTRUCTION_TEMPLATES
 
 
+#: Experiment 6 (Addendum v28): the eight strategy prompts asking for one
+#: candidate letter instead of 20 scores. The model's probability for each
+#: letter becomes that candidate's score (run_ensemble.py --answer-format).
+CHOICE_INSTRUCTION_TEMPLATES: dict[str, tuple[str, ...]] = {
+    "baseline_scores_v1": (
+        "Which candidate is the user most likely to interact with next?",
+    ),
+    "next_step_v2": (
+        "Look at the last few {noun}s the user chose. Which candidate would most",
+        "naturally come right after them, like the next part of a series or the",
+        "obvious follow-up?",
+    ),
+    "long_term_taste_v2": (
+        "Look at the whole history and find what the user likes again and again",
+        "(type, style, theme). Which candidate best fits that lasting taste?",
+    ),
+    "closest_match_v2": (
+        "For each candidate, find the one {noun} in the history it is most like.",
+        "Which candidate has the closest match?",
+    ),
+    "rule_out_rank_v2": (
+        "First rule out the candidates that clearly do not fit this user. Of the",
+        "remaining candidates, which fits best?",
+    ),
+    "preference_enjoy_v2": (
+        "Based on the user's history, which candidate would this user enjoy most?",
+    ),
+    "preference_pick_now_v2": (
+        "Imagine you are this user and you just chose the {noun}s above. Which",
+        "candidate would you pick next?",
+    ),
+    "skip_risk_v2": (
+        "Which candidate is the user least likely to skip or ignore?",
+    ),
+}
+
+#: Answer formats: 20 written scores, or one letter whose probabilities score
+#: the candidates (letters A, B, ... from the top, or reversed for the
+#: label-bias check of Addendum v28).
+ANSWER_FORMATS: tuple[str, ...] = ("scores", "choice", "choice_reversed")
+
+
+def choice_labels(candidate_count: int, *, reverse: bool = False) -> list[str]:
+    """Letter label for each presented position."""
+
+    if not 1 <= candidate_count <= 26:
+        raise ValueError("choice answers need between 1 and 26 candidates")
+    letters = [chr(ord("A") + i) for i in range(candidate_count)]
+    return letters[::-1] if reverse else letters
+
+
 CONTEXT_VARIANT_DESCRIPTION_TEMPLATES: dict[str, str] = {
     "context_title_v1": "{noun} titles only",
     "context_genre_v1": "{noun} titles and genres",
@@ -106,6 +157,15 @@ CONTEXT_VARIANT_DESCRIPTION_TEMPLATES: dict[str, str] = {
         "link level: strong 3, medium 2, weak 1, none 0; plus 1 if it follows a recent "
         "past {noun}); a higher evidence score means more evidence from other users"
     ),
+    # Addendum v28 (Experiment 5): the same fields, plus a guidance sentence
+    # after the instruction (CONTEXT_INSTRUCTION_SUFFIXES).
+    "context_evidence_v2": (
+        "{noun} title, the past {noun} it is most often chosen with by other users, "
+        "how strong that link is compared with the other candidates, the recent past "
+        "{noun} it most often follows, and an evidence score from 0 to 7 (2 points per "
+        "link level: strong 3, medium 2, weak 1, none 0; plus 1 if it follows a recent "
+        "past {noun}); a higher evidence score means more evidence from other users"
+    ),
     # Addendum v15 (Experiment 2b): two more semantic variants.
     "context_subgenre_v2": (
         "{noun} title, its sub-genre, the wider category that sub-genre belongs to, "
@@ -120,8 +180,19 @@ CONTEXT_VARIANT_DESCRIPTION_TEMPLATES: dict[str, str] = {
 #: Context variants whose fields are supplied by the caller via ``item_fields``.
 FIELD_CONTEXT_VARIANTS: frozenset[str] = frozenset({
     "context_content_v2", "context_crowd_v2", "context_personal_v2", "context_collab_v2",
-    "context_subgenre_v2", "context_format_v2", "context_evidence_v1",
+    "context_subgenre_v2", "context_format_v2", "context_evidence_v1", "context_evidence_v2",
 })
+
+#: Lines added after every prompt's instruction for a context (Addendum v28).
+CONTEXT_INSTRUCTION_SUFFIXES: dict[str, tuple[str, ...]] = {
+    "context_evidence_v2": (
+        "Each candidate has an evidence_score from 0 to 7 showing how strongly other",
+        "users connect it to this user's {noun}s. It is usually a good idea to give",
+        "this score a lot of weight, because it reflects what similar users actually",
+        "chose. When candidates have similar scores, consider which title fits the",
+        "user's history best.",
+    ),
+}
 
 #: Experiment 2b (Addendum v15): the semantic contexts. The co-purchase
 #: context (context_collab_v2) is retired from runs; its code stays so the
@@ -215,12 +286,17 @@ def render_baseline_prompt(
     item_genres: Mapping[int, str] | None = None,
     domain_noun: str = "movie",
     item_fields: tuple[Mapping[int, str], Mapping[int, str]] | None = None,
+    answer_format: str = "scores",
 ) -> RenderedPrompt:
     """Render the fixed, neutral baseline recommendation prompt.
 
     The target item is intentionally not an argument. Only the session prefix
     and candidate pool are rendered, so the target cannot leak into the prompt.
     Candidate order is preserved exactly as supplied by Step 3.
+
+    ``answer_format`` "scores" asks for 20 scores in JSON; "choice" and
+    "choice_reversed" label the candidates with letters and ask for one letter
+    (Addendum v28), whose probabilities the runner turns into scores.
     """
 
     prefix = [int(item_id) for item_id in prefix_item_ids]
@@ -241,7 +317,14 @@ def render_baseline_prompt(
         raise ValueError(
             f"Unknown context variant {context_variant_id!r}; supported variants: {supported}"
         )
+    if answer_format not in ANSWER_FORMATS:
+        raise ValueError(f"answer_format must be one of {ANSWER_FORMATS}")
+    choice = answer_format != "scores"
+    if choice and variant_id not in CHOICE_INSTRUCTION_TEMPLATES:
+        raise ValueError(f"prompt variant {variant_id!r} has no choice instruction")
     candidate_count = len(candidates)
+    labels = (choice_labels(candidate_count, reverse=answer_format == "choice_reversed")
+              if choice else list(range(1, candidate_count + 1)))
     field_context = context_variant_id in FIELD_CONTEXT_VARIANTS
     if field_context and item_fields is None:
         raise ValueError(f"item_fields is required for context variant {context_variant_id}")
@@ -267,7 +350,7 @@ def render_baseline_prompt(
             item_genres=item_genres,
             fields=candidate_fields,
         )
-        for index, item_id in enumerate(candidates, start=1)
+        for index, item_id in zip(labels, candidates)
     ]
     evidence = (
         "the item information shown and the history"
@@ -280,13 +363,44 @@ def render_baseline_prompt(
         "Rank only the numbered candidate positions and follow the requested "
         "JSON format exactly."
     )
+    templates = CHOICE_INSTRUCTION_TEMPLATES if choice else PROMPT_VARIANT_INSTRUCTION_TEMPLATES
     instruction_lines = [
         line.format(noun=domain_noun)
-        for line in PROMPT_VARIANT_INSTRUCTION_TEMPLATES[variant_id]
+        for line in (*templates[variant_id], *CONTEXT_INSTRUCTION_SUFFIXES.get(context_variant_id, ()))
     ]
     context_description = CONTEXT_VARIANT_DESCRIPTION_TEMPLATES[
         context_variant_id
     ].format(noun=domain_noun)
+    if choice:
+        system_message = (
+            f"You are a precise next-item {domain_noun} recommendation system. "
+            "Choose one candidate and answer with its letter only."
+        )
+        return RenderedPrompt(
+            variant_id=variant_id,
+            system_message=system_message,
+            user_message="\n".join(
+                [
+                    f"The following {domain_noun}s were previously interacted with by the user,",
+                    "listed in chronological order:",
+                    "",
+                    *history_lines,
+                    "",
+                    f"Item context format: {context_description}.",
+                    "",
+                    *instruction_lines,
+                    "",
+                    f"Candidates (exactly {candidate_count}, each labelled with a letter):",
+                    *candidate_lines,
+                    "",
+                    "Rules:",
+                    "- Answer with the letter of exactly one candidate.",
+                    f"- Use only {evidence}; do not choose by the letter or the position in the list.",
+                    "- Return only the letter, with no other text.",
+                ]
+            ),
+            context_variant_id=context_variant_id,
+        )
     user_message = "\n".join(
         [
             f"The following {domain_noun}s were previously interacted with by the user,",

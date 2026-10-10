@@ -67,11 +67,15 @@ def main() -> None:
     parser.add_argument(
         "--experiment",
         default="wording",
-        choices=("wording", "strategy", "context", "context2b", "grounded", "evidence"),
+        choices=("wording", "strategy", "context", "context2b", "grounded", "evidence",
+                 "evidence_guided", "choice"),
         help="ensemble members: original wordings, 8 strategy prompts (Experiment 1), "
         "5 semantic contexts (Experiment 2b), the 8 strategy prompts grounded with "
         "co-purchase evidence (Experiment 3, Addendum v20), the same plus the evidence-rule "
-        "score (Experiment 4, Addendum v27), or the retired 4 contexts "
+        "score (Experiment 4, Addendum v27), Experiment 4 with a sentence suggesting the "
+        "score be weighted (evidence_guided, Experiment 5) or the Experiment 3 context "
+        "answered with one letter scored by its probabilities (choice, Experiment 6; both "
+        "Addendum v28), or the retired 4 contexts "
         "with co-purchase (context; only to reproduce Experiment 2)",
     )
     parser.add_argument("--ladder-sessions", type=int, default=300,
@@ -128,7 +132,7 @@ def main() -> None:
     if args.context != "title":
         suffix += f"-{args.context}"
     if args.experiment != "wording":
-        suffix = f"{size}-{args.experiment}-ladder"
+        suffix = f"{size}-{args.experiment.replace('_', '-')}-ladder"
         if "recency_matched" in pools:
             # Keep L1-L4 runs apart from the earlier L1-L3 kernels.
             suffix += "-l4"

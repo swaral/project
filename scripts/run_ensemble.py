@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import random
 import re
 import time
@@ -29,10 +30,39 @@ from llm_session_reco.llm_client import (
 from llm_session_reco.movielens import load_movies
 from llm_session_reco.parser import parse_ranking
 from llm_session_reco.prompts import (
+    ANSWER_FORMATS,
     CONTEXT_VARIANT_DESCRIPTION_TEMPLATES,
     FIELD_CONTEXT_VARIANTS,
+    choice_labels,
     render_baseline_prompt,
 )
+
+#: Choice answers (Addendum v28): a letter with probability p gets the score
+#: 100 + 100 * ln(p) / CHOICE_LOG_RANGE, clipped to 0..100, so p = 1 scores 100
+#: and p <= e**-30 scores 0. Letters missing from the server's top
+#: alternatives also score 0. The map is monotonic, so it keeps the order.
+CHOICE_LOG_RANGE = 30.0
+
+
+def choice_scores(
+    top_logprobs: list[dict[str, object]], labels: list[str]
+) -> tuple[list[float], dict[str, float]]:
+    """Scores per presented position, and each letter's probability.
+
+    Probabilities of tokens that equal a letter after stripping white space
+    (``"A"`` and ``" A"``) are summed; lowercase tokens do not count.
+    """
+
+    probabilities = {label: 0.0 for label in labels}
+    for entry in top_logprobs:
+        token = str(entry["token"]).strip()
+        if token in probabilities:
+            probabilities[token] += math.exp(float(entry["logprob"]))
+    scores = [
+        min(100.0, max(0.0, 100.0 + 100.0 * math.log(p) / CHOICE_LOG_RANGE)) if p > 0 else 0.0
+        for p in (probabilities[label] for label in labels)
+    ]
+    return scores, probabilities
 
 DEFAULT_MEMBERS: tuple[tuple[str, str], ...] = (
     ("baseline_scores_v1", "context_title_v1"),
@@ -182,6 +212,7 @@ def _client(args: argparse.Namespace, *, candidate_count: int):
         timeout_seconds=args.timeout,
         json_mode=not args.no_json_mode,
         candidate_count=candidate_count,
+        choice_mode=args.answer_format != "scores",
     )
 
 
@@ -416,6 +447,14 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--max-tokens", type=int, default=256)
     parser.add_argument("--timeout", type=int, default=600)
     parser.add_argument("--no-json-mode", action="store_true")
+    parser.add_argument(
+        "--answer-format",
+        choices=ANSWER_FORMATS,
+        default="scores",
+        help="scores: 20 scores in JSON; choice: one letter, scored by its token "
+        "probabilities (Addendum v28); choice_reversed: the same with the letters "
+        "assigned from the bottom of the list (label-bias check)",
+    )
     parser.add_argument("--continue-on-error", action="store_true")
     parser.add_argument(
         "--resume",
@@ -568,11 +607,27 @@ def main() -> None:
                     item_genres=item_genres,
                     domain_noun=domain_noun,
                     item_fields=item_fields,
+                    answer_format=args.answer_format,
                 )
                 try:
                     response = client.generate(prompt.system_message, prompt.user_message)
+                    choice_details = {}
+                    scores_text = response.raw_text
+                    if args.answer_format != "scores":
+                        labels = choice_labels(
+                            len(presented_item_ids),
+                            reverse=args.answer_format == "choice_reversed",
+                        )
+                        letter_scores, probabilities = choice_scores(response.top_logprobs or [], labels)
+                        scores_text = json.dumps({"scores": letter_scores})
+                        choice_details = {
+                            "answer_format": args.answer_format,
+                            "letter_labels": labels,
+                            "letter_probabilities": probabilities,
+                            "top_logprobs": response.top_logprobs,
+                        }
                     parsed = parse_ranking(
-                        response.raw_text,
+                        scores_text,
                         presented_item_ids,
                         target_item_id=target_item_id,
                     )
@@ -591,6 +646,7 @@ def main() -> None:
                             # position_scores/ranked_positions below refer to
                             # this presented order, not the stored pool order.
                             "presented_candidate_item_ids": presented_item_ids,
+                            **choice_details,
                             **parsed.to_dict(),
                         }
                     )

@@ -71,4 +71,18 @@ def test_evidence_experiment_gets_its_own_kernel_and_reuses_title_orders(tmp_pat
     assert evidence["id"] != grounded["id"] and "evidence" in evidence["id"]
     script = (tmp_path / "run_pilot.py").read_text(encoding="utf-8")
     assert "EXPERIMENT = 'evidence'" in script
-    assert 'EXPERIMENT in ("grounded", "evidence")' in script
+    assert 'TITLE_KEYED_EXPERIMENTS = ("grounded", "evidence"' in script
+
+
+def test_experiments_5_and_6_get_their_own_kernels_and_diagnostic_units(tmp_path):
+    args = ("--domains", "amazon_games", "--pools", "random,popularity_matched,attribute_matched",
+            "--conditions", "shuffled", "--sessions", "500")
+    ids = set()
+    for experiment, extra in (("evidence_guided", "repeat"), ("choice", "reversed")):
+        meta = _metadata(tmp_path, "--experiment", experiment, *args)
+        assert len(meta["title"]) <= 50
+        ids.add(meta["id"])
+        script = (tmp_path / "run_pilot.py").read_text(encoding="utf-8")
+        assert f"EXPERIMENT = '{experiment}'" in script
+        assert f'"{experiment}": ("{extra}"' in script
+    assert len(ids) == 2

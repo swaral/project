@@ -1,5 +1,7 @@
 import random
 
+import pytest
+
 from scripts.compare_evidence_grounding import EVIDENCE_CONTEXT, evaluate_cell, holm_across_cells
 from scripts.compare_grounding import GROUNDING_CONTEXT, TITLE_CONTEXT
 
@@ -49,6 +51,9 @@ def test_evidence_run_is_compared_with_grounding_and_the_rule():
     assert cell["primary"]["evidence_vs_grounded"]["mean_difference"] > 0
     assert cell["primary"]["evidence_vs_rule"]["mean_difference"] > 0
     assert cell["flat_answer_share_evidence"] == 0.0
+    stable = cell["correct_and_stable"]["evidence"]
+    assert sum(stable.values()) == pytest.approx(1.0)
+    assert stable["all_prompts_top5"] > cell["correct_and_stable"]["title_only"]["all_prompts_top5"]
     cells = {"L1": cell, "L2": dict(cell, primary={k: dict(v) for k, v in cell["primary"].items()},
                                      secondary={k: dict(v) for k, v in cell["secondary"].items()})}
     holm_across_cells(cells)

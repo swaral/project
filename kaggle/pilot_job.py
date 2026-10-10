@@ -60,7 +60,10 @@ BENCHMARK_POOLS = (
 # Addendum v20 adds "grounded" (the eight strategy prompts x the co-purchase
 # context, each shown the candidate order it saw in the title-only run).
 # Addendum v27 adds "evidence" (the same, with the evidence-rule score added
-# to the co-purchase fields; Experiment 4).
+# to the co-purchase fields; Experiment 4). Addendum v28 adds
+# "evidence_guided" (Experiment 5: Experiment 4 plus a sentence suggesting the
+# score be given weight) and "choice" (Experiment 6: the Experiment 3 context,
+# answered with one letter whose token probabilities score the candidates).
 EXPERIMENT = os.environ.get("PILOT_EXPERIMENT", "wording")
 STRATEGY_PROMPTS = (
     "baseline_scores_v1", "next_step_v2", "long_term_taste_v2", "closest_match_v2",
@@ -74,6 +77,17 @@ SEMANTIC_CONTEXTS = (
 CONTEXT_EXPERIMENTS = ("context", "context2b")
 GROUNDING_CONTEXT = "context_collab_v2"
 EVIDENCE_CONTEXT = "context_evidence_v1"
+GUIDED_EVIDENCE_CONTEXT = "context_evidence_v2"
+# Experiments whose candidate order per (session, prompt) is keyed to the
+# title-only run, so only the context or answer format changes.
+TITLE_KEYED_EXPERIMENTS = ("grounded", "evidence", "evidence_guided", "choice")
+# Addendum v28 diagnostics: the first EXTRA_CHUNKS chunks of the L2 sample
+# (100 sessions) run once more, unchanged (Experiment 5: repeat noise) or
+# with the letters reversed (Experiment 6: label bias). Not part of the
+# pre-registered comparisons' sessions.
+EXTRA_UNITS = {"evidence_guided": ("repeat", []),
+               "choice": ("reversed", ["--answer-format", "choice_reversed"])}
+EXTRA_CHUNKS = 4
 # Ladder levels L1 (random), L3 (attribute_matched) and L4 (recency_matched)
 # use a seeded subset of the L2 (popularity_matched) sample, so every level
 # scores the same users (L4 only those of them that are matchable).
@@ -259,6 +273,21 @@ def warm_up(port):
     urllib.request.urlopen(request, timeout=600).read()
 
 
+def check_logprobs(port):
+    """Choice answers need token probabilities: stop early if the server gives none."""
+    body = json.dumps({"model": MODEL, "max_tokens": 1, "temperature": 0, "logprobs": True,
+                       "top_logprobs": 20,
+                       "messages": [{"role": "user", "content": "Answer with one letter: A or B?"}]}).encode()
+    request = urllib.request.Request(f"http://127.0.0.1:{port}/v1/chat/completions", data=body,
+                                     headers={"Content-Type": "application/json"})
+    choice = json.loads(urllib.request.urlopen(request, timeout=600).read())["choices"][0]
+    top = ((choice.get("logprobs") or {}).get("content") or [{}])[0].get("top_logprobs") or []
+    if not top:
+        raise RuntimeError(f"Ollama on port {port} returned no top_logprobs; choice answers cannot be scored")
+    log(f"port {port} returns {len(top)} top_logprobs")
+    return len(top)
+
+
 def prepare_data():
     python = sys.executable
     for domain in DOMAINS:
@@ -338,6 +367,10 @@ def member_args():
         members = [f"{p}:{GROUNDING_CONTEXT}" for p in STRATEGY_PROMPTS]
     elif EXPERIMENT == "evidence":
         members = [f"{p}:{EVIDENCE_CONTEXT}" for p in STRATEGY_PROMPTS]
+    elif EXPERIMENT == "evidence_guided":
+        members = [f"{p}:{GUIDED_EVIDENCE_CONTEXT}" for p in STRATEGY_PROMPTS]
+    elif EXPERIMENT == "choice":
+        members = [f"{p}:{GROUNDING_CONTEXT}" for p in STRATEGY_PROMPTS]
     elif EXPERIMENT == "context":
         members = [f"baseline_scores_v1:{c}" for c in FIELD_CONTEXTS]
     elif EXPERIMENT == "context2b":
@@ -394,6 +427,31 @@ def plan_units(plan):
     return units
 
 
+def answer_args():
+    return ["--answer-format", "choice"] if EXPERIMENT == "choice" else []
+
+
+def extra_units(plan):
+    """Addendum v28 diagnostic units, queued after every planned unit."""
+    if EXPERIMENT not in EXTRA_UNITS or ("popularity_matched", "shuffled") not in plan:
+        return []
+    tag, answer = EXTRA_UNITS[EXPERIMENT]
+    units = []
+    for domain in DOMAINS:
+        name = f"{run_name(domain, 'popularity_matched', 'shuffled')}_{tag}"
+        prefix = DOMAINS[domain]["prefix"]
+        for index in range(EXTRA_CHUNKS):
+            args = pool_args(domain, "popularity_matched")
+            args[args.index("--candidates") + 1] = (
+                f"data/processed/{prefix}_pool_popularity_matched_pilot_chunk{index}.jsonl")
+            label = f"{name}_chunk{index}"
+            units.append({"run": ("extra", tag), "name": name, "label": label, "domain": domain,
+                          "pool": "popularity_matched", "condition": "shuffled", "args": args,
+                          "answer": answer, "output": OUT / f"{label}_pilot_trials.jsonl",
+                          "log": OUT / f"{label}_run.log", "done": threading.Event()})
+    return units
+
+
 def run_unit(unit, port, minutes):
     cmd = [sys.executable, "scripts/run_ensemble.py",
            "--provider", "chat-completions", "--model", MODEL,
@@ -402,10 +460,11 @@ def run_unit(unit, port, minutes):
            *sample_args(unit["pool"]),
            "--continue-on-error", "--resume",
            "--max-runtime-minutes", str(minutes),
-           "--output", str(unit["output"])]
+           "--output", str(unit["output"]),
+           *unit.get("answer", answer_args())]
     if unit["condition"] == "shuffled":
         cmd += ["--shuffle-candidates", "--shuffle-seed", "0"]
-        if EXPERIMENT in ("grounded", "evidence"):
+        if EXPERIMENT in TITLE_KEYED_EXPERIMENTS:
             # Same order per (session, prompt) as Experiment 1, so only the context changes.
             cmd += ["--shuffle-key-context", "context_title_v1"]
     log(f"starting {unit['label']} on port {port}: " + " ".join(cmd))
@@ -558,6 +617,7 @@ def main():
         log(f"WARNING: model digest {digest} differs from frozen {EXPECTED_DIGEST}")
     for port in GPU_PORTS:
         warm_up(port)
+    top_logprobs = [check_logprobs(port) for port in GPU_PORTS] if EXPERIMENT == "choice" else None
 
     manifest = {
         "started_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(started)),
@@ -576,6 +636,8 @@ def main():
         "domains": list(DOMAINS),
         "context": CONTEXT,
         "experiment": EXPERIMENT,
+        "answer_format": "choice" if EXPERIMENT == "choice" else "scores",
+        "top_logprobs_returned": top_logprobs,
         "ladder_sessions_per_domain": LADDER_SESSIONS,
         "sample_seed": 0,
         "code_sha256": hashlib.sha256(PAYLOAD.encode()).hexdigest(),
@@ -588,8 +650,9 @@ def main():
     plan = [(pool, condition) for pool in POOLS for condition in CONDITIONS
             if pool == "stress" or condition == "shuffled"]
     units = plan_units(plan)
+    extras = extra_units(plan)
     work = queue.Queue()
-    for unit in units:
+    for unit in units + extras:
         work.put(unit)
     failures = []
     for port in GPU_PORTS:
@@ -608,9 +671,17 @@ def main():
         key = condition if pool == "stress" else f"{pool}_{condition}"
         summary[key] = analyse(condition) if pool == "stress" else analyse_benchmark(pool, condition)
         (OUT / "summary.json").write_text(json.dumps(summary, indent=2))
+    # Addendum v28 diagnostics: merged into their own trials files, analysed offline.
+    for unit in extras:
+        unit["done"].wait()
+    for name in dict.fromkeys(unit["name"] for unit in extras):
+        merge_run(name, [unit for unit in extras if unit["name"] == name])
     summary["context_ok"] = all(
         domain["max_prompt_tokens"] < CONTEXT_LENGTH
         for runs in summary.values() for domain in runs.values())
+    if extras:
+        summary["extra_runs"] = {name: sum(1 for _ in open(OUT / f"{name}_pilot_trials.jsonl"))
+                                 for name in dict.fromkeys(unit["name"] for unit in extras)}
     summary["elapsed_minutes"] = round((time.time() - started) / 60, 1)
     manifest["finished_utc"] = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     (OUT / "run_manifest.json").write_text(json.dumps(manifest, indent=2))

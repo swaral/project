@@ -21,6 +21,14 @@ class LLMResponse:
     request_id: str | None
     latency_ms: float | None
     usage: dict[str, object] | None
+    # Choice mode (Addendum v28): the first answer token's top alternatives,
+    # as [{"token": ..., "logprob": ...}, ...].
+    top_logprobs: list[dict[str, object]] | None = None
+
+
+#: Alternatives requested for the answer token in choice mode (the OpenAI
+#: limit); letters outside them get the lowest score (Addendum v28).
+TOP_LOGPROBS = 20
 
 
 class LLMRequestError(RuntimeError):
@@ -99,6 +107,7 @@ class ChatCompletionsClient:
         timeout_seconds: int = 120,
         json_mode: bool = True,
         candidate_count: int = 20,
+        choice_mode: bool = False,
     ) -> None:
         if not model.strip():
             raise ValueError("model cannot be empty")
@@ -118,8 +127,9 @@ class ChatCompletionsClient:
         self.top_p = top_p
         self.max_tokens = max_tokens
         self.timeout_seconds = timeout_seconds
-        self.json_mode = json_mode
+        self.json_mode = json_mode and not choice_mode
         self.candidate_count = candidate_count
+        self.choice_mode = choice_mode
 
     @staticmethod
     def _scores_schema(candidate_count: int) -> dict[str, object]:
@@ -153,6 +163,7 @@ class ChatCompletionsClient:
                 "candidate_scores_schema" if self.json_mode else None
             ),
             "candidate_count": self.candidate_count,
+            "choice_mode": self.choice_mode,
         }
 
     @staticmethod
@@ -183,6 +194,11 @@ class ChatCompletionsClient:
             "top_p": self.top_p,
             "max_tokens": self.max_tokens,
         }
+        if self.choice_mode:
+            # One answer token; its top alternatives score every candidate letter.
+            payload["max_tokens"] = 1
+            payload["logprobs"] = True
+            payload["top_logprobs"] = TOP_LOGPROBS
         if self.json_mode:
             payload["response_format"] = {
                 "type": "json_schema",
@@ -226,6 +242,19 @@ class ChatCompletionsClient:
 
         usage = response_payload.get("usage")
         usage_dict = dict(usage) if isinstance(usage, Mapping) else None
+        top_logprobs = None
+        if self.choice_mode:
+            logprobs = first_choice.get("logprobs")
+            content = logprobs.get("content") if isinstance(logprobs, Mapping) else None
+            if not isinstance(content, list) or not content or not isinstance(content[0], Mapping):
+                raise LLMRequestError("choice mode needs token logprobs, but the server returned none")
+            top_logprobs = [
+                {"token": str(t.get("token")), "logprob": float(t.get("logprob"))}
+                for t in content[0].get("top_logprobs") or []
+                if isinstance(t, Mapping)
+            ]
+            if not top_logprobs:
+                raise LLMRequestError("choice mode response has no top_logprobs")
         return LLMResponse(
             raw_text=self._content(first_choice),
             model=str(response_payload.get("model", self.model)),
@@ -236,6 +265,7 @@ class ChatCompletionsClient:
             ),
             latency_ms=(time.perf_counter() - started) * 1000,
             usage=usage_dict,
+            top_logprobs=top_logprobs,
         )
 
 
@@ -250,6 +280,7 @@ def create_client(
     timeout_seconds: int,
     json_mode: bool,
     candidate_count: int,
+    choice_mode: bool = False,
 ):
     if provider == "stub":
         return StubLLMClient()
@@ -286,4 +317,5 @@ def create_client(
         timeout_seconds=timeout_seconds,
         json_mode=json_mode,
         candidate_count=candidate_count,
+        choice_mode=choice_mode,
     )

@@ -1824,3 +1824,70 @@ Reading: a significant positive P1 means the explicit score helps the LLM
 use the evidence; a significant positive P2 means the LLM adds ranking
 information beyond the score it is shown. A non-significant difference is
 not evidence that two methods are equal.
+
+## Addendum v28: Experiments 5 and 6 (Qwen 3B, Games)
+
+Recorded 2026-10-10, before any Experiment 5 or 6 run and after the
+Experiment 4 results (v27: the evidence score in the prompt did not change
+accuracy). Both keep the LLM as the only ranker and use the v27 setup:
+`qwen2.5:3b-instruct` (digest `357c53fb659c`), the eight strategy prompts,
+temperature 0, the Games sessions and candidates of Experiments 1, 3 and 4
+(L1 and L3 at 300 sessions, L2 at 500), candidate order per (session,
+prompt) keyed to `context_title_v1`, and `OLLAMA_NUM_PARALLEL=1` on each of
+the two T4 GPUs. They run as two kernels at the same time.
+
+### Experiment 5: a sentence suggesting the evidence score be weighted
+
+- Context `context_evidence_v2`: the Experiment 4 fields unchanged, plus,
+  after every prompt's own instruction, the sentence: "Each candidate has an
+  evidence_score from 0 to 7 showing how strongly other users connect it to
+  this user's games. It is usually a good idea to give this score a lot of
+  weight, because it reflects what similar users actually chose. When
+  candidates have similar scores, consider which title fits the user's
+  history best." Kernel `--experiment evidence_guided`.
+- Diagnostic (not part of the comparisons): the first 100 L2 sessions are
+  scored a second time, unchanged (`..._repeat`), to measure how much
+  answers vary when nothing changes.
+
+### Experiment 6: one letter, scored by its token probabilities
+
+- The Experiment 3 context (`context_collab_v2`); candidates labelled A to T
+  in presented order; each strategy prompt asks which single candidate fits
+  (its wording in `CHOICE_INSTRUCTION_TEMPLATES`), and the model answers one
+  token. The server returns the 20 most likely first tokens with their log
+  probabilities (`logprobs`, `top_logprobs=20`). A letter's probability p is
+  the sum over tokens equal to it after stripping white space (lowercase does
+  not count); its score is 100 + 100 ln(p) / 30, clipped to 0..100, and 0 when
+  the letter is not among the returned tokens. The kernel stops before any
+  scoring if the server returns no log probabilities. Kernel `--experiment
+  choice`.
+- Diagnostic (not part of the comparisons): the first 100 L2 sessions are
+  also run with the letters reversed (T at the top, A at the bottom,
+  `..._reversed`), to see whether a letter itself moves the probabilities
+  apart from the list position.
+
+### Pre-registered comparisons (`scripts/compare_evidence_grounding.py`)
+
+As in v27: test sessions where all eight prompts parsed in both runs
+compared and in Experiment 1; debiased ensembles with slot priors fitted on
+each run's own complete validation sessions; paired sign-flip test on
+reciprocal rank with a paired bootstrap 95% CI.
+
+- Experiment 5, primary (one Holm family of six): Experiment 5 vs
+  Experiment 4 (`--evidence-context context_evidence_v2 --baseline-context
+  context_evidence_v1`), and Experiment 5 vs the evidence rule alone, per
+  level.
+- Experiment 6, primary (its own Holm family of three): Experiment 6 vs
+  Experiment 3 (`--evidence-context context_collab_v2 --baseline-context
+  context_collab_v2`), per level. Secondary: vs the evidence rule.
+- Secondary for both, Holm across levels per comparison: vs item-KNN and vs
+  Experiment 1. Afterwards, both are compared with Experiments 1 and 3 on
+  the same sessions.
+- Descriptive for both: prompt agreement (tau-b); all-tied answers; the
+  correct-and-stable shares (target in the top five of all eight prompts,
+  of some, of none); for Experiment 5 the share of answers copying the
+  evidence scores; for Experiment 6 how often the answer letters' combined
+  probability is below 0.5, and how many letters are missing from the
+  returned tokens.
+
+A non-significant difference is not evidence that two methods are equal.
