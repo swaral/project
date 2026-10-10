@@ -1937,3 +1937,109 @@ sessions; paired sign-flip test on reciprocal rank, paired bootstrap 95% CI.
   candidate in the session's strongest evidence group; prompt agreement.
 
 A non-significant difference is not evidence that two methods are equal.
+
+## Addendum v30: Experiments 1, 3 and 6 on Film, TV, Books and Music (Qwen 7B, Llama 3.2 1B)
+
+Recorded 2026-10-10, before any of these runs. The author's plan: replicate
+the three designs that define the final architecture (title only,
+grounding, grounding with letter-probability answers) on four more domains
+and two more model sizes. The evidence rule is not used, in prompts or in
+the analysis.
+
+### Runs
+
+- Models: `qwen2.5:7b-instruct` (digest `845dbda0ea48`) and `llama3.2:1b`
+  (digest `baf6a787fdff`, pinned in `kaggle/pilot_job.py`); temperature 0,
+  `OLLAMA_NUM_PARALLEL=1` on each of the two T4 GPUs.
+- Experiments: 1 (`--experiment strategy`, `context_title_v1`, written
+  scores), 3 (`--experiment grounded`, `context_collab_v2`, written scores)
+  and 6 (`--experiment choice`, `context_collab_v2`, one letter scored by its
+  token probabilities, v28 rule). Experiments 3 and 6 key each prompt's
+  candidate order to `context_title_v1`, so all three see the same orders.
+- Domains Film, TV, Books, Music; L1 random and L3 attribute-matched at 300
+  sessions, L2 popularity-matched at 500 (`--sessions 500 --ladder-sessions
+  300`), the sample seed and pools of the earlier runs. Two domains per
+  kernel (Film+TV, Books+Music).
+- Reused, not rerun: Qwen 7B Experiments 1 (2026-10-01) and 3 (2026-10-05)
+  on Film and TV, which used the same sessions, sizes and digest.
+- Schedule (GPU quota): this week Qwen 7B Exp6 Film+TV, Exp3 and Exp6
+  Books+Music, and Llama 1B Exp1, Exp3, Exp6 Film+TV; after the weekly reset
+  Llama 1B Books+Music (three runs) and Qwen 7B Exp1 Books+Music. Results are
+  analysed once all three experiments of a model x domain pair exist.
+- Experiment 6's diagnostic reversed-letter units run as in v28.
+
+### Pre-registered comparisons (`scripts/compare_experiments.py`)
+
+Per model, on test sessions where all eight prompts parsed in both runs
+compared; debiased ensembles with slot priors fitted on each run's complete
+validation sessions; paired sign-flip test on reciprocal rank with a paired
+bootstrap 95% CI.
+
+- Primary, per model, one Holm family per comparison across the 12 domain x
+  level cells: (P1) Experiment 3 vs Experiment 1 (does grounding help?);
+  (P2) Experiment 6 vs Experiment 3 (do letter probabilities help?).
+- Secondary, Holm across the 12 cells per comparison: Experiment 6 vs
+  item-KNN; Experiment 3 vs item-KNN.
+- Descriptive: MRR, HR@1/5/10, NDCG@5/10 for each experiment and item-KNN;
+  RWRA and naive mean next to the debiased ensemble; prompt agreement
+  (tau-b); all-tied answers and parse failures; for Experiment 6 the
+  reversed-letter top-choice change rate; and, across model sizes, the same
+  quantities next to Qwen 3B where it exists.
+
+A non-significant difference is not evidence that two methods are equal.
+
+## Addendum v30: Experiments 1, 3 and 6 on Film, TV, Books and Music (Qwen 7B, Llama 3.2 1B)
+
+Recorded 2026-10-10, before any of these runs. The author's plan: replicate
+the three designs of the final architecture (title only, grounding,
+grounding with letter-probability answers) on four more domains and two more
+model sizes. The evidence rule is not used, in prompts or in the analysis.
+
+### Runs
+
+- Models: `qwen2.5:7b-instruct` (digest `845dbda0ea48`) and `llama3.2:1b`
+  (digest `baf6a787fdff`, pinned in `kaggle/pilot_job.py`); temperature 0.
+- Experiments: 1 (`--experiment strategy`, `context_title_v1`, written
+  scores), 3 (`--experiment grounded`, `context_collab_v2`, written scores)
+  and 6 (`--experiment choice`, `context_collab_v2`, one letter scored by its
+  token probabilities, v28 rule, with its 100 reversed-letter diagnostic L2
+  sessions per domain). Experiments 3 and 6 key each prompt's candidate order
+  to `context_title_v1`, so all three see the same orders.
+- Domains Film, TV, Books, Music; L1 random and L3 attribute-matched at 300
+  sessions, L2 popularity-matched at 500 (`--sessions 500 --ladder-sessions
+  300`, sample seed 0). Two domains per kernel (Film+TV, Books+Music).
+- New runs (eight kernels, two at a time): Qwen 7B Exp6 Film+TV; Qwen 7B Exp3
+  and Exp6 Books+Music; Llama 1B Exp1, Exp3 and Exp6 Film+TV; Llama 1B Exp3
+  and Exp6 Books+Music. Reused: Qwen 7B Exp1 (2026-10-01) and Exp3
+  (2026-10-05) on Film+TV (same sessions, sizes and digest). Not run:
+  Experiment 1 on Books+Music, for either model, by the author's decision
+  (GPU quota), so P1 below covers Film and TV only.
+- Serving: Qwen 7B Exp6 Film+TV keeps `OLLAMA_NUM_PARALLEL=1` (one prompt at
+  a time per T4, 32k context), like the reused runs it is compared with. All
+  other new runs serve four prompts at once per T4 (`--num-parallel 4`, four
+  workers per GPU, 16k context per slot; prompts stay under 5k tokens), to
+  fit the weekly GPU quota. Within each comparison below, both runs use the
+  same setting. Batching can change a few answers slightly compared with
+  one-at-a-time serving; the v28 finding that identical requests give
+  identical answers applies to the unbatched setting only.
+
+### Pre-registered comparisons (`scripts/compare_experiments.py`)
+
+Per model, on test sessions where all eight prompts parsed in both runs
+compared; debiased ensembles with slot priors fitted on each run's complete
+validation sessions; paired sign-flip test on reciprocal rank with a paired
+bootstrap 95% CI.
+
+- Primary, per model, one Holm family per comparison across its cells:
+  (P1) Experiment 3 vs Experiment 1, Film and TV x L1-L3 (6 cells: does
+  grounding help?); (P2) Experiment 6 vs Experiment 3, four domains x L1-L3
+  (12 cells: do letter probabilities help?).
+- Secondary, Holm across the 12 cells per comparison: Experiment 6 vs
+  item-KNN; Experiment 3 vs item-KNN.
+- Descriptive: MRR, HR@1/5/10 and NDCG@5/10 for each experiment and item-KNN;
+  RWRA and naive mean next to the debiased ensemble; prompt agreement
+  (tau-b); all-tied answers and parse failures; for Experiment 6 the
+  reversed-letter top-choice change rate; across model sizes, the same
+  quantities next to Qwen 3B where it exists.
+
+A non-significant difference is not evidence that two methods are equal.

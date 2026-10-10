@@ -33,10 +33,16 @@ EXPECTED_DIGESTS = {
     "qwen2.5:7b-instruct": "845dbda0ea48",
     "llama3.2:3b": "a80c4f17acd5",
     "gemma3:4b": "68ceab7e468a",
+    "llama3.2:1b": "baf6a787fdff",
 }
 EXPECTED_DIGEST = EXPECTED_DIGESTS.get(MODEL)
 OLLAMA_VERSION = "0.32.15"  # pinned in EXPERIMENT_SPEC.md Addendum v5
-CONTEXT_LENGTH = 32768
+# Prompts served at once per GPU (Addendum v30). 1 reproduces every earlier
+# run; more batches requests on each server, with one worker per slot. Each
+# slot then gets a 16k context (prompts stay under 5k tokens), so the
+# key-value cache fits a T4.
+NUM_PARALLEL = int(os.environ.get("PILOT_NUM_PARALLEL", "1"))
+CONTEXT_LENGTH = 32768 if NUM_PARALLEL == 1 else 16384
 PILOT_SESSIONS = int(os.environ.get("PILOT_SESSIONS", "300"))
 # Candidates per pool (target plus negatives); 20 unless a run says otherwise.
 POOL_SIZE = int(os.environ.get("PILOT_POOL_SIZE", "20"))
@@ -245,7 +251,7 @@ def start_server(port, gpu_index):
     env = dict(os.environ,
                OLLAMA_HOST=f"127.0.0.1:{port}",
                OLLAMA_CONTEXT_LENGTH=str(CONTEXT_LENGTH),
-               OLLAMA_NUM_PARALLEL="1",
+               OLLAMA_NUM_PARALLEL=str(NUM_PARALLEL),
                OLLAMA_KEEP_ALIVE="-1",
                CUDA_VISIBLE_DEVICES=str(gpu_index))
     handle = open(OUT / f"ollama_{port}.log", "w")
@@ -634,7 +640,7 @@ def main():
         "ollama_version": ollama_version,
         "ollama_version_pinned": OLLAMA_VERSION,
         "context_length": CONTEXT_LENGTH,
-        "num_parallel": 1,
+        "num_parallel": NUM_PARALLEL,
         "gpus": gpus,
         "pilot_sessions_per_domain": PILOT_SESSIONS,
         "pool_size": POOL_SIZE,
@@ -663,7 +669,8 @@ def main():
         work.put(unit)
     failures = []
     for port in GPU_PORTS:
-        threading.Thread(target=gpu_worker, args=(port, work, started, failures), daemon=True).start()
+        for _ in range(NUM_PARALLEL):
+            threading.Thread(target=gpu_worker, args=(port, work, started, failures), daemon=True).start()
     # Analyse each level as soon as its units are done, while the GPUs go on.
     for pool, condition in plan:
         run_units = [unit for unit in units if unit["run"] == (pool, condition)]

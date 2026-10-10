@@ -86,3 +86,18 @@ def test_experiments_5_and_6_get_their_own_kernels_and_diagnostic_units(tmp_path
         assert f"EXPERIMENT = '{experiment}'" in script
         assert f'"{experiment}": ("{extra}"' in script
     assert len(ids) == 2
+
+
+def test_batched_kernel_gets_its_own_name_and_reaches_the_job(tmp_path):
+    args = ("--experiment", "grounded", "--domains", "amazon_books,amazon_music",
+            "--pools", "random,popularity_matched,attribute_matched", "--conditions", "shuffled",
+            "--model", "llama3.2:1b")
+    default = _metadata(tmp_path, *args)
+    script = (tmp_path / "run_pilot.py").read_text(encoding="utf-8")
+    assert "NUM_PARALLEL = 1\n" in script
+    batched = _metadata(tmp_path, *args, "--num-parallel", "4")
+    assert batched["id"] != default["id"] and batched["id"].endswith("-np4")
+    assert len(batched["title"]) <= 50
+    script = (tmp_path / "run_pilot.py").read_text(encoding="utf-8")
+    assert "NUM_PARALLEL = 4\n" in script
+    assert "for _ in range(NUM_PARALLEL):" in script
