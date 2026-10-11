@@ -1,0 +1,33 @@
+{
+  "started_utc": "2026-10-09T15:42:47Z",
+  "model": "gemma3:4b",
+  "model_digest": "68ceab7e468a",
+  "expected_digest": "68ceab7e468a",
+  "ollama_version": "Warning: could not connect to a running Ollama instance\nWarning: client version is 0.32.15",
+  "ollama_version_pinned": "0.32.15",
+  "context_length": 32768,
+  "num_parallel": 1,
+  "gpus": [
+    "Tesla T4",
+    "Tesla T4"
+  ],
+  "pilot_sessions_per_domain": 500,
+  "pool_size": 20,
+  "conditions": [
+    "shuffled"
+  ],
+  "pools": [
+    "random",
+    "popularity_matched",
+    "attribute_matched"
+  ],
+  "domains": [
+    "amazon_games"
+  ],
+  "context": "title",
+  "experiment": "grounded",
+  "ladder_sessions_per_domain": 300,
+  "sample_seed": 0,
+  "code_sha256": "d45a59133e6b3c244783d9e455aac8e4f3b2f06f723750df952a3788c1ec8f63",
+  "finished_utc": "2026-10-09T19:36:12Z"
+}

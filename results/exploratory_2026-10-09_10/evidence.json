@@ -1,0 +1,110 @@
+[
+ {
+  "cell": "games L1",
+  "n": 191,
+  "field_mismatches": 0,
+  "evidence_link": 0.41984063342620703,
+  "evidence_link+follows": 0.5663432720034529,
+  "qwen3b": 0.4613740037268639,
+  "llama3b": 0.43995483189881257,
+  "item_knn": 0.5818124959139753,
+  "p_qwen3b_vs_evidence": 9.999000099990002e-05,
+  "p_llama3b_vs_evidence": 9.999000099990002e-05
+ },
+ {
+  "cell": "games L2",
+  "n": 325,
+  "field_mismatches": 0,
+  "evidence_link": 0.3516439891405474,
+  "evidence_link+follows": 0.4050574612849761,
+  "qwen3b": 0.3655625834433884,
+  "llama3b": 0.3679958440781256,
+  "item_knn": 0.46281838810002673,
+  "p_qwen3b_vs_evidence": 0.018698130186981302,
+  "p_llama3b_vs_evidence": 0.027197280271972803
+ },
+ {
+  "cell": "games L3",
+  "n": 191,
+  "field_mismatches": 0,
+  "evidence_link": 0.2922195173070618,
+  "evidence_link+follows": 0.3165887873851431,
+  "qwen3b": 0.29797714407668136,
+  "llama3b": 0.3200692653003896,
+  "item_knn": 0.38369404361679665,
+  "p_qwen3b_vs_evidence": 0.36646335366463356,
+  "p_llama3b_vs_evidence": 0.8665133486651335
+ },
+ {
+  "cell": "film L1",
+  "n": 427,
+  "field_mismatches": 0,
+  "evidence_link": 0.32393460797184703,
+  "evidence_link+follows": 0.37316893011600527,
+  "qwen3b": 0.3139601262141748,
+  "llama3b": 0.33017644496833665,
+  "item_knn": 0.4053157204510864,
+  "p_qwen3b_vs_evidence": 9.999000099990002e-05,
+  "p_llama3b_vs_evidence": 0.0012998700129987
+ },
+ {
+  "cell": "film L2",
+  "n": 427,
+  "field_mismatches": 0,
+  "evidence_link": 0.30752550675803214,
+  "evidence_link+follows": 0.34895572694117977,
+  "qwen3b": 0.30315459675587036,
+  "llama3b": 0.31088723116632216,
+  "item_knn": 0.39296669698455466,
+  "p_qwen3b_vs_evidence": 0.0005999400059994001,
+  "p_llama3b_vs_evidence": 0.0025997400259974
+ },
+ {
+  "cell": "film L3",
+  "n": 426,
+  "field_mismatches": 0,
+  "evidence_link": 0.2977807433548201,
+  "evidence_link+follows": 0.33451385961258423,
+  "qwen3b": 0.3036657397249257,
+  "llama3b": 0.32066342151754,
+  "item_knn": 0.36616068133367713,
+  "p_qwen3b_vs_evidence": 0.018998100189981004,
+  "p_llama3b_vs_evidence": 0.2990700929907009
+ },
+ {
+  "cell": "tv L1",
+  "n": 412,
+  "field_mismatches": 0,
+  "evidence_link": 0.4358636054044376,
+  "evidence_link+follows": 0.5525788157604246,
+  "qwen3b": 0.44967873432423294,
+  "llama3b": 0.4795768541097338,
+  "item_knn": 0.6050049343692818,
+  "p_qwen3b_vs_evidence": 9.999000099990002e-05,
+  "p_llama3b_vs_evidence": 9.999000099990002e-05
+ },
+ {
+  "cell": "tv L2",
+  "n": 412,
+  "field_mismatches": 0,
+  "evidence_link": 0.42986508960326264,
+  "evidence_link+follows": 0.5340723538196288,
+  "qwen3b": 0.42560299053872275,
+  "llama3b": 0.4329393052934488,
+  "item_knn": 0.5917963685699903,
+  "p_qwen3b_vs_evidence": 9.999000099990002e-05,
+  "p_llama3b_vs_evidence": 9.999000099990002e-05
+ },
+ {
+  "cell": "tv L3",
+  "n": 412,
+  "field_mismatches": 0,
+  "evidence_link": 0.40594403249397887,
+  "evidence_link+follows": 0.5099574590620171,
+  "qwen3b": 0.41248620213614845,
+  "llama3b": 0.4063627271267078,
+  "item_knn": 0.5712838389313241,
+  "p_qwen3b_vs_evidence": 9.999000099990002e-05,
+  "p_llama3b_vs_evidence": 9.999000099990002e-05
+ }
+]

@@ -1,0 +1,36 @@
+{
+  "started_utc": "2026-10-10T17:45:13Z",
+  "model": "qwen2.5:7b-instruct",
+  "model_digest": "845dbda0ea48",
+  "expected_digest": "845dbda0ea48",
+  "ollama_version": "Warning: could not connect to a running Ollama instance\nWarning: client version is 0.32.15",
+  "ollama_version_pinned": "0.32.15",
+  "context_length": 16384,
+  "num_parallel": 4,
+  "gpus": [
+    "Tesla T4",
+    "Tesla T4"
+  ],
+  "pilot_sessions_per_domain": 500,
+  "pool_size": 20,
+  "conditions": [
+    "shuffled"
+  ],
+  "pools": [
+    "random",
+    "popularity_matched",
+    "attribute_matched"
+  ],
+  "domains": [
+    "amazon_books",
+    "amazon_music"
+  ],
+  "context": "title",
+  "experiment": "grounded",
+  "answer_format": "scores",
+  "top_logprobs_returned": null,
+  "ladder_sessions_per_domain": 300,
+  "sample_seed": 0,
+  "code_sha256": "163e6f53d2b9eb402954af45b1c57d1116f5f3820072113deb1635bb0712f62f",
+  "finished_utc": "2026-10-11T00:06:55Z"
+}

@@ -1,0 +1,39 @@
+{
+  "started_utc": "2026-10-10T17:08:22Z",
+  "model": "qwen2.5:7b-instruct",
+  "model_digest": "845dbda0ea48",
+  "expected_digest": "845dbda0ea48",
+  "ollama_version": "Warning: could not connect to a running Ollama instance\nWarning: client version is 0.32.15",
+  "ollama_version_pinned": "0.32.15",
+  "context_length": 32768,
+  "num_parallel": 1,
+  "gpus": [
+    "Tesla T4",
+    "Tesla T4"
+  ],
+  "pilot_sessions_per_domain": 500,
+  "pool_size": 20,
+  "conditions": [
+    "shuffled"
+  ],
+  "pools": [
+    "random",
+    "popularity_matched",
+    "attribute_matched"
+  ],
+  "domains": [
+    "amazon_film",
+    "amazon_tv"
+  ],
+  "context": "title",
+  "experiment": "choice",
+  "answer_format": "choice",
+  "top_logprobs_returned": [
+    20,
+    20
+  ],
+  "ladder_sessions_per_domain": 300,
+  "sample_seed": 0,
+  "code_sha256": "b7435ac5edffeffb88374f2d3d09d304d26a27da659b22b48c5371284d9950a0",
+  "finished_utc": "2026-10-10T19:14:18Z"
+}

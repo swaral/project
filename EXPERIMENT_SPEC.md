@@ -2043,3 +2043,105 @@ bootstrap 95% CI.
   quantities next to Qwen 3B where it exists.
 
 A non-significant difference is not evidence that two methods are equal.
+
+## Addendum v31: Results of Addenda v26-v30 (recorded 2026-10-12)
+
+All runs on `swaralgaur09` (Kaggle T4 x2), pinned digests matched in every
+manifest, every planned session scored, 0 candidate-order mismatches where
+checked. MRR is tie-aware; `*` marks Holm p < 0.05 in the pre-registered
+family. Comparison outputs are next to each run or in `results/v30_analysis/`.
+
+### v26: Gemma 3 4B, Games (Experiments 1 and 3)
+
+Runs 2026-10-09: Exp1 15:41-18:45, Exp3 15:43-19:36 UTC.
+`results/pilot_gemma3_4b_*_ladder_games_2026-10-09/`.
+
+| L | n | Exp1 | Exp3 | Exp3-Exp1 | item-KNN | Exp3-KNN | Evidence rule | Exp3-rule |
+|---|---|---|---|---|---|---|---|---|
+| L1 | 187 | 0.365 | 0.477 | +0.112* | 0.573 | -0.096* | 0.557 | -0.080* |
+| L2 | 322 | 0.283 | 0.360 | +0.077* | 0.461 | -0.101* | 0.405 | -0.047* |
+| L3 | 186 | 0.224 | 0.321 | +0.097* | 0.385 | -0.064* | 0.320 | -0.001 |
+
+Agreement (tau-b) rose 0.057->0.129, 0.075->0.159, 0.091->0.175 (all *);
+single prompts improved in 8, 7 and 4 of 8, none worse; no all-tied answers.
+The prospective evidence-rule comparison confirmed the exploratory finding.
+
+### v27: Experiment 4, evidence score in the prompt (Qwen 3B, Games)
+
+Run 2026-10-09 22:51 - 2026-10-10 01:11 UTC. `scripts/compare_evidence_grounding.py`
+output `results/pilot_3b_evidence_ladder_games_2026-10-10/evidence_vs_grounded.json`.
+
+| L | n | Exp4 | Exp3 | Exp4-Exp3 | Rule | Exp4-rule | item-KNN | Exp4-KNN |
+|---|---|---|---|---|---|---|---|---|
+| L1 | 190 | 0.445 | 0.463 | -0.018 | 0.569 | -0.124* | 0.584 | -0.140* |
+| L2 | 322 | 0.349 | 0.361 | -0.012 | 0.402 | -0.052* | 0.461 | -0.112* |
+| L3 | 190 | 0.292 | 0.297 | -0.005 | 0.317 | -0.025 | 0.380 | -0.089* |
+
+Agreement rose (0.116->0.160, 0.087->0.104, 0.082->0.106); all-tied answers
+15-18%; exact copies of the evidence scores 1-2% of answers.
+
+### v28: Experiments 5 (suggestion sentence) and 6 (letter probabilities), Qwen 3B, Games
+
+Runs 2026-10-10: Exp5 02:19-04:57, Exp6 02:19-03:15 UTC (Kaggle's Ollama
+returned 20 top log probabilities on both GPUs).
+
+| L | n | Exp5 | Exp4 | Exp5-Exp4 | Exp5-rule | Exp5-KNN |
+|---|---|---|---|---|---|---|
+| L1 | 190 | 0.466 | 0.445 | +0.022 | -0.103* | -0.118* |
+| L2 | 322 | 0.353 | 0.349 | +0.004 | -0.048* | -0.108* |
+| L3 | 190 | 0.271 | 0.292 | -0.020 | -0.045* | -0.109* |
+
+| L | n | Exp6 | Exp3 | Exp6-Exp3 | Exp6-rule | Exp6-KNN |
+|---|---|---|---|---|---|---|
+| L1 | 191 | 0.485 | 0.461 | +0.024 | -0.081* | -0.097* |
+| L2 | 323 | 0.386 | 0.363 | +0.023 | -0.018 | -0.077* |
+| L3 | 190 | 0.327 | 0.297 | +0.030 | +0.011 | -0.053* |
+
+Exp5 vs Exp4 and Exp6 vs Exp3 are not significant at any level. Exp6: no
+all-tied answers (Exp3 13-18%), 2.4x faster. Diagnostics: repeating 100 L2
+sessions unchanged gave identical answer text in 800/800 answers
+(unbatched serving); reversing only the letters changed the top candidate in
+60% of 800 answers with no significant change in mean RR (0.290 vs 0.281).
+
+Deviation: the correct-and-stable shares were pre-registered as "target in
+the top five of all prompts" with tie-aware HR@5 equal to 1. With written
+scores, ties make that never true, so they are reported with HR@5 >= 0.5 per
+prompt instead (Exp6 vs Exp3, L1/L2/L3: all prompts 10/4/3% vs 0%; no prompt
+4/7/10% vs 17/19/19%).
+
+### v29: Experiment 7, strict evidence rule in words with letters (Qwen 3B, Games L2-L3)
+
+Run 2026-10-10 13:38-14:21 UTC.
+
+| L | n | Exp7 | Exp6 | Exp7-Exp6 | Rule | Exp7-rule | Exp7-KNN |
+|---|---|---|---|---|---|---|---|
+| L2 | 323 | 0.365 | 0.386 | -0.021 | 0.403 | -0.038 | -0.097* |
+| L3 | 190 | 0.313 | 0.327 | -0.014 | 0.317 | -0.003 | -0.067* |
+
+The top candidate was in the strongest evidence group in 78-81% of sessions.
+
+### v30: Film, TV, Books, Music (Qwen 7B, Llama 3.2 1B)
+
+Runs 2026-10-10/11. Qwen 7B Exp6 Film+TV unbatched (2.1 h); all other new
+runs four prompts per GPU (Qwen 7B Exp3 Books+Music 6.4 h, Exp6 2.2 h; Llama
+1B 0.6-1.2 h each). Llama 1B Exp6 Books+Music was still running when this was
+recorded; its results and the final 12-cell Llama 1B tests follow.
+
+Qwen 7B, P1 (Exp3 vs Exp1, Film/TV, Holm over 6): +0.033, +0.048, -0.023
+(Film L1-L3); -0.028, -0.005, +0.010 (TV): none significant. Grounding raised
+HR@5 but lowered HR@1 for this model.
+
+Qwen 7B, P2 (Exp6 vs Exp3, Holm over 12), L1/L2/L3: Film -0.039, -0.024,
+-0.017; TV +0.055, +0.038, +0.015; Books +0.009, +0.032, +0.011; Music
+-0.057, -0.018, +0.008: none significant (smallest Holm p 0.071). Prompt
+agreement was higher with letters in all 12 cells.
+
+Qwen 7B Exp6 vs item-KNN (MRR, Holm over 12): KNN better in Film, TV and
+Music (all *); Books -0.037, -0.021, -0.025, not significant. Exp6 HR@5 and
+HR@10 were above item-KNN in all 12 cells (descriptive).
+
+Llama 1B, P1 (Film/TV, Holm over 6): +0.002, +0.020, +0.055, +0.031, +0.028,
++0.004, none significant; both runs near random (MRR 0.15-0.21; random
+0.180; agreement about 0). Llama 1B, P2 interim (Film/TV only, Holm over 6):
+Exp6 - Exp3 = +0.122, +0.133, +0.087, +0.229, +0.192, +0.142 (all *); Exp6
+MRR 0.296-0.433, still below item-KNN in every cell (*).
