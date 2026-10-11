@@ -32,10 +32,10 @@ DEFAULT_MODEL = "qwen2.5:3b-instruct"
 KAGGLE_TITLE_LIMIT = 50
 
 
-def _source_archive() -> str:
+def _source_archive(extra: tuple[str, ...] = ()) -> str:
     buffer = io.BytesIO()
     with tarfile.open(fileobj=buffer, mode="w:gz") as tar:
-        for name in ("pyproject.toml", "src", "scripts"):
+        for name in ("pyproject.toml", "src", "scripts", *extra):
             tar.add(
                 ROOT / name,
                 arcname=name,
@@ -64,13 +64,15 @@ def main() -> None:
                         help="item context shown to every ensemble member")
     parser.add_argument("--sessions", type=int, default=300, help="sessions per domain and pool")
     parser.add_argument("--pool-size", type=int, default=20, help="candidates per pool (target included)")
+    parser.add_argument("--include", type=Path, action="append", default=[],
+                        help="extra project directory to ship with the kernel (e.g. kaggle_inputs)")
     parser.add_argument("--num-parallel", type=int, default=1,
                         help="prompts served at once per GPU (1 reproduces earlier runs; Addendum v30)")
     parser.add_argument(
         "--experiment",
         default="wording",
         choices=("wording", "strategy", "context", "context2b", "grounded", "evidence",
-                 "evidence_guided", "choice", "strict_choice"),
+                 "evidence_guided", "choice", "strict_choice", "rated_choice", "rerank_exp6"),
         help="ensemble members: original wordings, 8 strategy prompts (Experiment 1), "
         "5 semantic contexts (Experiment 2b), the 8 strategy prompts grounded with "
         "co-purchase evidence (Experiment 3, Addendum v20), the same plus the evidence-rule "
@@ -79,7 +81,9 @@ def main() -> None:
         "answered with one letter scored by its probabilities (choice, Experiment 6; both "
         "Addendum v28), the Experiment 3 fields with the evidence rule as a strict sentence, "
         "answered with letters "
-        "(strict_choice, Experiment 7, Addendum v29), or the retired 4 contexts "
+        "(strict_choice, Experiment 7, Addendum v29), Experiment 6 with history ratings and a "
+        "second pass over its top five (rated_choice) or the second pass alone over shipped "
+        "Experiment 6 orders (rerank_exp6; both Experiment 8, Addendum v32), or the retired 4 contexts "
         "with co-purchase (context; only to reproduce Experiment 2)",
     )
     parser.add_argument("--ladder-sessions", type=int, default=300,
@@ -186,7 +190,7 @@ def main() -> None:
         ).replace(
             'os.environ.get("PILOT_DOMAINS", "movielens,amazon_games").split(",")', repr(domains)
         )
-        + f"\n\nPAYLOAD = {_source_archive()!r}\n\n"
+        + f"\n\nPAYLOAD = {_source_archive(tuple(str(p) for p in args.include))!r}\n\n"
         + 'if __name__ == "__main__":\n    main()\n'
     )
     (args.output_dir / "run_pilot.py").write_text(script, encoding="utf-8")

@@ -20,6 +20,10 @@ fields stored by the Amazon domain modules (``item_metadata``):
 - ``context_format_v2``: format, listed price, and whether the price is
   low, mid or high for this catalog (tertiles over all priced items).
 
+Addendum v32 (Experiment 8) adds ``context_collab_rated_v1``: the
+``context_collab_v2`` candidate fields, plus the user's own rating of each
+recent history item (the target's rating is never shown).
+
 Addendum v27 (Experiment 4) adds ``context_evidence_v1``: the
 ``context_collab_v2`` fields unchanged plus ``evidence_score``, the evidence
 rule E = 2 x link level (strong 3, medium 2, weak 1, none 0) + 1 if the
@@ -52,6 +56,7 @@ CONTEXT_V2_VARIANTS = (
     "context_evidence_v1",
     "context_evidence_v2",
     "context_evidence_v3",
+    "context_collab_rated_v1",
 )
 
 #: Points per link level in the evidence rule (Addendum v27).
@@ -216,6 +221,17 @@ class ContextFeatureBuilder:
                 i: f"your_rating=not rated; recency=new; matches_you={matches(i)}" for i in candidate_item_ids
             }
             return history, candidates
+
+        if variant == "context_collab_rated_v1":
+            history = {}
+            for item in recent:
+                score = self.user_ratings.get((int(user_id), int(item)))
+                if score is None:
+                    history[item] = "your_rating=unknown"
+                else:
+                    label = "liked" if score >= 4 else "disliked" if score <= 2 else "neutral"
+                    history[item] = f"your_rating={score:g}/5 ({label})"
+            return history, self._collab_fields(recent, candidate_item_ids)
 
         if variant in ("context_collab_v2", "context_evidence_v3"):
             # v3 (Addendum v29) shows the collab fields; only its instruction differs.

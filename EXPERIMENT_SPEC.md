@@ -2145,3 +2145,63 @@ Llama 1B, P1 (Film/TV, Holm over 6): +0.002, +0.020, +0.055, +0.031, +0.028,
 0.180; agreement about 0). Llama 1B, P2 interim (Film/TV only, Holm over 6):
 Exp6 - Exp3 = +0.122, +0.133, +0.087, +0.229, +0.192, +0.142 (all *); Exp6
 MRR 0.296-0.433, still below item-KNN in every cell (*).
+
+## Addendum v32: Experiment 8, history ratings and an LLM second pass (Qwen 7B, Books and Music)
+
+Recorded 2026-10-12, before any Experiment 8 run, after the v30 Qwen 7B
+results were seen: the right answer was in the top five more often than with
+item-KNN (HR@5 above item-KNN in all 12 cells) but first less often (HR@1
+below item-KNN everywhere). Both changes keep the system zero-shot with the
+LLM as the only ranker; nothing is trained.
+
+### Changes
+
+- (A) History ratings, context `context_collab_rated_v1`: candidate fields
+  exactly as `context_collab_v2`; each recent history item (last 50) also
+  shows the user's own training rating, e.g. `your_rating=2/5 (disliked)`
+  (4-5 liked, 3 neutral, 1-2 disliked; `unknown` if missing). The target's
+  rating is never shown.
+- (B) Second pass, `scripts/rerank_top5.py`: the first-pass order is the
+  debiased ensemble of the eight prompts (slot priors fitted on the run's
+  complete validation sessions; ties by pool position). Its top five are
+  shown twice, in a seeded order (sha256 of seed 0, session id) and its
+  reverse, labelled A-E, with the same history and item fields as the first
+  pass (collaborative fields computed over all 20 candidates), using the
+  `baseline_scores_v1` letter instruction. The model answers one letter; each
+  candidate's score is the mean of its two letter probabilities (v28 rule).
+  The top five are reordered by that score (ties by first-pass order); places
+  6-20 keep the first-pass order. A failed call keeps the first-pass order.
+  Cost: two short calls per session on top of the eight.
+
+### Runs (not launched when recorded)
+
+- Model `qwen2.5:7b-instruct` (digest `845dbda0ea48`), temperature 0, four
+  prompts per GPU (`--num-parallel 4`), as the Qwen 7B Exp6 Books+Music run it
+  is compared with. Domains Books and Music, L1-L3, the v30 sessions
+  (500 at L2, 300 at L1 and L3).
+- Exp8a, kernel `--experiment rated_choice`: first pass with change A, then
+  change B on its own first pass.
+- Exp8b, kernel `--experiment rerank_exp6 --include kaggle_inputs`: change B
+  only, over the Qwen 7B Exp6 Books+Music first-pass orders computed locally
+  from `results/pilot_7b_choice_books_music_np4_2026-10-10/` and shipped in
+  `kaggle_inputs/exp6_first_pass/` (their test MRR reproduces the v30 Exp6
+  values exactly).
+
+### Pre-registered comparisons (`scripts/compare_rerank.py`)
+
+Test sessions present in both rankings compared; orders scored as strict
+rankings (tie-aware metrics on 20..1); paired sign-flip test on reciprocal
+rank with a paired bootstrap 95% CI; one Holm family per comparison across
+the six domain x level cells.
+
+- Primary: (P1) second pass on Exp6 vs Exp6 first pass (Exp8b final vs
+  first: does the second pass help?); (P2) Exp8a first pass vs Exp6 first
+  pass (do history ratings help?); (P3) Exp8a final vs Exp6 first pass (both
+  changes together).
+- Secondary: each of Exp8b final, Exp8a first, Exp8a final vs item-KNN.
+- Descriptive: MRR, HR@1/5/10, NDCG@5/10; share of sessions whose top
+  candidate changed in the second pass; failed second passes; HR@1 is the
+  quantity change B targets.
+
+No setting is tuned on these data; the combination rule above is fixed. A
+non-significant difference is not evidence that two methods are equal.

@@ -72,6 +72,10 @@ BENCHMARK_POOLS = (
 # answered with one letter whose token probabilities score the candidates).
 # Addendum v29 adds "strict_choice" (Experiment 7: the Experiment 3 fields
 # plus the evidence rule as a strict sentence in words, answered with letters).
+# Addendum v32 adds "rated_choice" (Experiment 8a: Experiment 6 with the
+# user's own history ratings, then a second pass over its own top five) and
+# "rerank_exp6" (Experiment 8b: only the second pass, over Experiment 6
+# first-pass orders shipped with the kernel in kaggle_inputs/exp6_first_pass).
 EXPERIMENT = os.environ.get("PILOT_EXPERIMENT", "wording")
 STRATEGY_PROMPTS = (
     "baseline_scores_v1", "next_step_v2", "long_term_taste_v2", "closest_match_v2",
@@ -87,11 +91,15 @@ GROUNDING_CONTEXT = "context_collab_v2"
 EVIDENCE_CONTEXT = "context_evidence_v1"
 GUIDED_EVIDENCE_CONTEXT = "context_evidence_v2"
 STRICT_EVIDENCE_CONTEXT = "context_evidence_v3"
+RATED_CONTEXT = "context_collab_rated_v1"
+# Second-pass experiments and the item fields their second pass shows.
+RERANK_EXPERIMENTS = {"rated_choice": RATED_CONTEXT, "rerank_exp6": "context_collab_v2"}
+RERANK_INPUT_DIR = "kaggle_inputs/exp6_first_pass"
 # Experiments whose candidate order per (session, prompt) is keyed to the
 # title-only run, so only the context or answer format changes.
-TITLE_KEYED_EXPERIMENTS = ("grounded", "evidence", "evidence_guided", "choice", "strict_choice")
+TITLE_KEYED_EXPERIMENTS = ("grounded", "evidence", "evidence_guided", "choice", "strict_choice", "rated_choice")
 # Experiments answered with one letter scored by its token probabilities.
-CHOICE_EXPERIMENTS = ("choice", "strict_choice")
+CHOICE_EXPERIMENTS = ("choice", "strict_choice", "rated_choice", "rerank_exp6")
 # Addendum v28 diagnostics: the first EXTRA_CHUNKS chunks of the L2 sample
 # (100 sessions) run once more, unchanged (Experiment 5: repeat noise) or
 # with the letters reversed (Experiment 6: label bias). Not part of the
@@ -384,6 +392,8 @@ def member_args():
         members = [f"{p}:{GROUNDING_CONTEXT}" for p in STRATEGY_PROMPTS]
     elif EXPERIMENT == "strict_choice":
         members = [f"{p}:{STRICT_EVIDENCE_CONTEXT}" for p in STRATEGY_PROMPTS]
+    elif EXPERIMENT == "rated_choice":
+        members = [f"{p}:{RATED_CONTEXT}" for p in STRATEGY_PROMPTS]
     elif EXPERIMENT == "context":
         members = [f"baseline_scores_v1:{c}" for c in FIELD_CONTEXTS]
     elif EXPERIMENT == "context2b":
@@ -485,6 +495,50 @@ def run_unit(unit, port, minutes):
         code = subprocess.run(cmd, cwd=PROJECT, stdout=handle, stderr=subprocess.STDOUT).returncode
     log(f"{unit['label']} finished with exit code {code}")
     return code
+
+
+def rerank_units():
+    """Addendum v32 second-pass units, one per domain and pool."""
+    units = []
+    for domain, spec in DOMAINS.items():
+        prefix = spec["prefix"]
+        for pool in POOLS:
+            name = run_name(domain, pool, "shuffled")
+            args = ["--domain", domain, "--examples", f"data/processed/{prefix}_clean_examples.jsonl",
+                    "--items-file", f"data/processed/{prefix}_items.jsonl",
+                    "--context", RERANK_EXPERIMENTS[EXPERIMENT]]
+            if EXPERIMENT == "rerank_exp6":
+                args += ["--first-pass", f"{RERANK_INPUT_DIR}/{prefix}_{pool}.jsonl"]
+            else:
+                args += ["--trials", str(OUT / f"{name}_pilot_trials.jsonl"),
+                         "--pools", f"data/processed/{prefix}_pool_{pool}.jsonl",
+                         "--first-pass-context", RATED_CONTEXT,
+                         "--write-first-pass", str(OUT / f"{name}_first_pass.jsonl")]
+            units.append({"label": f"{name}_rerank", "args": args, "output": OUT / f"{name}_rerank.jsonl",
+                          "log": OUT / f"{name}_rerank.log", "done": threading.Event()})
+    return units
+
+
+def rerank_worker(port, work, started, failures):
+    while True:
+        try:
+            unit = work.get_nowait()
+        except queue.Empty:
+            return
+        left = MAX_RUNTIME_MINUTES - (time.time() - started) / 60
+        cmd = [sys.executable, "scripts/rerank_top5.py", *unit["args"], "--model", MODEL,
+               "--base-url", f"http://127.0.0.1:{port}/v1", "--output", str(unit["output"]),
+               "--resume", "--max-runtime-minutes", str(max(int(left), 1))]
+        log(f"starting {unit['label']} on port {port}: " + " ".join(cmd))
+        try:
+            with unit["log"].open("w") as handle:
+                if subprocess.run(cmd, cwd=PROJECT, stdout=handle, stderr=subprocess.STDOUT).returncode != 0:
+                    failures.append(unit["label"])
+        except Exception as error:
+            log(f"{unit['label']} raised {error!r}")
+            failures.append(unit["label"])
+        finally:
+            unit["done"].set()
 
 
 def gpu_worker(port, work, started, failures):
@@ -660,7 +714,7 @@ def main():
     prepare_data()
     summary = {}
     # Benchmark pools are only ever run shuffled: calibration needs it.
-    plan = [(pool, condition) for pool in POOLS for condition in CONDITIONS
+    plan = [] if EXPERIMENT == "rerank_exp6" else [(pool, condition) for pool in POOLS for condition in CONDITIONS
             if pool == "stress" or condition == "shuffled"]
     units = plan_units(plan)
     extras = extra_units(plan)
@@ -693,6 +747,21 @@ def main():
     summary["context_ok"] = all(
         domain["max_prompt_tokens"] < CONTEXT_LENGTH
         for runs in summary.values() for domain in runs.values())
+    if EXPERIMENT in RERANK_EXPERIMENTS:
+        # Addendum v32: the second pass runs once every first pass is done.
+        reranks, rerank_failures, work = rerank_units(), [], queue.Queue()
+        for unit in reranks:
+            work.put(unit)
+        for port in GPU_PORTS:
+            for _ in range(NUM_PARALLEL):
+                threading.Thread(target=rerank_worker, args=(port, work, started, rerank_failures),
+                                 daemon=True).start()
+        for unit in reranks:
+            unit["done"].wait()
+        summary["rerank_sessions"] = {
+            unit["label"]: (sum(1 for _ in open(unit["output"])) if unit["output"].is_file() else 0)
+            for unit in reranks}
+        summary["rerank_failures"] = rerank_failures
     if extras:
         summary["extra_runs"] = {name: sum(1 for _ in open(OUT / f"{name}_pilot_trials.jsonl"))
                                  for name in dict.fromkeys(unit["name"] for unit in extras)}

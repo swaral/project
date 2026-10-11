@@ -146,3 +146,14 @@ def test_strict_evidence_context_shows_the_collab_fields_unchanged():
     builder = _builder()
     assert (builder.fields("context_evidence_v3", 99, [1], [2, 5, 6])
             == builder.fields("context_collab_v2", 99, [1], [2, 5, 6]))
+
+
+def test_rated_context_shows_the_users_history_ratings_and_collab_candidates():
+    builder = _builder()
+    history, candidates = builder.fields("context_collab_rated_v1", 99, [1, 3], [2, 5, 6])
+    assert history == {1: "your_rating=5/5 (liked)", 3: "your_rating=2/5 (disliked)"}
+    assert candidates == builder.fields("context_collab_v2", 99, [1, 3], [2, 5, 6])[1]
+    assert builder.fields("context_collab_rated_v1", 12345, [1], [2])[0] == {1: "your_rating=unknown"}
+    prompt = render_baseline_prompt([1, 3], [2, 5, 6], TITLES, context_variant_id="context_collab_rated_v1",
+                                    item_fields=(history, candidates))
+    assert "2. title=Shrek (2001); your_rating=2/5 (disliked)" in prompt.user_message

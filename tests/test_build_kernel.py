@@ -101,3 +101,23 @@ def test_batched_kernel_gets_its_own_name_and_reaches_the_job(tmp_path):
     script = (tmp_path / "run_pilot.py").read_text(encoding="utf-8")
     assert "NUM_PARALLEL = 4\n" in script
     assert "for _ in range(NUM_PARALLEL):" in script
+
+
+def test_experiment_8_kernels_ship_their_inputs_and_run_the_second_pass(tmp_path):
+    import base64
+    import io
+    import tarfile
+    args = ("--model", "qwen2.5:7b-instruct", "--domains", "amazon_books,amazon_music",
+            "--pools", "random,popularity_matched,attribute_matched", "--conditions", "shuffled",
+            "--num-parallel", "4")
+    rated = _metadata(tmp_path, "--experiment", "rated_choice", *args)
+    script = (tmp_path / "run_pilot.py").read_text(encoding="utf-8")
+    assert "EXPERIMENT = 'rated_choice'" in script and "def rerank_units():" in script
+    rerank = _metadata(tmp_path, "--experiment", "rerank_exp6", *args, "--include", "kaggle_inputs")
+    assert rerank["id"] != rated["id"] and len(rerank["title"]) <= 50 and len(rated["title"]) <= 50
+    script = (tmp_path / "run_pilot.py").read_text(encoding="utf-8")
+    payload = script.split("PAYLOAD = '")[1].split("'")[0]
+    with tarfile.open(fileobj=io.BytesIO(base64.b64decode(payload)), mode="r:gz") as tar:
+        names = tar.getnames()
+    assert "kaggle_inputs/exp6_first_pass/amazon_books_popularity_matched.jsonl" in names
+    assert "scripts/rerank_top5.py" in names
