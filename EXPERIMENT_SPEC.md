@@ -2221,3 +2221,15 @@ model across its twelve domain x level cells.
 
 No setting is tuned on these data; the combination rule above is fixed. A
 non-significant difference is not evidence that two methods are equal.
+
+### Deviation recorded after the Qwen 7B Experiment 8 runs (2026-10-12)
+
+The six Experiment 8 and Qwen 3B Experiment 6 kernels were built without
+`--sessions 500`, so L2 has 300 sessions (not 500) and the L1/L3 subsets are
+drawn from those 300. The Qwen 3B Exp8 and Exp6 runs use the same sessions.
+For Qwen 7B, the Exp6 runs used 500 at L2, so the paired comparisons use the
+sessions present in both runs (test sessions: 121-139 at L1/L3, 191-225 at
+L2), which lowers power; the subset is fixed by the sampling seed, not by
+results. Qwen 7B Film+TV Exp6 first-pass orders were computed with
+`rerank_top5.py --first-pass-only` and stored in
+`results/v30_analysis/exp6_first_pass/`.
