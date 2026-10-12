@@ -2146,12 +2146,14 @@ Llama 1B, P1 (Film/TV, Holm over 6): +0.002, +0.020, +0.055, +0.031, +0.028,
 Exp6 - Exp3 = +0.122, +0.133, +0.087, +0.229, +0.192, +0.142 (all *); Exp6
 MRR 0.296-0.433, still below item-KNN in every cell (*).
 
-## Addendum v32: Experiment 8, history ratings and an LLM second pass (Qwen 7B, Books and Music)
+## Addendum v32: Experiment 8, history ratings and an LLM second pass (Qwen 7B and Qwen 3B; Film, TV, Books, Music)
 
 Revised 2026-10-12, before any Experiment 8 run: the two runs first
 recorded (8a, both changes; 8b, the second pass alone over the Exp6
 orders) are merged into one Experiment 8 with both changes and one
-primary test; the 8b run is dropped.
+primary test; the 8b run is dropped. Revised again the same day, before any
+run: Experiment 8 is extended to Film and TV and to Qwen 3B, with a Qwen 3B
+Experiment 6 run on the four domains as its baseline (24 cells in all).
 
 Recorded 2026-10-12, before any Experiment 8 run, after the v30 Qwen 7B
 results were seen: the right answer was in the top five more often than with
@@ -2180,26 +2182,32 @@ LLM as the only ranker; nothing is trained.
 
 ### Runs (not launched when recorded)
 
-- Model `qwen2.5:7b-instruct` (digest `845dbda0ea48`), temperature 0, four
-  prompts per GPU (`--num-parallel 4`), as the Qwen 7B Exp6 Books+Music run it
-  is compared with. Domains Books and Music, L1-L3, the v30 sessions
-  (500 at L2, 300 at L1 and L3).
-- Experiment 8, kernel `--experiment rated_choice`
-  (`llm-reco-7b-rated-choice-ladder-books-music-np4`): first pass with
-  change A, then change B on its own first pass. One run gives both the
-  first-pass order (written to `*_first_pass.jsonl`) and the final order.
-- The Experiment 6 baseline is the Qwen 7B Exp6 Books+Music first pass,
-  computed locally from `results/pilot_7b_choice_books_music_np4_2026-10-10/`
-  with the same first-pass rule and stored in
-  `results/v30_analysis/exp6_first_pass/` (its test MRR reproduces the v30
-  Exp6 values exactly).
+- Models `qwen2.5:7b-instruct` (digest `845dbda0ea48`) and
+  `qwen2.5:3b-instruct` (digest `357c53fb659c`), temperature 0, four prompts
+  per GPU (`--num-parallel 4`). Domains Film, TV, Books and Music, L1-L3,
+  the v30 sessions (500 at L2, 300 at L1 and L3).
+- Experiment 8, kernel `--experiment rated_choice`, one kernel per model and
+  domain pair (Books+Music, Film+TV): first pass with change A, then change B
+  on its own first pass. One run gives both the first-pass order (written to
+  `*_first_pass.jsonl`) and the final order.
+- Experiment 6 baselines, scored with the same first-pass rule
+  (`rerank_top5.py --first-pass-only`): Qwen 7B Books+Music from
+  `results/pilot_7b_choice_books_music_np4_2026-10-10/` (stored in
+  `results/v30_analysis/exp6_first_pass/`; its test MRR reproduces the v30
+  Exp6 values exactly), Qwen 7B Film+TV from
+  `results/pilot_7b_choice_film_tv_2026-10-10/` (run with one prompt per GPU,
+  so batching differs from Experiment 8; recorded as a known difference),
+  and new Qwen 3B Experiment 6 runs (`--experiment choice`, four prompts per
+  GPU) on Books+Music and Film+TV.
+- Six kernels, at most two at a time: Qwen 7B Exp8 (both pairs), then Qwen 3B
+  Exp8 (both pairs), then Qwen 3B Exp6 (both pairs); about 12 GPU hours.
 
 ### Pre-registered comparisons (`scripts/compare_rerank.py`)
 
 Test sessions present in both rankings compared; orders scored as strict
 rankings (tie-aware metrics on 20..1); paired sign-flip test on reciprocal
-rank with a paired bootstrap 95% CI; one Holm family per comparison across
-the six domain x level cells.
+rank with a paired bootstrap 95% CI; one Holm family per comparison and
+model across its twelve domain x level cells.
 
 - Primary (one test per cell): Experiment 8 final order vs Experiment 6
   (does Experiment 8 improve on Experiment 6?).
