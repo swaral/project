@@ -2233,3 +2233,18 @@ L2), which lowers power; the subset is fixed by the sampling seed, not by
 results. Qwen 7B Film+TV Exp6 first-pass orders were computed with
 `rerank_top5.py --first-pass-only` and stored in
 `results/v30_analysis/exp6_first_pass/`.
+
+### Results (2026-10-13; `results/v32_analysis/`)
+
+- Qwen 7B, primary (Exp8 final vs Exp6, MRR): higher in all 12 cells,
+  +0.029 to +0.083; Holm-significant in Film L1 (+0.083), Film L2 (+0.051)
+  and TV L1 (+0.071). HR@1 rose in every cell (e.g. Film L1 0.19 -> 0.30).
+  Secondary vs item-KNN: no Holm-significant difference in any cell; Exp8
+  is above item-KNN on Books MRR at all three levels (+0.006 to +0.014).
+- Qwen 3B, primary: higher in all 12 cells, +0.004 to +0.077;
+  Holm-significant in Music L2 (+0.077) and TV L2 (+0.056). Secondary: below
+  item-KNN in all 12 cells (Holm-significant in 7).
+- Descriptive: ratings alone (Exp8 first pass vs Exp6) change MRR by -0.022
+  to +0.032 (no cell significant, either model); the gain comes from the
+  second pass, which changed the top candidate in 34-51% of Qwen 7B sessions;
+  no second-pass call failed. GPU use: about 9.5 hours for the six kernels.

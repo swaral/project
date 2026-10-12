@@ -24,7 +24,7 @@ priors, mean) -> ranking. No training; the LLM is the only ranker.
 | 5 | + "give the score weight" sentence | Qwen 3B, Games | Done (v28): no gain |
 | 6 | Grounding, letter probabilities | Qwen 3B Games; Qwen 7B, Llama 1B Film/TV/Books/Music | Done except Llama 1B Books+Music (running) |
 | 7 | Strict evidence rule in words + letters | Qwen 3B, Games L2-L3 | Done (v29): no gain |
-| 8 | Exp6 + history ratings + an LLM second pass over its own top 5 (one run) | Qwen 7B, Qwen 3B; Film/TV/Books/Music | Pre-registered (v32), code and kernels ready, **not run** |
+| 8 | Exp6 + history ratings + an LLM second pass over its own top 5 (one run) | Qwen 7B, Qwen 3B; Film/TV/Books/Music | Done (v32): beats Exp6 in all 24 cells; 7B matches item-KNN on Books |
 
 ## Key results (MRR unless stated)
 
@@ -44,6 +44,11 @@ priors, mean) -> ranking. No training; the LLM is the only ranker.
    only the candidate letters changes the top pick in about 40-60% of answers.
 6. The debiased ensemble is the best aggregation in most cells (RWRA is close
    to the naive mean).
+7. Exp8 (second LLM look at its own top 5, plus history ratings) beats Exp6 in
+   all 24 cells (Qwen 7B +0.03 to +0.08 MRR, 3 cells Holm-significant; Qwen 3B
+   +0.00 to +0.08, 2 significant). The gain comes from the second look (HR@1
+   up everywhere); ratings alone change nothing. Qwen 7B Exp8 is no longer
+   significantly below item-KNN anywhere and is above it on Books MRR.
 
 ## Where the files are
 
@@ -59,8 +64,6 @@ priors, mean) -> ranking. No training; the LLM is the only ranker.
 
 ## Still open
 
-- Experiment 8 (v32): six kernels (Qwen 7B and 3B Exp8, Qwen 3B Exp6 baselines; Film+TV and Books+Music);
-  primary test Exp8 final vs Exp6 per model with `scripts/compare_rerank.py`.
 
 - Llama 1B Exp6 Books+Music (running), then the final 12-cell Llama 1B tests.
 - Experiment 1 on Books+Music was not run (GPU quota), so "does grounding help"
