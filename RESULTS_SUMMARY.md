@@ -24,7 +24,7 @@ priors, mean) -> ranking. No training; the LLM is the only ranker.
 | 5 | + "give the score weight" sentence | Qwen 3B, Games | Done (v28): no gain |
 | 6 | Grounding, letter probabilities | Qwen 3B Games; Qwen 7B, Llama 1B Film/TV/Books/Music | Done except Llama 1B Books+Music (running) |
 | 7 | Strict evidence rule in words + letters | Qwen 3B, Games L2-L3 | Done (v29): no gain |
-| 8 | Exp6 + history ratings (8a) and an LLM second pass over its own top 5 (8a, 8b) | Qwen 7B, Books+Music | Pre-registered (v32), code and kernels ready, **not run** |
+| 8 | Exp6 + history ratings + an LLM second pass over its own top 5 (one run) | Qwen 7B, Books+Music | Pre-registered (v32), code and kernels ready, **not run** |
 
 ## Key results (MRR unless stated)
 
@@ -59,8 +59,8 @@ priors, mean) -> ranking. No training; the LLM is the only ranker.
 
 ## Still open
 
-- Experiment 8 (v32) is ready but not launched: kernels `llm-reco-7b-rated-choice-ladder-books-music-np4`
-  (8a) and `llm-reco-7b-rerank-exp6-ladder-books-music-np4` (8b); analysis with `scripts/compare_rerank.py`.
+- Experiment 8 (v32) is ready but not launched: kernel `llm-reco-7b-rated-choice-ladder-books-music-np4`;
+  primary test Exp8 final vs Exp6 with `scripts/compare_rerank.py` (Exp6 orders in `results/v30_analysis/exp6_first_pass/`).
 
 - Llama 1B Exp6 Books+Music (running), then the final 12-cell Llama 1B tests.
 - Experiment 1 on Books+Music was not run (GPU quota), so "does grounding help"

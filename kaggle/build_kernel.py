@@ -72,7 +72,7 @@ def main() -> None:
         "--experiment",
         default="wording",
         choices=("wording", "strategy", "context", "context2b", "grounded", "evidence",
-                 "evidence_guided", "choice", "strict_choice", "rated_choice", "rerank_exp6"),
+                 "evidence_guided", "choice", "strict_choice", "rated_choice"),
         help="ensemble members: original wordings, 8 strategy prompts (Experiment 1), "
         "5 semantic contexts (Experiment 2b), the 8 strategy prompts grounded with "
         "co-purchase evidence (Experiment 3, Addendum v20), the same plus the evidence-rule "
@@ -82,8 +82,7 @@ def main() -> None:
         "Addendum v28), the Experiment 3 fields with the evidence rule as a strict sentence, "
         "answered with letters "
         "(strict_choice, Experiment 7, Addendum v29), Experiment 6 with history ratings and a "
-        "second pass over its top five (rated_choice) or the second pass alone over shipped "
-        "Experiment 6 orders (rerank_exp6; both Experiment 8, Addendum v32), or the retired 4 contexts "
+        "second pass over its top five (rated_choice, Experiment 8, Addendum v32), or the retired 4 contexts "
         "with co-purchase (context; only to reproduce Experiment 2)",
     )
     parser.add_argument("--ladder-sessions", type=int, default=300,

@@ -2148,6 +2148,11 @@ MRR 0.296-0.433, still below item-KNN in every cell (*).
 
 ## Addendum v32: Experiment 8, history ratings and an LLM second pass (Qwen 7B, Books and Music)
 
+Revised 2026-10-12, before any Experiment 8 run: the two runs first
+recorded (8a, both changes; 8b, the second pass alone over the Exp6
+orders) are merged into one Experiment 8 with both changes and one
+primary test; the 8b run is dropped.
+
 Recorded 2026-10-12, before any Experiment 8 run, after the v30 Qwen 7B
 results were seen: the right answer was in the top five more often than with
 item-KNN (HR@5 above item-KNN in all 12 cells) but first less often (HR@1
@@ -2179,13 +2184,15 @@ LLM as the only ranker; nothing is trained.
   prompts per GPU (`--num-parallel 4`), as the Qwen 7B Exp6 Books+Music run it
   is compared with. Domains Books and Music, L1-L3, the v30 sessions
   (500 at L2, 300 at L1 and L3).
-- Exp8a, kernel `--experiment rated_choice`: first pass with change A, then
-  change B on its own first pass.
-- Exp8b, kernel `--experiment rerank_exp6 --include kaggle_inputs`: change B
-  only, over the Qwen 7B Exp6 Books+Music first-pass orders computed locally
-  from `results/pilot_7b_choice_books_music_np4_2026-10-10/` and shipped in
-  `kaggle_inputs/exp6_first_pass/` (their test MRR reproduces the v30 Exp6
-  values exactly).
+- Experiment 8, kernel `--experiment rated_choice`
+  (`llm-reco-7b-rated-choice-ladder-books-music-np4`): first pass with
+  change A, then change B on its own first pass. One run gives both the
+  first-pass order (written to `*_first_pass.jsonl`) and the final order.
+- The Experiment 6 baseline is the Qwen 7B Exp6 Books+Music first pass,
+  computed locally from `results/pilot_7b_choice_books_music_np4_2026-10-10/`
+  with the same first-pass rule and stored in
+  `results/v30_analysis/exp6_first_pass/` (its test MRR reproduces the v30
+  Exp6 values exactly).
 
 ### Pre-registered comparisons (`scripts/compare_rerank.py`)
 
@@ -2194,11 +2201,12 @@ rankings (tie-aware metrics on 20..1); paired sign-flip test on reciprocal
 rank with a paired bootstrap 95% CI; one Holm family per comparison across
 the six domain x level cells.
 
-- Primary: (P1) second pass on Exp6 vs Exp6 first pass (Exp8b final vs
-  first: does the second pass help?); (P2) Exp8a first pass vs Exp6 first
-  pass (do history ratings help?); (P3) Exp8a final vs Exp6 first pass (both
-  changes together).
-- Secondary: each of Exp8b final, Exp8a first, Exp8a final vs item-KNN.
+- Primary (one test per cell): Experiment 8 final order vs Experiment 6
+  (does Experiment 8 improve on Experiment 6?).
+- Secondary: Experiment 8 final order vs item-KNN.
+- Descriptive, from the same run, not used for any claim: Experiment 8
+  first pass vs Experiment 6 (ratings alone) and Experiment 8 final vs its
+  own first pass (what the second pass changed).
 - Descriptive: MRR, HR@1/5/10, NDCG@5/10; share of sessions whose top
   candidate changed in the second pass; failed second passes; HR@1 is the
   quantity change B targets.

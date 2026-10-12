@@ -72,10 +72,8 @@ BENCHMARK_POOLS = (
 # answered with one letter whose token probabilities score the candidates).
 # Addendum v29 adds "strict_choice" (Experiment 7: the Experiment 3 fields
 # plus the evidence rule as a strict sentence in words, answered with letters).
-# Addendum v32 adds "rated_choice" (Experiment 8a: Experiment 6 with the
-# user's own history ratings, then a second pass over its own top five) and
-# "rerank_exp6" (Experiment 8b: only the second pass, over Experiment 6
-# first-pass orders shipped with the kernel in kaggle_inputs/exp6_first_pass).
+# Addendum v32 adds "rated_choice" (Experiment 8: Experiment 6 with the
+# user's own history ratings, then a second pass over its own top five).
 EXPERIMENT = os.environ.get("PILOT_EXPERIMENT", "wording")
 STRATEGY_PROMPTS = (
     "baseline_scores_v1", "next_step_v2", "long_term_taste_v2", "closest_match_v2",
@@ -93,13 +91,12 @@ GUIDED_EVIDENCE_CONTEXT = "context_evidence_v2"
 STRICT_EVIDENCE_CONTEXT = "context_evidence_v3"
 RATED_CONTEXT = "context_collab_rated_v1"
 # Second-pass experiments and the item fields their second pass shows.
-RERANK_EXPERIMENTS = {"rated_choice": RATED_CONTEXT, "rerank_exp6": "context_collab_v2"}
-RERANK_INPUT_DIR = "kaggle_inputs/exp6_first_pass"
+RERANK_EXPERIMENTS = {"rated_choice": RATED_CONTEXT}
 # Experiments whose candidate order per (session, prompt) is keyed to the
 # title-only run, so only the context or answer format changes.
 TITLE_KEYED_EXPERIMENTS = ("grounded", "evidence", "evidence_guided", "choice", "strict_choice", "rated_choice")
 # Experiments answered with one letter scored by its token probabilities.
-CHOICE_EXPERIMENTS = ("choice", "strict_choice", "rated_choice", "rerank_exp6")
+CHOICE_EXPERIMENTS = ("choice", "strict_choice", "rated_choice")
 # Addendum v28 diagnostics: the first EXTRA_CHUNKS chunks of the L2 sample
 # (100 sessions) run once more, unchanged (Experiment 5: repeat noise) or
 # with the letters reversed (Experiment 6: label bias). Not part of the
@@ -506,14 +503,11 @@ def rerank_units():
             name = run_name(domain, pool, "shuffled")
             args = ["--domain", domain, "--examples", f"data/processed/{prefix}_clean_examples.jsonl",
                     "--items-file", f"data/processed/{prefix}_items.jsonl",
-                    "--context", RERANK_EXPERIMENTS[EXPERIMENT]]
-            if EXPERIMENT == "rerank_exp6":
-                args += ["--first-pass", f"{RERANK_INPUT_DIR}/{prefix}_{pool}.jsonl"]
-            else:
-                args += ["--trials", str(OUT / f"{name}_pilot_trials.jsonl"),
-                         "--pools", f"data/processed/{prefix}_pool_{pool}.jsonl",
-                         "--first-pass-context", RATED_CONTEXT,
-                         "--write-first-pass", str(OUT / f"{name}_first_pass.jsonl")]
+                    "--context", RERANK_EXPERIMENTS[EXPERIMENT],
+                    "--trials", str(OUT / f"{name}_pilot_trials.jsonl"),
+                    "--pools", f"data/processed/{prefix}_pool_{pool}.jsonl",
+                    "--first-pass-context", RERANK_EXPERIMENTS[EXPERIMENT],
+                    "--write-first-pass", str(OUT / f"{name}_first_pass.jsonl")]
             units.append({"label": f"{name}_rerank", "args": args, "output": OUT / f"{name}_rerank.jsonl",
                           "log": OUT / f"{name}_rerank.log", "done": threading.Event()})
     return units
@@ -714,7 +708,7 @@ def main():
     prepare_data()
     summary = {}
     # Benchmark pools are only ever run shuffled: calibration needs it.
-    plan = [] if EXPERIMENT == "rerank_exp6" else [(pool, condition) for pool in POOLS for condition in CONDITIONS
+    plan = [(pool, condition) for pool in POOLS for condition in CONDITIONS
             if pool == "stress" or condition == "shuffled"]
     units = plan_units(plan)
     extras = extra_units(plan)
