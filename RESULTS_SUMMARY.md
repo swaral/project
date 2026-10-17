@@ -22,7 +22,7 @@ priors, mean) -> ranking. No training; the LLM is the only ranker.
 | 3 | Grounding, written scores | Same | Done |
 | 4 | + evidence score in the prompt | Qwen 3B, Games | Done (v27): no gain |
 | 5 | + "give the score weight" sentence | Qwen 3B, Games | Done (v28): no gain |
-| 6 | Grounding, letter probabilities | Qwen 3B Games; Qwen 7B, Llama 1B Film/TV/Books/Music | Done except Llama 1B Books+Music (running) |
+| 6 | Grounding, letter probabilities | Qwen 3B Games; Qwen 7B, Llama 1B Film/TV/Books/Music | Done |
 | 7 | Strict evidence rule in words + letters | Qwen 3B, Games L2-L3 | Done (v29): no gain |
 | 8 | Exp6 + history ratings + an LLM second pass over its own top 5 (one run) | Qwen 7B, Qwen 3B; Film/TV/Books/Music | Done (v32): beats Exp6 in all 24 cells; 7B matches item-KNN on Books |
 
@@ -34,7 +34,8 @@ priors, mean) -> ranking. No training; the LLM is the only ranker.
    written scores stays near random with or without it.
 2. Telling the LLM to follow the evidence (Exp4, 5, 7) never improved accuracy.
 3. Letter probabilities (Exp6): Llama 1B from random level (~0.19) to
-   0.30-0.43 (+0.09 to +0.23, all significant on Film/TV); Qwen 3B +0.02 to
+   0.30-0.44 (+0.09 to +0.25, Holm-significant in all 12 Film/TV/Books/Music
+   cells; still below item-KNN in all 12); Qwen 3B +0.02 to
    +0.03 (not significant); Qwen 7B about 0 on average (mixed by domain). Prompt
    agreement rose in every Qwen 7B cell; no all-tied answers.
 4. Item-KNN stays ahead on MRR and HR@1 for every model. Qwen 7B is not
@@ -65,7 +66,6 @@ priors, mean) -> ranking. No training; the LLM is the only ranker.
 ## Still open
 
 
-- Llama 1B Exp6 Books+Music (running), then the final 12-cell Llama 1B tests.
 - Experiment 1 on Books+Music was not run (GPU quota), so "does grounding help"
   is tested on Games, Film and TV only.
 - Known limits: per-user leave-one-out statistics (not a global time cutoff);

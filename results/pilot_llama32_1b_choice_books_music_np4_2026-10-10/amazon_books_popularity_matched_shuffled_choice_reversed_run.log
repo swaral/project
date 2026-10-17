@@ -1,0 +1,204 @@
+{
+  "output": "/kaggle/working/pilot/amazon_books_popularity_matched_shuffled_choice_reversed_chunk0_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 2.2,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_books",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v2"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v2"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v2"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v2"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v2"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v2"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v2"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v2"
+    ]
+  ],
+  "shuffle_candidates": true
+}
+{
+  "output": "/kaggle/working/pilot/amazon_books_popularity_matched_shuffled_choice_reversed_chunk1_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 2.13,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_books",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v2"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v2"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v2"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v2"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v2"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v2"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v2"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v2"
+    ]
+  ],
+  "shuffle_candidates": true
+}
+{
+  "output": "/kaggle/working/pilot/amazon_books_popularity_matched_shuffled_choice_reversed_chunk2_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 1.95,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_books",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v2"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v2"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v2"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v2"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v2"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v2"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v2"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v2"
+    ]
+  ],
+  "shuffle_candidates": true
+}
+{
+  "output": "/kaggle/working/pilot/amazon_books_popularity_matched_shuffled_choice_reversed_chunk3_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 1.92,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_books",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v2"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v2"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v2"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v2"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v2"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v2"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v2"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v2"
+    ]
+  ],
+  "shuffle_candidates": true
+}
