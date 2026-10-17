@@ -1,0 +1,49 @@
+{
+  "status": "Exploratory; saved test results have previously been examined",
+  "domain": "Games",
+  "models": {
+    "Qwen2.5-3B": "pilot_3b_strategy_ladder_2026-09-29",
+    "Qwen2.5-7B": "pilot_7b_strategy_ladder_2026-10-01",
+    "Llama3.2-3B": "pilot_llama32_3b_strategy_ladder_games_2026-10-08",
+    "Gemma3-4B": "pilot_gemma3_4b_strategy_ladder_games_2026-10-09"
+  },
+  "levels": {
+    "L1": "random",
+    "L2": "popularity_matched",
+    "L3": "attribute_matched"
+  },
+  "pool_size": 20,
+  "cohort": "All sessions with eight valid title-only prompt answers per model and level",
+  "calibration": "Three-fold cross-fitted slot priors for validation predictions; complete-validation priors for test",
+  "selection": "One common parameter setting across all 12 cells, equal-cell validation MRR; no test-based selection",
+  "coefficient_grid": [
+    0.5,
+    1.0,
+    2.0
+  ],
+  "support_shrinkage_grid": [
+    0.0,
+    5.0,
+    20.0
+  ],
+  "transition_weight_grid": [
+    0.0,
+    0.25,
+    0.5,
+    1.0
+  ],
+  "semantic_weight_grid": [
+    0.0,
+    0.1,
+    0.25,
+    0.5,
+    1.0
+  ],
+  "transition_formula": "Weighted mean of count(h->i)/(all outgoing transitions from h+5), latest five history items, weights 1/(distance+1)",
+  "continuous_formula": "C_lambda(i)=sum_last20 cosine(h,i)*n_hi/(n_hi+lambda); lambda=0 exactly uses current item-KNN scores",
+  "evidence_formula": "B=Z(C_lambda)+beta*Z(T); Z standardizes across the candidate pool, constants become zero",
+  "soft_formula": "Rank by (B+gamma*Z(title-only debiased score), title-only debiased score)",
+  "lexicographic": "Secondary score resolves exact ties only; no arbitrary item-ID tie breaking",
+  "selection_sequence": "Select (lambda,beta) using validation, then gamma conditional on that choice; also evaluate fixed controls",
+  "inference": "Per-cell paired bootstrap intervals are exploratory and unadjusted; no independence assumed across levels or models"
+}

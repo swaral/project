@@ -18,3 +18,6 @@ kaggle_token.txt
 # Credentials and local scratch never go to GitHub
 Kaggle_token
 tmp/
+
+# Personal notes (phone, email); never commit
+PROJECT_KNOWLEDGE.md
