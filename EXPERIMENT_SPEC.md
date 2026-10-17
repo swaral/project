@@ -2248,3 +2248,24 @@ results. Qwen 7B Film+TV Exp6 first-pass orders were computed with
   to +0.032 (no cell significant, either model); the gain comes from the
   second pass, which changed the top candidate in 34-51% of Qwen 7B sessions;
   no second-pass call failed. GPU use: about 9.5 hours for the six kernels.
+
+## Addendum v33: Experiment 8 on Games for every model
+
+Recorded 2026-10-17, before any run, after the v32 results were seen.
+
+- Experiment 8 exactly as in Addendum v32 (change A, history ratings,
+  `context_collab_rated_v1`; change B, the second pass over the debiased top
+  five) on Amazon Games, L1-L3, 500 sessions at L2 and 300 at L1 and L3 (the
+  sessions of the earlier Games runs), four prompts per GPU, temperature 0.
+- Models: Qwen 2.5 7B, Qwen 2.5 3B, Llama 3.2 3B, Gemma 3 4B, Llama 3.2 1B
+  (pinned digests as in `kaggle/pilot_job.py`).
+- Experiment 6 baselines on Games: the existing Qwen 3B run
+  (`results/pilot_3b_choice_ladder_games_2026-10-10/`, one prompt per GPU,
+  recorded as a known batching difference) and new runs
+  (`--experiment choice`, four prompts per GPU) for the other four models.
+- Comparisons as in v32 (`scripts/compare_rerank.py`; Exp6 orders by
+  `rerank_top5.py --first-pass-only`): primary Exp8 final vs Exp6 per model,
+  one Holm family per model across the three levels; secondary Exp8 final vs
+  item-KNN; descriptive Exp8 first pass vs Exp6 and Exp8 final vs its own
+  first pass. If a model returns no letter probabilities, its run stops at
+  the start check and is reported as not run.
