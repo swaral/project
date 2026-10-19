@@ -1,0 +1,1020 @@
+{
+  "output": "/kaggle/working/pilot/amazon_games_popularity_matched_shuffled_choice_chunk0_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 8.38,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_games",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v2"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v2"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v2"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v2"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v2"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v2"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v2"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v2"
+    ]
+  ],
+  "shuffle_candidates": true
+}
+{
+  "output": "/kaggle/working/pilot/amazon_games_popularity_matched_shuffled_choice_chunk1_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 8.54,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_games",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v2"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v2"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v2"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v2"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v2"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v2"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v2"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v2"
+    ]
+  ],
+  "shuffle_candidates": true
+}
+{
+  "output": "/kaggle/working/pilot/amazon_games_popularity_matched_shuffled_choice_chunk2_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 11.74,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_games",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v2"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v2"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v2"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v2"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v2"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v2"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v2"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v2"
+    ]
+  ],
+  "shuffle_candidates": true
+}
+{
+  "output": "/kaggle/working/pilot/amazon_games_popularity_matched_shuffled_choice_chunk3_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 13.24,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_games",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v2"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v2"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v2"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v2"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v2"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v2"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v2"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v2"
+    ]
+  ],
+  "shuffle_candidates": true
+}
+{
+  "output": "/kaggle/working/pilot/amazon_games_popularity_matched_shuffled_choice_chunk4_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 23.31,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_games",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v2"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v2"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v2"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v2"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v2"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v2"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v2"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v2"
+    ]
+  ],
+  "shuffle_candidates": true
+}
+{
+  "output": "/kaggle/working/pilot/amazon_games_popularity_matched_shuffled_choice_chunk5_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 10.02,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_games",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v2"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v2"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v2"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v2"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v2"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v2"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v2"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v2"
+    ]
+  ],
+  "shuffle_candidates": true
+}
+{
+  "output": "/kaggle/working/pilot/amazon_games_popularity_matched_shuffled_choice_chunk6_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 18.16,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_games",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v2"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v2"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v2"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v2"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v2"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v2"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v2"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v2"
+    ]
+  ],
+  "shuffle_candidates": true
+}
+{
+  "output": "/kaggle/working/pilot/amazon_games_popularity_matched_shuffled_choice_chunk7_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 35.72,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_games",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v2"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v2"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v2"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v2"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v2"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v2"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v2"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v2"
+    ]
+  ],
+  "shuffle_candidates": true
+}
+{
+  "output": "/kaggle/working/pilot/amazon_games_popularity_matched_shuffled_choice_chunk8_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 14.72,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_games",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v2"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v2"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v2"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v2"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v2"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v2"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v2"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v2"
+    ]
+  ],
+  "shuffle_candidates": true
+}
+{
+  "output": "/kaggle/working/pilot/amazon_games_popularity_matched_shuffled_choice_chunk9_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 13.44,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_games",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v2"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v2"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v2"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v2"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v2"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v2"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v2"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v2"
+    ]
+  ],
+  "shuffle_candidates": true
+}
+{
+  "output": "/kaggle/working/pilot/amazon_games_popularity_matched_shuffled_choice_chunk10_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 8.51,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_games",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v2"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v2"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v2"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v2"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v2"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v2"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v2"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v2"
+    ]
+  ],
+  "shuffle_candidates": true
+}
+{
+  "output": "/kaggle/working/pilot/amazon_games_popularity_matched_shuffled_choice_chunk11_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 12.9,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_games",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v2"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v2"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v2"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v2"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v2"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v2"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v2"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v2"
+    ]
+  ],
+  "shuffle_candidates": true
+}
+{
+  "output": "/kaggle/working/pilot/amazon_games_popularity_matched_shuffled_choice_chunk12_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 21.14,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_games",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v2"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v2"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v2"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v2"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v2"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v2"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v2"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v2"
+    ]
+  ],
+  "shuffle_candidates": true
+}
+{
+  "output": "/kaggle/working/pilot/amazon_games_popularity_matched_shuffled_choice_chunk13_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 8.58,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_games",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v2"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v2"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v2"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v2"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v2"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v2"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v2"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v2"
+    ]
+  ],
+  "shuffle_candidates": true
+}
+{
+  "output": "/kaggle/working/pilot/amazon_games_popularity_matched_shuffled_choice_chunk14_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 15.95,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_games",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v2"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v2"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v2"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v2"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v2"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v2"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v2"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v2"
+    ]
+  ],
+  "shuffle_candidates": true
+}
+{
+  "output": "/kaggle/working/pilot/amazon_games_popularity_matched_shuffled_choice_chunk15_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 12.8,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_games",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v2"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v2"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v2"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v2"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v2"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v2"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v2"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v2"
+    ]
+  ],
+  "shuffle_candidates": true
+}
+{
+  "output": "/kaggle/working/pilot/amazon_games_popularity_matched_shuffled_choice_chunk16_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 27.24,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_games",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v2"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v2"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v2"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v2"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v2"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v2"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v2"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v2"
+    ]
+  ],
+  "shuffle_candidates": true
+}
+{
+  "output": "/kaggle/working/pilot/amazon_games_popularity_matched_shuffled_choice_chunk17_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 21.51,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_games",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v2"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v2"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v2"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v2"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v2"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v2"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v2"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v2"
+    ]
+  ],
+  "shuffle_candidates": true
+}
+{
+  "output": "/kaggle/working/pilot/amazon_games_popularity_matched_shuffled_choice_chunk18_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 18.01,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_games",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v2"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v2"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v2"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v2"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v2"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v2"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v2"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v2"
+    ]
+  ],
+  "shuffle_candidates": true
+}
+{
+  "output": "/kaggle/working/pilot/amazon_games_popularity_matched_shuffled_choice_chunk19_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 17.79,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_games",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v2"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v2"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v2"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v2"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v2"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v2"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v2"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v2"
+    ]
+  ],
+  "shuffle_candidates": true
+}

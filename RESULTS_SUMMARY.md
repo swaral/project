@@ -24,7 +24,7 @@ priors, mean) -> ranking. No training; the LLM is the only ranker.
 | 5 | + "give the score weight" sentence | Qwen 3B, Games | Done (v28): no gain |
 | 6 | Grounding, letter probabilities | Qwen 3B Games; Qwen 7B, Llama 1B Film/TV/Books/Music | Done |
 | 7 | Strict evidence rule in words + letters | Qwen 3B, Games L2-L3 | Done (v29): no gain |
-| 8 | Exp6 + history ratings + an LLM second pass over its own top 5 (one run) | Qwen 7B, Qwen 3B; Film/TV/Books/Music | Done (v32): beats Exp6 in all 24 cells; 7B matches item-KNN on Books |
+| 8 | Exp6 + history ratings + an LLM second pass over its own top 5 (one run) | Qwen 7B, Qwen 3B on Film/TV/Books/Music; all 5 models on Games | Done (v32, v33): beats Exp6 in all 24 non-Games cells; on Games small, non-significant gains (3B-7B) and a loss for Llama 1B |
 
 ## Key results (MRR unless stated)
 
@@ -50,6 +50,10 @@ priors, mean) -> ranking. No training; the LLM is the only ranker.
    +0.00 to +0.08, 2 significant). The gain comes from the second look (HR@1
    up everywhere); ratings alone change nothing. Qwen 7B Exp8 is no longer
    significantly below item-KNN anywhere and is above it on Books MRR.
+8. Exp8 on Games (v33, five models): gains are small and not significant
+   (+0.03 to +0.04 at L1 for 3B-7B models, about 0 at L2-L3); Llama 1B gets
+   worse (-0.02 to -0.04). Every model stays below item-KNN on Games. The
+   second look needs a model of about 3B or more.
 
 ## Where the files are
 

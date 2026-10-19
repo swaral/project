@@ -2269,3 +2269,25 @@ Recorded 2026-10-17, before any run, after the v32 results were seen.
   item-KNN; descriptive Exp8 first pass vs Exp6 and Exp8 final vs its own
   first pass. If a model returns no letter probabilities, its run stops at
   the start check and is reported as not run.
+
+### Results (2026-10-19; `results/v32_analysis/games_*`)
+
+Games, MRR, Exp8 final vs Exp6 (Holm across the three levels per model):
+
+| Model | L1 | L2 | L3 |
+|---|---|---|---|
+| Qwen 7B | 0.513 vs 0.478 (+0.035, p=0.27) | 0.393 vs 0.378 (+0.014, p=0.65) | 0.346 vs 0.342 (+0.005, p=0.79) |
+| Gemma 4B | 0.526 vs 0.495 (+0.032, p=0.40) | 0.427 vs 0.408 (+0.019, p=0.46) | 0.343 vs 0.346 (-0.003, p=0.89) |
+| Qwen 3B | 0.526 vs 0.485 (+0.041, p=0.11) | 0.392 vs 0.387 (+0.005, p=0.76) | 0.344 vs 0.327 (+0.017, p=0.76) |
+| Llama 3B | 0.547 vs 0.508 (+0.039, p=0.23) | 0.401 vs 0.404 (-0.003, p=1.00) | 0.323 vs 0.315 (+0.008, p=1.00) |
+| Llama 1B | 0.382 vs 0.408 (-0.026, p=0.40) | 0.336 vs 0.359 (-0.022, p=0.40) | 0.256 vs 0.297 (-0.041, p=0.21) |
+
+Item-KNN: 0.582 / 0.462 / 0.384. No primary comparison is significant on
+Games. Exp8 is higher than Exp6 in 10 of 12 cells for the 3B-7B models,
+mostly at L1; for Llama 1B it is lower at every level. Ratings alone
+(Exp8 first pass vs Exp6) change MRR by -0.019 to +0.018, never
+significantly. Every model stays below item-KNN on Games MRR (significant
+for Qwen 7B L1-L2, Qwen 3B L1-L2, Llama 3B L2-L3 and Llama 1B at all
+levels). No second-pass call failed. GPU use: about 13 hours for the nine
+kernels.
+

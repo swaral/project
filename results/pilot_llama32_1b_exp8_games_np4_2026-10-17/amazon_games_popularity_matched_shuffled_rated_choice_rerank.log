@@ -1,0 +1,8 @@
+{
+  "output": "/kaggle/working/pilot/amazon_games_popularity_matched_shuffled_rated_choice_rerank.jsonl",
+  "sessions_written": 500,
+  "skipped_existing": 0,
+  "second_pass_failures": 0,
+  "context": "context_collab_rated_v1",
+  "top_k": 5
+}
