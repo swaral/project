@@ -66,6 +66,8 @@ def main() -> None:
     parser.add_argument("--pool-size", type=int, default=20, help="candidates per pool (target included)")
     parser.add_argument("--include", type=Path, action="append", default=[],
                         help="extra project directory to ship with the kernel (e.g. kaggle_inputs)")
+    parser.add_argument("--extra-chunks", type=int, default=4,
+                        help="25-session chunks of the Addendum v28 diagnostics (0 skips them)")
     parser.add_argument("--num-parallel", type=int, default=1,
                         help="prompts served at once per GPU (1 reproduces earlier runs; Addendum v30)")
     parser.add_argument(
@@ -180,6 +182,8 @@ def main() -> None:
             'int(os.environ.get("PILOT_POOL_SIZE", "20"))', repr(args.pool_size)
         ).replace(
             'int(os.environ.get("PILOT_NUM_PARALLEL", "1"))', repr(args.num_parallel)
+        ).replace(
+            'int(os.environ.get("PILOT_EXTRA_CHUNKS", "4"))', repr(args.extra_chunks)
         ).replace(
             'os.environ.get("PILOT_CONTEXT", "title")', repr(args.context)
         ).replace(

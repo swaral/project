@@ -103,7 +103,7 @@ CHOICE_EXPERIMENTS = ("choice", "strict_choice", "rated_choice")
 # pre-registered comparisons' sessions.
 EXTRA_UNITS = {"evidence_guided": ("repeat", []),
                "choice": ("reversed", ["--answer-format", "choice_reversed"])}
-EXTRA_CHUNKS = 4
+EXTRA_CHUNKS = int(os.environ.get("PILOT_EXTRA_CHUNKS", "4"))
 # Ladder levels L1 (random), L3 (attribute_matched) and L4 (recency_matched)
 # use a seeded subset of the L2 (popularity_matched) sample, so every level
 # scores the same users (L4 only those of them that are matchable).
