@@ -2320,6 +2320,6 @@ every pair matches exactly and the Llama 1B runs match its existing Exp6
 runs. A reduced-size plan considered earlier the same day was withdrawn
 before any reduced run started. The Addendum v28 diagnostic chunks (letters
 reversed on 100 L2 sessions) are skipped (`--extra-chunks 0`); they are not
-part of any v34 comparison. Runs this week: Llama 3B (both pairs), Llama 1B
-Exp8 (both pairs), Gemma 4B Exp6 Film+TV; after the weekly GPU-quota reset:
-Gemma 4B Exp8 Film+TV, Exp8 Books+Music and Exp6 Books+Music.
+part of any v34 comparison. All ten runs are queued this week, two
+kernels at a time, in the order Llama 3B Film+TV, Gemma 4B Film+TV, Llama 1B,
+Gemma 4B Books+Music; a run stopped by the GPU quota is reported as not run.
