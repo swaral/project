@@ -2312,3 +2312,16 @@ Recorded 2026-10-20, before any run, after the v32 and v33 results were seen.
   then Gemma 4B (Exp8 and Exp6, both pairs). Runs that do not fit this week's
   GPU quota wait for the weekly reset; results are reported per model once its
   baseline is complete.
+
+### Amendment to v34 (2026-10-20, before any of the affected runs)
+
+To fit all remaining runs into the 17 GPU hours left this week (two kernels at
+a time, both GPUs in each), every v34 run not yet started uses 200 sessions at
+L2 and 150 at L1 and L3 instead of 500 and 300. The L2 draw is the first 200
+of the same seeded 500, so these sessions are a subset of the earlier runs'
+sessions; L1 and L3 are a seeded subset of those 200. The one run already
+running (Llama 3B Exp8 Books+Music) keeps 500/300; its comparison with Llama
+3B Exp6 Books+Music uses the sessions present in both (all L2 sessions; about
+60% of L1/L3). Llama 1B Exp8 is compared with its existing Exp6 runs on the
+shared sessions. The choice is made from the GPU budget alone, before any
+result of these runs is seen; it lowers power and is reported as a deviation.
