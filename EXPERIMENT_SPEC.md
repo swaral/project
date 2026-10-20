@@ -2315,14 +2315,11 @@ Recorded 2026-10-20, before any run, after the v32 and v33 results were seen.
 
 ### Amendment to v34 (2026-10-20, before any of the affected runs)
 
-To fit all remaining runs into the 17 GPU hours left this week (two kernels at
-a time, both GPUs in each), every v34 run not yet started uses 200 sessions at
-L2 and 150 at L1 and L3 instead of 500 and 300. The L2 draw is the first 200
-of the same seeded 500, so these sessions are a subset of the earlier runs'
-sessions; L1 and L3 are a seeded subset of those 200. The one run already
-running (Llama 3B Exp8 Books+Music) keeps 500/300, and so does Llama 3B Exp6
-Books+Music, which was started at full size before this amendment, so that
-pair matches exactly. Llama 3B Film+TV and Gemma 4B use 200/150 for both Exp8
-and Exp6. Llama 1B Exp8 is compared with its existing Exp6 runs on the
-shared sessions. The choice is made from the GPU budget alone, before any
-result of these runs is seen; it lowers power and is reported as a deviation.
+All v34 runs keep the v34 session counts (500 at L2, 300 at L1 and L3), so
+every pair matches exactly and the Llama 1B runs match its existing Exp6
+runs. A reduced-size plan considered earlier the same day was withdrawn
+before any reduced run started. The Addendum v28 diagnostic chunks (letters
+reversed on 100 L2 sessions) are skipped (`--extra-chunks 0`); they are not
+part of any v34 comparison. Runs this week: Llama 3B (both pairs), Llama 1B
+Exp8 (both pairs), Gemma 4B Exp6 Film+TV; after the weekly GPU-quota reset:
+Gemma 4B Exp8 Film+TV, Exp8 Books+Music and Exp6 Books+Music.
