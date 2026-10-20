@@ -2291,3 +2291,24 @@ for Qwen 7B L1-L2, Qwen 3B L1-L2, Llama 3B L2-L3 and Llama 1B at all
 levels). No second-pass call failed. GPU use: about 13 hours for the nine
 kernels.
 
+
+## Addendum v34: complete Experiment 8 (Llama 3B, Gemma 4B, Llama 1B on Film, TV, Books, Music)
+
+Recorded 2026-10-20, before any run, after the v32 and v33 results were seen.
+
+- Experiment 8 exactly as in Addendum v32 for Llama 3.2 3B, Gemma 3 4B and
+  Llama 3.2 1B on Film, TV, Books and Music, L1-L3, 500 sessions at L2 and
+  300 at L1 and L3, four prompts per GPU, temperature 0, one kernel per model
+  and domain pair (Film+TV, Books+Music).
+- Experiment 6 baselines: new runs (`--experiment choice`, same settings) for
+  Llama 3B and Gemma 4B on both pairs; for Llama 1B the existing v30 runs
+  (`results/pilot_llama32_1b_choice_{film_tv,books_music}_np4_2026-10-10/`,
+  same sessions and batching).
+- Comparisons as in v32/v33 (`scripts/compare_rerank.py`): primary Exp8 final
+  vs Exp6 per model, one Holm family per model across its twelve
+  domain x level cells; secondary Exp8 final vs item-KNN; descriptive Exp8
+  first pass vs Exp6 and Exp8 final vs its own first pass.
+- Order: Llama 3B (Exp8 and Exp6, both pairs), Llama 1B Exp8 (both pairs),
+  then Gemma 4B (Exp8 and Exp6, both pairs). Runs that do not fit this week's
+  GPU quota wait for the weekly reset; results are reported per model once its
+  baseline is complete.
