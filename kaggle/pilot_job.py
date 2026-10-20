@@ -225,7 +225,13 @@ def extract_project():
 
 
 def check_internet():
-    for url in ("https://ollama.com", "https://files.grouplens.org", "https://huggingface.co"):
+    # Only the sites this run downloads from: Ollama, Hugging Face (Amazon data)
+    # and GroupLens only when MovieLens is selected, so an outage of an unused
+    # site cannot stop the run.
+    urls = ["https://ollama.com", "https://huggingface.co"]
+    if "movielens" in SELECTED_DOMAINS:
+        urls.append("https://files.grouplens.org")
+    for url in urls:
         try:
             urllib.request.urlopen(url, timeout=20)
         except OSError as exc:
