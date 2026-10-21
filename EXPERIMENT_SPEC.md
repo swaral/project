@@ -2323,3 +2323,23 @@ reversed on 100 L2 sessions) are skipped (`--extra-chunks 0`); they are not
 part of any v34 comparison. All ten runs are queued this week, two
 kernels at a time, in the order Llama 3B Film+TV, Gemma 4B Film+TV, Llama 1B,
 Gemma 4B Books+Music; a run stopped by the GPU quota is reported as not run.
+
+### Results (2026-10-21; `results/v32_analysis/{l3,g4,l1}_exp8_*.json`)
+
+All ten v34 kernels completed at full size; no second-pass call failed.
+Primary, Exp8 final vs Exp6 on Film, TV, Books, Music (Holm over 12 cells per
+model):
+
+- Llama 3B: higher in 8 of 12 cells (-0.016 to +0.051); significant in
+  Film L3 (+0.051). Below item-KNN in all 12 (significant in 9).
+- Gemma 4B: higher in 12 of 12 cells (+0.004 to +0.048); none significant
+  (smallest p_holm 0.10). Above item-KNN in Film L3 (0.399 vs 0.390); below
+  in the other 11 (significant in 5).
+- Llama 1B: lower in 10 of 12 cells (-0.068 to +0.017); significantly lower in
+  TV L1-L2 and Books L1-L3. The second look alone lowers MRR significantly in
+  six cells. Below item-KNN in all 12.
+
+Ratings alone (Exp8 first pass vs Exp6) are not significant in any cell for
+any model. Together with v32 and v33: the second look helps models of about
+3B and above (largest and most consistent for Qwen 7B) and hurts Llama 1B.
+

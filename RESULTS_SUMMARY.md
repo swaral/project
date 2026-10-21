@@ -24,7 +24,7 @@ priors, mean) -> ranking. No training; the LLM is the only ranker.
 | 5 | + "give the score weight" sentence | Qwen 3B, Games | Done (v28): no gain |
 | 6 | Grounding, letter probabilities | Qwen 3B Games; Qwen 7B, Llama 1B Film/TV/Books/Music | Done |
 | 7 | Strict evidence rule in words + letters | Qwen 3B, Games L2-L3 | Done (v29): no gain |
-| 8 | Exp6 + history ratings + an LLM second pass over its own top 5 (one run) | Qwen 7B, Qwen 3B on Film/TV/Books/Music; all 5 models on Games | Done (v32, v33): beats Exp6 in all 24 non-Games cells; on Games small, non-significant gains (3B-7B) and a loss for Llama 1B |
+| 8 | Exp6 + history ratings + an LLM second pass over its own top 5 (one run) | All 5 models on all 5 domains | Done (v32-v34): helps 3B-7B models (Qwen 7B most: 12/12 cells, 3 significant; Qwen 3B 12/12, Gemma 4B 12/12, Llama 3B 8/12), hurts Llama 1B |
 
 ## Key results (MRR unless stated)
 
@@ -54,6 +54,9 @@ priors, mean) -> ranking. No training; the LLM is the only ranker.
    (+0.03 to +0.04 at L1 for 3B-7B models, about 0 at L2-L3); Llama 1B gets
    worse (-0.02 to -0.04). Every model stays below item-KNN on Games. The
    second look needs a model of about 3B or more.
+9. Exp8 complete (v34): Llama 3B better than Exp6 in 8/12 Film/TV/Books/Music
+   cells (Film L3 significant), Gemma 4B in 12/12 (none significant; above
+   item-KNN on Film L3), Llama 1B worse in 10/12 (5 significantly).
 
 ## Where the files are
 
