@@ -157,3 +157,17 @@ def test_rated_context_shows_the_users_history_ratings_and_collab_candidates():
     prompt = render_baseline_prompt([1, 3], [2, 5, 6], TITLES, context_variant_id="context_collab_rated_v1",
                                     item_fields=(history, candidates))
     assert "2. title=Shrek (2001); your_rating=2/5 (disliked)" in prompt.user_message
+
+
+def test_collab_counts_context_shows_counts_support_and_transitions():
+    builder = _builder()
+    history, candidates = builder.fields("context_collab_v3", 99, [1, 3], [2, 6])
+    assert history == {}
+    # Users 10-19 chose Toy Story, Toy Story 2 and Shrek: 10 of Toy Story 2's 10 users chose
+    # each history item; ties list the more recent history item first.
+    assert candidates[2] == ("chosen_with=Shrek (2001) (10 of 10 users), Toy Story (1995) (10 of 10 users); "
+                             "supported_by=2 of your last 2; link=strong; follows=Toy Story (1995) (10 times)")
+    assert candidates[6] == "chosen_with=none; supported_by=0 of your last 2; link=none; follows=none"
+    prompt = render_baseline_prompt([1, 3], [2, 6], TITLES, context_variant_id="context_collab_v3",
+                                    item_fields=(history, candidates))
+    assert "supported_by=2 of your last 2" in prompt.user_message

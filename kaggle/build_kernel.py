@@ -74,7 +74,8 @@ def main() -> None:
         "--experiment",
         default="wording",
         choices=("wording", "strategy", "context", "context2b", "grounded", "evidence",
-                 "evidence_guided", "choice", "strict_choice", "rated_choice"),
+                 "evidence_guided", "choice", "strict_choice", "rated_choice", "rotation_rerank",
+                 "counts_choice"),
         help="ensemble members: original wordings, 8 strategy prompts (Experiment 1), "
         "5 semantic contexts (Experiment 2b), the 8 strategy prompts grounded with "
         "co-purchase evidence (Experiment 3, Addendum v20), the same plus the evidence-rule "
@@ -117,7 +118,8 @@ def main() -> None:
     }
     if not domains or set(domains) - allowed_domains:
         parser.error(f"--domains must be drawn from {sorted(allowed_domains)}")
-    if len(domains) > 2:
+    # A second-pass-only run is short, so it may cover all five domains.
+    if len(domains) > (5 if args.experiment == "rotation_rerank" else 2):
         parser.error("--domains takes at most two domains (Kaggle's 12-hour limit)")
     # Addendum v15: MovieLens, the combined Movies & TV domain and the
     # co-purchase context experiment are retired from runs.

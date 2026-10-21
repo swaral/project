@@ -1,0 +1,32 @@
+{
+  "games": {
+    "adjacent_training_pairs": 625062,
+    "same_timestamp_pairs": 70,
+    "same_timestamp_share": 0.00011198889070204235,
+    "gap_over_90_days_share": 0.30336350634017106
+  },
+  "film": {
+    "adjacent_training_pairs": 136331,
+    "same_timestamp_pairs": 7,
+    "same_timestamp_share": 5.1345622052211164e-05,
+    "gap_over_90_days_share": 0.19647769032721832
+  },
+  "tv": {
+    "adjacent_training_pairs": 23953,
+    "same_timestamp_pairs": 4,
+    "same_timestamp_share": 0.00016699369598797644,
+    "gap_over_90_days_share": 0.24401953826243059
+  },
+  "books": {
+    "adjacent_training_pairs": 214505,
+    "same_timestamp_pairs": 23,
+    "same_timestamp_share": 0.00010722360784130906,
+    "gap_over_90_days_share": 0.3452367077690497
+  },
+  "music": {
+    "adjacent_training_pairs": 224576,
+    "same_timestamp_pairs": 17,
+    "same_timestamp_share": 7.569820461669992e-05,
+    "gap_over_90_days_share": 0.22091407808492447
+  }
+}

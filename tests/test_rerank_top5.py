@@ -103,3 +103,39 @@ def test_compare_rerank_reads_first_and_final_orders():
     cells = {"x": cell, "y": evaluate_cell(rows, "final", rows, "first", knn, n_boot=50)}
     holm_across_cells(cells)
     assert cells["x"]["comparisons"]["a_vs_b"]["p_holm"] < 0.05
+
+
+def test_rotations_put_every_candidate_at_every_letter_exactly_once():
+    orders = presented_orders([1, 2, 3, 4, 5], "user-1", seed=0, scheme="rotations")
+    assert len(orders) == 5 and orders[0] == presented_orders([1, 2, 3, 4, 5], "user-1", seed=0)[0]
+    for slot in range(5):
+        assert sorted(order[slot] for order in orders) == [1, 2, 3, 4, 5]
+
+
+class _MiddleBiasedClient:
+    """Puts extra weight on letter C whatever is shown there, plus a small real preference."""
+
+    def __init__(self, favourite):
+        self.favourite = favourite
+
+    def generate(self, system, user):
+        lines = user.split("\n")
+        weights = {}
+        for line in lines:
+            letter, item = line.split(". title=item")
+            weights[letter] = (6.0 if letter == "C" else 1.0) * (1.5 if int(item) == self.favourite else 1.0)
+        total = sum(weights.values())
+        top = [{"token": k, "logprob": math.log(v / total)} for k, v in weights.items()]
+        return LLMResponse(raw_text="C", model="fake", request_id=None, latency_ms=1.0, usage=None,
+                           top_logprobs=top)
+
+
+def test_rotations_with_mean_logprob_cancel_a_letter_bias():
+    record = {"session_id": "user-7", "first_pass_order": list(range(1, 21))}
+    mirrored = rerank_session(record, _MiddleBiasedClient(favourite=2), _render, top_k=5, seed=0)
+    middle = presented_orders(list(range(1, 6)), "user-7", seed=0)[0][2]
+    assert mirrored["final_order"][0] == middle != 2
+    balanced = rerank_session(record, _MiddleBiasedClient(favourite=2), _render, top_k=5, seed=0,
+                              orders="rotations", combine_rule="mean_logprob")
+    assert len(balanced["calls"]) == 5 and balanced["final_order"][0] == 2
+    assert balanced["orders"] == "rotations" and balanced["combine"] == "mean_logprob"

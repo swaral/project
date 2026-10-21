@@ -7,11 +7,15 @@ give the first-pass trials (``--trials --pools --first-pass-context``), or a
 first-pass file written earlier with ``--write-first-pass``.
 
 For every session, the top ``--top-k`` candidates are shown twice, in a
-seeded order and in its reverse, labelled with letters, with the same history
+seeded order and in its reverse (``--orders mirror``, Addendum v32), or once
+per cyclic rotation of that order (``--orders rotations``, Addendum v35), so
+every candidate takes every letter exactly once; labelled with letters, with the same history
 and item fields as the first pass (the collaborative fields are computed over
 all 20 candidates, as the first pass saw them). The model answers one letter;
-each candidate's second-pass probability is the mean of its two letter
-probabilities (run_ensemble.choice_scores). The final order puts the top
+each candidate's second-pass score is the mean of its letter probabilities
+(``--combine mean_prob``, v32) or of their logarithms (``--combine
+mean_logprob``, v35: with full rotations a letter's bias then adds the same
+amount to every candidate, so it cancels). The final order puts the top
 candidates in descending second-pass probability (ties by first-pass order)
 and keeps every other candidate where the first pass put it. If a call fails,
 the session keeps its first-pass order and is marked.
@@ -24,6 +28,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import random
 import sys
 import time
@@ -67,22 +72,42 @@ def first_pass_records(trials: list[dict], pools: list[dict], context: str) -> l
     return out
 
 
-def presented_orders(top: list[int], session_id: str, seed: int) -> list[list[int]]:
-    """A seeded order of the top candidates and its reverse."""
+ORDER_SCHEMES = ("mirror", "rotations")
+COMBINE_RULES = ("mean_prob", "mean_logprob")
+LOG_FLOOR = 1e-12
+
+
+def presented_orders(top: list[int], session_id: str, seed: int, scheme: str = "mirror") -> list[list[int]]:
+    """A seeded order of the top candidates and its reverse, or all its cyclic rotations."""
 
     key = int(hashlib.sha256(f"{seed}:{session_id}:rerank".encode()).hexdigest(), 16)
     order = list(top)
     random.Random(key).shuffle(order)
+    if scheme == "rotations":
+        return [order[k:] + order[:k] for k in range(len(order))]
+    if scheme != "mirror":
+        raise ValueError(f"unknown order scheme {scheme!r}")
     return [order, order[::-1]]
 
 
-def rerank_session(record: dict, client, render, *, top_k: int, seed: int) -> dict:
+def combine(values: list[float], rule: str) -> float:
+    """Mean letter probability, or mean log-probability, of one candidate."""
+
+    if rule == "mean_logprob":
+        return sum(math.log(v + LOG_FLOOR) for v in values) / len(values)
+    if rule != "mean_prob":
+        raise ValueError(f"unknown combine rule {rule!r}")
+    return sum(values) / len(values)
+
+
+def rerank_session(record: dict, client, render, *, top_k: int, seed: int,
+                   orders: str = "mirror", combine_rule: str = "mean_prob") -> dict:
     """Second pass for one session. ``render(order) -> (system, user)`` builds a prompt."""
 
     first = record["first_pass_order"]
     top = first[:top_k]
     calls, probabilities, failed = [], {i: [] for i in top}, None
-    for order in presented_orders(top, record["session_id"], seed):
+    for order in presented_orders(top, record["session_id"], seed, orders):
         labels = choice_labels(len(order))
         system, user = render(order)
         try:
@@ -96,11 +121,12 @@ def rerank_session(record: dict, client, render, *, top_k: int, seed: int) -> di
         calls.append({"order": order, "letter_probabilities": letter_p, "raw_response": response.raw_text,
                       "latency_ms": response.latency_ms})
     if failed is None:
-        second = {i: sum(p) / len(p) for i, p in probabilities.items()}
+        second = {i: combine(p, combine_rule) for i, p in probabilities.items()}
         final = sorted(top, key=lambda i: (-second[i], top.index(i))) + first[top_k:]
     else:
         second, final = None, list(first)
-    return {**record, "top_k": top_k, "calls": calls, "second_pass_probability": second,
+    return {**record, "top_k": top_k, "orders": orders, "combine": combine_rule, "calls": calls,
+            "second_pass_probability": second,
             "second_pass_failed": failed, "final_order": final}
 
 
@@ -120,6 +146,8 @@ def main() -> None:
     parser.add_argument("--model", default=None)
     parser.add_argument("--base-url", default=None)
     parser.add_argument("--top-k", type=int, default=5)
+    parser.add_argument("--orders", choices=ORDER_SCHEMES, default="mirror")
+    parser.add_argument("--combine", choices=COMBINE_RULES, default="mean_prob")
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--timeout", type=int, default=600)
     parser.add_argument("--max-runtime-minutes", type=float, default=None)
@@ -171,13 +199,15 @@ def main() -> None:
                     item_fields=(history_fields, {i: candidate_fields[i] for i in order}))
                 return prompt.system_message, prompt.user_message
 
-            result = rerank_session(record, client, render, top_k=args.top_k, seed=args.seed)
+            result = rerank_session(record, client, render, top_k=args.top_k, seed=args.seed,
+                                    orders=args.orders, combine_rule=args.combine)
             failed += result["second_pass_failed"] is not None
             handle.write(json.dumps(result) + "\n")
             handle.flush()
             written += 1
     print(json.dumps({"output": str(args.output), "sessions_written": written, "skipped_existing": len(done),
-                      "second_pass_failures": failed, "context": args.context, "top_k": args.top_k}, indent=2))
+                      "second_pass_failures": failed, "context": args.context, "top_k": args.top_k,
+                      "orders": args.orders, "combine": args.combine}, indent=2))
 
 
 if __name__ == "__main__":

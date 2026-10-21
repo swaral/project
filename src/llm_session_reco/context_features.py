@@ -24,6 +24,13 @@ Addendum v32 (Experiment 8) adds ``context_collab_rated_v1``: the
 ``context_collab_v2`` candidate fields, plus the user's own rating of each
 recent history item (the target's rating is never shown).
 
+Addendum v35 (Experiment 9b) adds ``context_collab_v3``: the same link
+label, plus counts instead of one name: the two history items most often
+chosen by the same users as the candidate, each with how many users chose
+both out of how many chose the candidate; how many of the recent history
+items have any such users; and the recent history item it most often
+directly follows, with how many times.
+
 Addendum v27 (Experiment 4) adds ``context_evidence_v1``: the
 ``context_collab_v2`` fields unchanged plus ``evidence_score``, the evidence
 rule E = 2 x link level (strong 3, medium 2, weak 1, none 0) + 1 if the
@@ -233,6 +240,9 @@ class ContextFeatureBuilder:
                     history[item] = f"your_rating={score:g}/5 ({label})"
             return history, self._collab_fields(recent, candidate_item_ids)
 
+        if variant == "context_collab_v3":
+            return {}, self._collab_counts_fields(recent, candidate_item_ids)
+
         if variant in ("context_collab_v2", "context_evidence_v3"):
             # v3 (Addendum v29) shows the collab fields; only its instruction differs.
             return {}, self._collab_fields(recent, candidate_item_ids)
@@ -291,6 +301,36 @@ class ContextFeatureBuilder:
             item: evidence_rule_score(link, follows != "none")
             for item, (_, link, follows) in self._collab_evidence(recent, candidate_item_ids).items()
         }
+
+    def _collab_counts_fields(self, recent: Sequence[int], candidates: Sequence[int],
+                              support_shown: int = 2) -> dict[int, str]:
+        """Addendum v35 fields: co-choice and transition counts behind each candidate."""
+
+        r = self.retriever
+        links = {item: link for item, (_, link, _) in self._collab_evidence(recent, candidates).items()}
+        history = [i for i in dict.fromkeys(recent) if i in r.column]
+        h_idx = [r.column[i] for i in history]
+        co = (r.matrix[:, h_idx].T @ r.matrix).tocsc() if h_idx else None
+        last = list(recent[-self.transition_window:])
+        out = {}
+        for item in candidates:
+            if item not in r.column or co is None:
+                support, users, supported = [], 0, 0
+            else:
+                users = int(round(r.norms[r.column[item]] ** 2))
+                counts = co[:, r.column[item]].toarray().ravel()
+                ranked = sorted((k for k in range(len(history)) if counts[k] > 0),
+                                key=lambda k: (-counts[k], -k))
+                supported = len(ranked)
+                support = [f"{_short(self.titles[history[k]])} ({int(counts[k])} of {users} users)"
+                           for k in ranked[:support_shown]]
+            follows = max(last, key=lambda h: self.transitions[h][item], default=None)
+            times = self.transitions[follows][item] if follows is not None else 0
+            follows_text = f"{_short(self.titles[follows])} ({times} times)" if times > 0 else "none"
+            out[item] = (f"chosen_with={', '.join(support) if support else 'none'}; "
+                         f"supported_by={supported} of your last {len(history)}; "
+                         f"link={links[item]}; follows={follows_text}")
+        return out
 
     def _collab_evidence(self, recent: Sequence[int], candidates: Sequence[int]) -> dict[int, tuple[str, str, str]]:
         """(co_chosen_with, link, follows) per candidate, as shown in the prompt."""

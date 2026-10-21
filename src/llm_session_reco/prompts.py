@@ -182,6 +182,14 @@ CONTEXT_VARIANT_DESCRIPTION_TEMPLATES: dict[str, str] = {
         "link is compared with the other candidates, and the recent past {noun} it "
         "most often follows"
     ),
+    # Addendum v35 (Experiment 9b): the grounding with its counts.
+    "context_collab_v3": (
+        "{noun} title, and for candidates: the past {noun}s most often chosen with it by "
+        "other users (how many users chose both, out of how many chose the candidate), "
+        "how many of the user's recent {noun}s are chosen with it at all, how strong the "
+        "link is compared with the other candidates, and the recent past {noun} it most "
+        "often directly follows (how many times)"
+    ),
     # Addendum v15 (Experiment 2b): two more semantic variants.
     "context_subgenre_v2": (
         "{noun} title, its sub-genre, the wider category that sub-genre belongs to, "
@@ -198,7 +206,7 @@ FIELD_CONTEXT_VARIANTS: frozenset[str] = frozenset({
     "context_content_v2", "context_crowd_v2", "context_personal_v2", "context_collab_v2",
     "context_subgenre_v2", "context_format_v2", "context_evidence_v1", "context_evidence_v2",
     "context_evidence_v3",
-    "context_collab_rated_v1",
+    "context_collab_rated_v1", "context_collab_v3",
 })
 
 #: Lines added after every prompt's instruction for a context (Addendum v28).

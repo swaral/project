@@ -1,0 +1,37 @@
+{
+  "games": {
+    "verified_cells": 15,
+    "maximum_metric_difference": 1.1102230246251565e-16,
+    "training_interactions": 719824,
+    "catalog_items": 25612,
+    "unique_history_score_calls": 326
+  },
+  "film": {
+    "verified_cells": 15,
+    "maximum_metric_difference": 1.1102230246251565e-16,
+    "training_interactions": 149518,
+    "catalog_items": 13211,
+    "unique_history_score_calls": 358
+  },
+  "tv": {
+    "verified_cells": 15,
+    "maximum_metric_difference": 1.1102230246251565e-16,
+    "training_interactions": 27130,
+    "catalog_items": 3104,
+    "unique_history_score_calls": 355
+  },
+  "books": {
+    "verified_cells": 15,
+    "maximum_metric_difference": 1.1102230246251565e-16,
+    "training_interactions": 238931,
+    "catalog_items": 22281,
+    "unique_history_score_calls": 371
+  },
+  "music": {
+    "verified_cells": 15,
+    "maximum_metric_difference": 1.1102230246251565e-16,
+    "training_interactions": 247229,
+    "catalog_items": 22132,
+    "unique_history_score_calls": 339
+  }
+}

@@ -70,6 +70,7 @@ def evaluate_cell(run_a: list[dict], kind_a: str, run_b: list[dict], kind_b: str
                                                               for r in rows]))}
 
     rr = {name: metrics[name]["RR"] for name in metrics}
+    hr1 = {name: metrics[name]["HR@1"] for name in metrics}
     return {
         "kind_a": kind_a, "kind_b": kind_b, "test_sessions_compared": len(test),
         "metrics": {name: {m: float(np.mean(v)) if v else None for m, v in ms.items()} for name, ms in metrics.items()},
@@ -79,13 +80,21 @@ def evaluate_cell(run_a: list[dict], kind_a: str, run_b: list[dict], kind_b: str
             "a_vs_item_knn": _compare(rr["a"], rr["item_knn"], n_boot=n_boot, seed=seed),
             "b_vs_item_knn": _compare(rr["b"], rr["item_knn"], n_boot=n_boot, seed=seed),
         },
+        # Addendum v35: the same paired tests on HR@1 (a separate Holm family).
+        "hr1_comparisons": {
+            "a_vs_b": _compare(hr1["a"], hr1["b"], n_boot=n_boot, seed=seed),
+            "a_vs_item_knn": _compare(hr1["a"], hr1["item_knn"], n_boot=n_boot, seed=seed),
+            "b_vs_item_knn": _compare(hr1["b"], hr1["item_knn"], n_boot=n_boot, seed=seed),
+        },
     }
 
 
 def holm_across_cells(cells: dict[str, dict]) -> None:
-    for key in COMPARISONS:
-        for name, p in holm_adjust({n: c["comparisons"][key]["p_value"] for n, c in cells.items()}).items():
-            cells[name]["comparisons"][key]["p_holm"] = p
+    for family in ("comparisons", "hr1_comparisons"):
+        for key in COMPARISONS:
+            present = {n: c[family][key]["p_value"] for n, c in cells.items() if family in c}
+            for name, p in holm_adjust(present).items():
+                cells[name][family][key]["p_holm"] = p
 
 
 def main() -> None:

@@ -2343,3 +2343,61 @@ Ratings alone (Exp8 first pass vs Exp6) are not significant in any cell for
 any model. Together with v32 and v33: the second look helps models of about
 3B and above (largest and most consistent for Qwen 7B) and hurts Llama 1B.
 
+
+## Addendum v35: Experiment 9, a balanced second look and grounding with counts
+
+Recorded 2026-10-21, before any Experiment 9 run, after all Experiment 8
+results and an external review (`reviews/exp8_complete_review_2026-10-21.md`)
+were seen. Checks made on the saved Experiment 8 outputs before this addendum
+(scripts and outputs in `results/exploratory_2026-10-21/`):
+
+- The v32 second pass shows the top five twice, a seeded order and its
+  reverse, so the middle item is letter C both times. The final #1 is that
+  middle item in 71.3% of Llama 1B sessions (Gemma 4B 29.1%, Llama 3B 24.5%,
+  Qwen 7B 21.3%, Qwen 3B 14.1%; chance 20%). For Llama 1B the second pass
+  turned 712 correct #1s wrong and 375 wrong #1s correct.
+- Removing each letter's average log-probability (estimated on validation
+  sessions, leave-one-session-out) improved validation MRR for every model
+  except a tie for Qwen 3B (Qwen 7B 0.445 -> 0.454; Llama 1B 0.314 -> 0.353).
+- Candidate letters missing from the top-20 tokens: 91.1% of Qwen 7B
+  first-pass answers miss at least one letter, 3.5% miss the target's.
+  Scoring missing letters at the smallest returned probability instead of 0
+  changed validation MRR by -0.001 to +0.007, so it is not adopted.
+
+### Changes (zero-shot, LLM-only ranking; nothing trained or fitted)
+
+- (C) Balanced second look (`rerank_top5.py --orders rotations --combine
+  mean_logprob`): the top five are shown five times, the seeded order and its
+  four cyclic rotations, so every candidate takes every letter A-E exactly
+  once; each candidate's score is the mean of its five log-probabilities.
+  A letter's bias then adds the same amount to every candidate and cancels,
+  with no fitted calibration.
+- (D) Grounding with counts, `context_collab_v3` (no ratings): for each
+  candidate the two recent history items most often chosen by the same
+  users, each with "N of M users" (users who chose both, out of users who
+  chose the candidate), how many recent history items have any such users,
+  the v2 link label, and the recent item it most often directly follows with
+  how many times. All counts come from the leave-one-out training frame.
+- Statistics: `compare_rerank.py` also tests HR@1 (paired sign-flip and
+  bootstrap CI, a separate Holm family per comparison).
+
+### Runs
+
+- Experiment 9a (`--experiment rotation_rerank`, second pass only): change C
+  over the saved Experiment 8 first-pass orders, unchanged prompts and item
+  fields (`context_collab_rated_v1`), all five models on all five domains,
+  the same sessions as their Experiment 8 runs; one kernel per model.
+- Experiment 9b (`--experiment counts_choice`): eight-prompt first pass with
+  change D, then change C; Qwen 7B and Gemma 4B on all five domains, 500
+  sessions at L2 and 300 at L1 and L3, four prompts per GPU,
+  `--extra-chunks 0`.
+
+### Pre-registered comparisons (`scripts/compare_rerank.py`)
+
+- Primary 9a: Exp9a final vs Exp8 final, per model (Holm over its 15 cells),
+  on MRR; HR@1 the same, as a separate family.
+- Primary 9b: Exp9b final vs Exp8 final, per model, MRR and HR@1.
+- Secondary: Exp9a final and Exp9b final vs Exp6 and vs item-KNN; Exp9b first
+  pass vs Exp6 (the effect of change D alone).
+- A non-significant difference is not evidence of equality; "not
+  significantly below item-KNN" is not reported as equal to or better than it.

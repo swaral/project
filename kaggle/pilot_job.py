@@ -90,13 +90,22 @@ EVIDENCE_CONTEXT = "context_evidence_v1"
 GUIDED_EVIDENCE_CONTEXT = "context_evidence_v2"
 STRICT_EVIDENCE_CONTEXT = "context_evidence_v3"
 RATED_CONTEXT = "context_collab_rated_v1"
+COUNTS_CONTEXT = "context_collab_v3"
 # Second-pass experiments and the item fields their second pass shows.
-RERANK_EXPERIMENTS = {"rated_choice": RATED_CONTEXT}
+RERANK_EXPERIMENTS = {"rated_choice": RATED_CONTEXT, "rotation_rerank": RATED_CONTEXT,
+                      "counts_choice": COUNTS_CONTEXT}
+# Addendum v35 (Experiment 9a): second pass only, with all five cyclic
+# rotations, over Experiment 8 first-pass orders shipped with the kernel.
+RERANK_ONLY_EXPERIMENTS = ("rotation_rerank",)
+RERANK_INPUT_DIR = "kaggle_inputs/first_pass"
+RERANK_ARGS = {"rated_choice": [], "rotation_rerank": ["--orders", "rotations", "--combine", "mean_logprob"],
+               "counts_choice": ["--orders", "rotations", "--combine", "mean_logprob"]}
 # Experiments whose candidate order per (session, prompt) is keyed to the
 # title-only run, so only the context or answer format changes.
-TITLE_KEYED_EXPERIMENTS = ("grounded", "evidence", "evidence_guided", "choice", "strict_choice", "rated_choice")
+TITLE_KEYED_EXPERIMENTS = ("grounded", "evidence", "evidence_guided", "choice", "strict_choice", "rated_choice",
+                           "counts_choice")
 # Experiments answered with one letter scored by its token probabilities.
-CHOICE_EXPERIMENTS = ("choice", "strict_choice", "rated_choice")
+CHOICE_EXPERIMENTS = ("choice", "strict_choice", "rated_choice", "rotation_rerank", "counts_choice")
 # Addendum v28 diagnostics: the first EXTRA_CHUNKS chunks of the L2 sample
 # (100 sessions) run once more, unchanged (Experiment 5: repeat noise) or
 # with the letters reversed (Experiment 6: label bias). Not part of the
@@ -397,6 +406,8 @@ def member_args():
         members = [f"{p}:{STRICT_EVIDENCE_CONTEXT}" for p in STRATEGY_PROMPTS]
     elif EXPERIMENT == "rated_choice":
         members = [f"{p}:{RATED_CONTEXT}" for p in STRATEGY_PROMPTS]
+    elif EXPERIMENT == "counts_choice":
+        members = [f"{p}:{COUNTS_CONTEXT}" for p in STRATEGY_PROMPTS]
     elif EXPERIMENT == "context":
         members = [f"baseline_scores_v1:{c}" for c in FIELD_CONTEXTS]
     elif EXPERIMENT == "context2b":
@@ -509,11 +520,14 @@ def rerank_units():
             name = run_name(domain, pool, "shuffled")
             args = ["--domain", domain, "--examples", f"data/processed/{prefix}_clean_examples.jsonl",
                     "--items-file", f"data/processed/{prefix}_items.jsonl",
-                    "--context", RERANK_EXPERIMENTS[EXPERIMENT],
-                    "--trials", str(OUT / f"{name}_pilot_trials.jsonl"),
-                    "--pools", f"data/processed/{prefix}_pool_{pool}.jsonl",
-                    "--first-pass-context", RERANK_EXPERIMENTS[EXPERIMENT],
-                    "--write-first-pass", str(OUT / f"{name}_first_pass.jsonl")]
+                    "--context", RERANK_EXPERIMENTS[EXPERIMENT], *RERANK_ARGS[EXPERIMENT]]
+            if EXPERIMENT in RERANK_ONLY_EXPERIMENTS:
+                args += ["--first-pass", f"{RERANK_INPUT_DIR}/{prefix}_{pool}.jsonl"]
+            else:
+                args += ["--trials", str(OUT / f"{name}_pilot_trials.jsonl"),
+                         "--pools", f"data/processed/{prefix}_pool_{pool}.jsonl",
+                         "--first-pass-context", RERANK_EXPERIMENTS[EXPERIMENT],
+                         "--write-first-pass", str(OUT / f"{name}_first_pass.jsonl")]
             units.append({"label": f"{name}_rerank", "args": args, "output": OUT / f"{name}_rerank.jsonl",
                           "log": OUT / f"{name}_rerank.log", "done": threading.Event()})
     return units
@@ -714,8 +728,9 @@ def main():
     prepare_data()
     summary = {}
     # Benchmark pools are only ever run shuffled: calibration needs it.
-    plan = [(pool, condition) for pool in POOLS for condition in CONDITIONS
-            if pool == "stress" or condition == "shuffled"]
+    plan = [] if EXPERIMENT in RERANK_ONLY_EXPERIMENTS else [
+        (pool, condition) for pool in POOLS for condition in CONDITIONS
+        if pool == "stress" or condition == "shuffled"]
     units = plan_units(plan)
     extras = extra_units(plan)
     work = queue.Queue()
