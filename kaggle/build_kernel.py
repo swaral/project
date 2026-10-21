@@ -147,7 +147,9 @@ def main() -> None:
         if "recency_matched" in pools:
             # Keep L1-L4 runs apart from the earlier L1-L3 kernels.
             suffix += "-l4"
-    if domains != ["movielens", "amazon_games"]:
+    if set(domains) == {"amazon_games", "amazon_film", "amazon_tv", "amazon_books", "amazon_music"}:
+        suffix += "-all5"  # all five Amazon domains (second-pass-only runs)
+    elif domains != ["movielens", "amazon_games"]:
         suffix += "-" + "-".join(d.replace("amazon_", "") for d in domains)
     if args.pool_size != 20:
         # A different pool size is a different benchmark: never reuse a 20-item kernel.
