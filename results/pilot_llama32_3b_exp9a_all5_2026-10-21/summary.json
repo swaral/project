@@ -1,0 +1,22 @@
+{
+  "context_ok": true,
+  "rerank_sessions": {
+    "amazon_games_random_shuffled_rotation_rerank_rerank": 300,
+    "amazon_games_popularity_matched_shuffled_rotation_rerank_rerank": 500,
+    "amazon_games_attribute_matched_shuffled_rotation_rerank_rerank": 300,
+    "amazon_film_random_shuffled_rotation_rerank_rerank": 300,
+    "amazon_film_popularity_matched_shuffled_rotation_rerank_rerank": 500,
+    "amazon_film_attribute_matched_shuffled_rotation_rerank_rerank": 300,
+    "amazon_tv_random_shuffled_rotation_rerank_rerank": 300,
+    "amazon_tv_popularity_matched_shuffled_rotation_rerank_rerank": 500,
+    "amazon_tv_attribute_matched_shuffled_rotation_rerank_rerank": 300,
+    "amazon_books_random_shuffled_rotation_rerank_rerank": 300,
+    "amazon_books_popularity_matched_shuffled_rotation_rerank_rerank": 500,
+    "amazon_books_attribute_matched_shuffled_rotation_rerank_rerank": 300,
+    "amazon_music_random_shuffled_rotation_rerank_rerank": 300,
+    "amazon_music_popularity_matched_shuffled_rotation_rerank_rerank": 500,
+    "amazon_music_attribute_matched_shuffled_rotation_rerank_rerank": 300
+  },
+  "rerank_failures": [],
+  "elapsed_minutes": 65.2
+}
