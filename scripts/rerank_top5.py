@@ -188,8 +188,11 @@ def main() -> None:
                 continue
             if args.max_runtime_minutes and time.monotonic() - started > args.max_runtime_minutes * 60:
                 break
+            example = examples[record["session_id"]]
+            # A slim first-pass file may leave the history out; it is the clean example's.
+            record.setdefault("prefix_item_ids", [int(i) for i in example["prefix_item_ids"]])
             prefix, pool = record["prefix_item_ids"], record["candidate_item_ids"]
-            user_id = int(examples[record["session_id"]]["user_id"])
+            user_id = int(example["user_id"])
             history_fields, candidate_fields = builder.fields(args.context, user_id, prefix, pool)
 
             def render(order, prefix=prefix, history_fields=history_fields, candidate_fields=candidate_fields):
