@@ -2401,3 +2401,32 @@ were seen. Checks made on the saved Experiment 8 outputs before this addendum
   pass vs Exp6 (the effect of change D alone).
 - A non-significant difference is not evidence of equality; "not
   significantly below item-KNN" is not reported as equal to or better than it.
+
+### Results (2026-10-22; `results/v35_analysis/`)
+
+Runs on a project teammate's Kaggle account (the author's weekly GPU quota was
+used up); same code, models, sessions and settings. All Experiment 9a runs and
+Qwen 7B Experiment 9b completed; Gemma 4B Experiment 9b Games was held by the
+GPU budget and is not run, so Gemma's 9b results cover 12 cells. No
+second-pass call failed in any run.
+
+Experiment 9a (balanced second look) vs Experiment 8, mean over 15 cells, MRR
+(HR@1): Llama 1B 0.377 vs 0.332 (0.218 vs 0.159), better in 15/15, 7 cells
+Holm-significant; Gemma 4B +0.014 (+0.016); Qwen 7B +0.009 (+0.010); Qwen 3B
++0.005 (+0.002); Llama 3B +0.003 (+0.002); no model significantly worse in any
+cell.
+
+Experiment 9b (grounding with counts + balanced second look):
+
+- Qwen 7B (15 cells): MRR 0.520 vs Exp8 0.478 (better in 14, 4 significant),
+  HR@1 0.386 vs 0.323; first pass vs Exp6 +0.066 MRR, significant in 15/15.
+  Against item-KNN (0.508 MRR, 0.381 HR@1): above in 10/15 cells on MRR,
+  significantly above in 2 (Games L1, Books L2), significantly below in none.
+- Gemma 4B (12 cells, no Games): MRR 0.505 vs Exp8 0.461 (better in 12, 5
+  significant), HR@1 0.371 vs 0.306; against item-KNN (0.503, 0.376): above in
+  6/12 cells on MRR, no cell significantly different.
+
+Descriptive: Qwen 7B Exp9b's top candidate equals item-KNN's in 70.2% of test
+sessions where item-KNN has a single top candidate; where they differ, the LLM
+is right in 204 and item-KNN in 215 of 1,032 sessions.
+

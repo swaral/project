@@ -37,6 +37,8 @@ def cells(model: str, comparison: str) -> list[str]:
         group = "games" if domain == "amazon_games" else PAIR[domain]
         for pool, level in LEVELS:
             e9 = R / EXP9B[model][group] / f"{domain}_{pool}_shuffled_counts_choice_rerank.jsonl"
+            if not e9.is_file():
+                continue  # a run not made (e.g. held by the GPU quota) is left out and reported
             if comparison == "final_vs_exp8":
                 spec = [str(e9), "final", str(R / EXP8[model][group] / f"{domain}_{pool}_shuffled_rated_choice_rerank.jsonl"), "final"]
             elif comparison == "first_vs_exp6":
@@ -51,7 +53,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("--model", choices=sorted(EXP9B), required=True)
     args = parser.parse_args()
-    print(f"== {args.model}")
+    print(f"== {args.model} ({len(cells(args.model, 'final_vs_exp8')) // 7} cells)")
     for comparison, label in (("final_vs_exp8", "final vs Exp8"), ("first_vs_exp6", "first vs Exp6"),
                               ("final_vs_exp6", "final vs Exp6")):
         out = R / "v35_analysis" / f"{args.model}_exp9b_{comparison}.json"

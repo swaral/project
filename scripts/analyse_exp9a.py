@@ -78,7 +78,7 @@ def summarise(path: Path, label: str) -> None:
         sig_up = sum(d["mean_difference"] > 0 and d["p_holm"] < 0.05 for d in diffs)
         sig_down = sum(d["mean_difference"] < 0 and d["p_holm"] < 0.05 for d in diffs)
         name = "MRR" if metric == "RR" else metric
-        print(f"  {label:18s} {name:5s} {a:.3f} vs {b:.3f} (KNN {k:.3f}) | better in {up}/15,"
+        print(f"  {label:18s} {name:5s} {a:.3f} vs {b:.3f} (KNN {k:.3f}) | better in {up}/{len(c)},"
               f" significantly better {sig_up}, significantly worse {sig_down}")
 
 

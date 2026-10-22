@@ -25,6 +25,7 @@ priors, mean) -> ranking. No training; the LLM is the only ranker.
 | 6 | Grounding, letter probabilities | Qwen 3B Games; Qwen 7B, Llama 1B Film/TV/Books/Music | Done |
 | 7 | Strict evidence rule in words + letters | Qwen 3B, Games L2-L3 | Done (v29): no gain |
 | 8 | Exp6 + history ratings + an LLM second pass over its own top 5 (one run) | All 5 models on all 5 domains | Done (v32-v34): helps 3B-7B models (Qwen 7B most: 12/12 cells, 3 significant; Qwen 3B 12/12, Gemma 4B 12/12, Llama 3B 8/12), hurts Llama 1B |
+| 9 | 9a: balanced second look (5 rotations); 9b: grounding with counts + 9a | 9a: all 5 models x 5 domains; 9b: Qwen 7B (15 cells), Gemma 4B (12 cells) | Done (v35): 9a small gains, fixes Llama 1B; 9b Qwen 7B above item-KNN on average (MRR 0.520 vs 0.508) |
 
 ## Key results (MRR unless stated)
 
@@ -57,6 +58,12 @@ priors, mean) -> ranking. No training; the LLM is the only ranker.
 9. Exp8 complete (v34): Llama 3B better than Exp6 in 8/12 Film/TV/Books/Music
    cells (Film L3 significant), Gemma 4B in 12/12 (none significant; above
    item-KNN on Film L3), Llama 1B worse in 10/12 (5 significantly).
+10. Exp9 (v35): the balanced second look (9a) removes the letter effect and
+   fixes Llama 1B (+0.045 MRR over Exp8, 7 cells significant) and helps every
+   model slightly. Grounding with counts (9b) is the big step: Qwen 7B reaches
+   MRR 0.520 / HR@1 0.386 against item-KNN's 0.508 / 0.381 (above in 10 of 15
+   cells, significantly in 2, never significantly below); Gemma 4B is level
+   with item-KNN (0.505 vs 0.503 over 12 cells).
 
 ## Where the files are
 
