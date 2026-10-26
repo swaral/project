@@ -1,0 +1,1020 @@
+{
+  "output": "/kaggle/working/pilot/amazon_books_popularity_matched_shuffled_counts_choice_chunk0_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 24.11,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_books",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v3"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v3"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v3"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v3"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v3"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v3"
+    ]
+  ],
+  "shuffle_candidates": true
+}
+{
+  "output": "/kaggle/working/pilot/amazon_books_popularity_matched_shuffled_counts_choice_chunk1_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 8.07,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_books",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v3"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v3"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v3"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v3"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v3"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v3"
+    ]
+  ],
+  "shuffle_candidates": true
+}
+{
+  "output": "/kaggle/working/pilot/amazon_books_popularity_matched_shuffled_counts_choice_chunk2_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 8.03,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_books",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v3"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v3"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v3"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v3"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v3"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v3"
+    ]
+  ],
+  "shuffle_candidates": true
+}
+{
+  "output": "/kaggle/working/pilot/amazon_books_popularity_matched_shuffled_counts_choice_chunk3_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 8.71,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_books",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v3"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v3"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v3"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v3"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v3"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v3"
+    ]
+  ],
+  "shuffle_candidates": true
+}
+{
+  "output": "/kaggle/working/pilot/amazon_books_popularity_matched_shuffled_counts_choice_chunk4_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 8.08,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_books",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v3"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v3"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v3"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v3"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v3"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v3"
+    ]
+  ],
+  "shuffle_candidates": true
+}
+{
+  "output": "/kaggle/working/pilot/amazon_books_popularity_matched_shuffled_counts_choice_chunk5_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 9.72,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_books",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v3"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v3"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v3"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v3"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v3"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v3"
+    ]
+  ],
+  "shuffle_candidates": true
+}
+{
+  "output": "/kaggle/working/pilot/amazon_books_popularity_matched_shuffled_counts_choice_chunk6_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 10.88,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_books",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v3"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v3"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v3"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v3"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v3"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v3"
+    ]
+  ],
+  "shuffle_candidates": true
+}
+{
+  "output": "/kaggle/working/pilot/amazon_books_popularity_matched_shuffled_counts_choice_chunk7_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 6.16,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_books",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v3"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v3"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v3"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v3"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v3"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v3"
+    ]
+  ],
+  "shuffle_candidates": true
+}
+{
+  "output": "/kaggle/working/pilot/amazon_books_popularity_matched_shuffled_counts_choice_chunk8_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 6.93,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_books",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v3"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v3"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v3"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v3"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v3"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v3"
+    ]
+  ],
+  "shuffle_candidates": true
+}
+{
+  "output": "/kaggle/working/pilot/amazon_books_popularity_matched_shuffled_counts_choice_chunk9_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 9.1,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_books",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v3"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v3"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v3"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v3"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v3"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v3"
+    ]
+  ],
+  "shuffle_candidates": true
+}
+{
+  "output": "/kaggle/working/pilot/amazon_books_popularity_matched_shuffled_counts_choice_chunk10_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 7.75,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_books",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v3"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v3"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v3"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v3"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v3"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v3"
+    ]
+  ],
+  "shuffle_candidates": true
+}
+{
+  "output": "/kaggle/working/pilot/amazon_books_popularity_matched_shuffled_counts_choice_chunk11_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 6.35,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_books",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v3"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v3"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v3"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v3"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v3"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v3"
+    ]
+  ],
+  "shuffle_candidates": true
+}
+{
+  "output": "/kaggle/working/pilot/amazon_books_popularity_matched_shuffled_counts_choice_chunk12_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 6.47,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_books",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v3"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v3"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v3"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v3"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v3"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v3"
+    ]
+  ],
+  "shuffle_candidates": true
+}
+{
+  "output": "/kaggle/working/pilot/amazon_books_popularity_matched_shuffled_counts_choice_chunk13_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 6.25,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_books",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v3"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v3"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v3"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v3"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v3"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v3"
+    ]
+  ],
+  "shuffle_candidates": true
+}
+{
+  "output": "/kaggle/working/pilot/amazon_books_popularity_matched_shuffled_counts_choice_chunk14_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 12.95,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_books",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v3"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v3"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v3"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v3"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v3"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v3"
+    ]
+  ],
+  "shuffle_candidates": true
+}
+{
+  "output": "/kaggle/working/pilot/amazon_books_popularity_matched_shuffled_counts_choice_chunk15_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 8.14,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_books",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v3"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v3"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v3"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v3"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v3"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v3"
+    ]
+  ],
+  "shuffle_candidates": true
+}
+{
+  "output": "/kaggle/working/pilot/amazon_books_popularity_matched_shuffled_counts_choice_chunk16_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 6.3,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_books",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v3"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v3"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v3"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v3"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v3"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v3"
+    ]
+  ],
+  "shuffle_candidates": true
+}
+{
+  "output": "/kaggle/working/pilot/amazon_books_popularity_matched_shuffled_counts_choice_chunk17_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 11.47,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_books",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v3"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v3"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v3"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v3"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v3"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v3"
+    ]
+  ],
+  "shuffle_candidates": true
+}
+{
+  "output": "/kaggle/working/pilot/amazon_books_popularity_matched_shuffled_counts_choice_chunk18_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 9.66,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_books",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v3"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v3"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v3"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v3"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v3"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v3"
+    ]
+  ],
+  "shuffle_candidates": true
+}
+{
+  "output": "/kaggle/working/pilot/amazon_books_popularity_matched_shuffled_counts_choice_chunk19_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 19.88,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_books",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v3"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v3"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v3"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v3"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v3"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v3"
+    ]
+  ],
+  "shuffle_candidates": true
+}
