@@ -25,7 +25,7 @@ priors, mean) -> ranking. No training; the LLM is the only ranker.
 | 6 | Grounding, letter probabilities | Qwen 3B Games; Qwen 7B, Llama 1B Film/TV/Books/Music | Done |
 | 7 | Strict evidence rule in words + letters | Qwen 3B, Games L2-L3 | Done (v29): no gain |
 | 8 | Exp6 + history ratings + an LLM second pass over its own top 5 (one run) | All 5 models on all 5 domains | Done (v32-v34): helps 3B-7B models (Qwen 7B most: 12/12 cells, 3 significant; Qwen 3B 12/12, Gemma 4B 12/12, Llama 3B 8/12), hurts Llama 1B |
-| 9 | 9a: balanced second look (5 rotations); 9b: grounding with counts + 9a | 9a: all 5 models x 5 domains; 9b: Qwen 7B (15 cells), Gemma 4B (12 cells) | Done (v35): 9a small gains, fixes Llama 1B; 9b Qwen 7B above item-KNN on average (MRR 0.520 vs 0.508) |
+| 9 | 9a: balanced second look (5 rotations); 9b: grounding with counts + 9a | All 5 models x 5 domains (both) | Done (v35, v36): 9a small gains, fixes Llama 1B; 9b brings every 3B-7B model to item-KNN level (Qwen 7B above it on average), never significantly below |
 
 ## Key results (MRR unless stated)
 
@@ -64,6 +64,10 @@ priors, mean) -> ranking. No training; the LLM is the only ranker.
    MRR 0.520 / HR@1 0.386 against item-KNN's 0.508 / 0.381 (above in 10 of 15
    cells, significantly in 2, never significantly below); Gemma 4B is level
    with item-KNN (0.505 vs 0.503 over 12 cells).
+11. Exp9b for every model (v36): Qwen 7B 0.520, Qwen 3B 0.506, Gemma 4B 0.503,
+   Llama 3B 0.490 MRR vs item-KNN about 0.50; none significantly below
+   item-KNN in any of 60 cells. Llama 1B improves most over Exp8 (+0.072) but
+   stays significantly below item-KNN (0.404 vs 0.497).
 
 ## Where the files are
 

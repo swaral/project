@@ -2445,3 +2445,24 @@ Recorded 2026-10-26, before any of these runs, after the v35 results were seen.
   Exp8 final per model (Holm over its 15 cells), MRR and HR@1; secondary Exp9b
   first pass vs Exp6 and Exp9b final vs Exp6 and vs item-KNN. Gemma 4B's
   v35 analysis is rerun over all 15 cells once its Games run exists.
+
+### Results (2026-10-26; `results/v35_analysis/`, full table `exp9b_vs_exp8_vs_knn_all.csv`)
+
+All ten v36 kernels completed (one partial download of Llama 1B Books+Music
+was fetched again whole); no second-pass call failed. Experiment 9b now covers
+all five models on all five domains (75 cells). Mean over each model's 15
+cells, final order, MRR / HR@1 (item-KNN on the same sessions in brackets):
+
+| Model | Exp9b | Exp8 | item-KNN | Exp9b vs Exp8 (Holm) | Exp9b vs item-KNN (Holm) |
+|---|---|---|---|---|---|
+| Qwen 7B | 0.520 / 0.386 | 0.478 / 0.323 | 0.508 / 0.381 | better in 14/15, 4 significant | above in 10/15, 2 significantly above, 0 below |
+| Qwen 3B | 0.506 / 0.377 | 0.438 / 0.297 | 0.508 / 0.381 | better in 15/15, 8 significant | above in 5/15, none significantly different |
+| Gemma 4B | 0.503 / 0.368 | 0.455 / 0.298 | 0.497 / 0.368 | better in 15/15, 6 significant | above in 9/15, none significantly different |
+| Llama 3B | 0.490 / 0.348 | 0.436 / 0.272 | 0.497 / 0.368 | better in 14/15, 11 significant | above in 4/15, none significantly different |
+| Llama 1B | 0.404 / 0.248 | 0.332 / 0.159 | 0.497 / 0.368 | better in 15/15, 11 significant | below in 15/15, all significantly |
+
+No model is significantly worse than its Experiment 8 in any cell. Models
+from 3B to 7B are not significantly different from item-KNN in any cell
+(Qwen 7B significantly above it in Games L1 and Books L2); Llama 1B stays
+significantly below item-KNN everywhere.
+
