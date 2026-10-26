@@ -25,9 +25,18 @@ from scripts.analyse_exp9a import DOMAINS, EXP8, LEVELS, PAIR, R, exp6_file, sum
 EXP9B = {
     "q7": {"games": "pilot_7b_exp9b_games_np4_2026-10-21", "film_tv": "pilot_7b_exp9b_film_tv_np4_2026-10-21",
            "books_music": "pilot_7b_exp9b_books_music_np4_2026-10-21"},
-    "g4": {"games": "pilot_gemma3_4b_exp9b_games_np4_2026-10-21",
+    "g4": {"games": "pilot_gemma3_4b_exp9b_games_np4_2026-10-26",
            "film_tv": "pilot_gemma3_4b_exp9b_film_tv_np4_2026-10-21",
            "books_music": "pilot_gemma3_4b_exp9b_books_music_np4_2026-10-21"},
+    # Addendum v36.
+    "q3": {"games": "pilot_3b_exp9b_games_np4_2026-10-26", "film_tv": "pilot_3b_exp9b_film_tv_np4_2026-10-26",
+           "books_music": "pilot_3b_exp9b_books_music_np4_2026-10-26"},
+    "l3": {"games": "pilot_llama32_3b_exp9b_games_np4_2026-10-26",
+           "film_tv": "pilot_llama32_3b_exp9b_film_tv_np4_2026-10-26",
+           "books_music": "pilot_llama32_3b_exp9b_books_music_np4_2026-10-26"},
+    "l1": {"games": "pilot_llama32_1b_exp9b_games_np4_2026-10-26",
+           "film_tv": "pilot_llama32_1b_exp9b_film_tv_np4_2026-10-26",
+           "books_music": "pilot_llama32_1b_exp9b_books_music_np4_2026-10-26"},
 }
 
 

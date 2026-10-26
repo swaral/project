@@ -2430,3 +2430,18 @@ Descriptive: Qwen 7B Exp9b's top candidate equals item-KNN's in 70.2% of test
 sessions where item-KNN has a single top candidate; where they differ, the LLM
 is right in 204 and item-KNN in 215 of 1,032 sessions.
 
+
+## Addendum v36: Experiment 9b for every model
+
+Recorded 2026-10-26, before any of these runs, after the v35 results were seen.
+
+- Experiment 9b exactly as in Addendum v35 (`--experiment counts_choice`:
+  `context_collab_v3` first pass, then the balanced second look) is run for
+  the model/domain pairs v35 did not cover: Qwen 2.5 3B, Llama 3.2 3B and
+  Llama 3.2 1B on all five domains, and Gemma 3 4B on Games (held by the GPU
+  budget in v35). 500 sessions at L2 and 300 at L1 and L3, four prompts per
+  GPU, temperature 0, `--extra-chunks 0`; ten kernels, two at a time.
+- Comparisons as in v35 (`scripts/analyse_exp9b.py`): primary Exp9b final vs
+  Exp8 final per model (Holm over its 15 cells), MRR and HR@1; secondary Exp9b
+  first pass vs Exp6 and Exp9b final vs Exp6 and vs item-KNN. Gemma 4B's
+  v35 analysis is rerun over all 15 cells once its Games run exists.
