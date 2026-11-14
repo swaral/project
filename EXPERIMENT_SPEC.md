@@ -2466,3 +2466,89 @@ from 3B to 7B are not significantly different from item-KNN in any cell
 (Qwen 7B significantly above it in Games L1 and Books L2); Llama 1B stays
 significantly below item-KNN everywhere.
 
+
+## Addendum v37: Experiment 10, validation of the final system
+
+Recorded 2026-11-14, before any Experiment 10 run or analysis, after all
+Experiment 9 results were seen. Experiment 10 tests whether the Experiment 9b
+result (zero-shot LLM ranking with grounding with counts) holds up: against a
+rule that reads the same counts, against stronger benchmarks, on fresh
+sessions, and without titles or without counts. Nothing in Experiments 1-9
+changes.
+
+### 10a. Count rule (no LLM)
+
+Each candidate is scored only from the `context_collab_v3` fields the LLM sees,
+compared in this fixed order: `follows` times, then the largest "N" of
+"N of M users", then `supported_by`, then the link level (strong 3, medium 2,
+weak 1, none 0). Candidates equal on all four are tied (tie-aware metrics).
+No other rule is tried for the primary test. Primary: Exp9b final vs the count
+rule per model on the Exp9b test sessions, MRR and HR@1, paired sign-flip test,
+Holm over the model's 15 cells. Descriptive: the count rule vs item-KNN.
+
+### 10b. Evidence split
+
+Test sessions are grouped by the target's evidence: (i) its `link` level in
+`context_collab_v3` (none; weak or medium; strong) and (ii) its training
+popularity tercile within the domain (rare, middle, popular). Per model,
+pooled over its 15 cells: MRR and HR@1 of Exp9b final, item-KNN and the count
+rule in each group, and Exp9b vs item-KNN within each group (paired sign-flip
+test, Holm over the six groups).
+
+### 10c. Non-inferiority and equivalence to item-KNN
+
+Per model, pooled over its 15 cells, the per-session difference Exp9b final
+minus item-KNN in reciprocal rank and in HR@1. 95% CI from a bootstrap that
+resamples users (10,000 resamples; the same user can appear at L1, L2 and L3).
+Margins fixed here: 0.02 MRR and 0.03 HR@1 (about twice the mean Experiment 9a
+gain, the smallest change this project treats as worth having). Non-inferior:
+CI lower end above minus the margin. Equivalent: CI inside plus or minus the
+margin. Superior: CI lower end above 0.
+
+### 10d. Session-KNN (SKNN)
+
+Session-based KNN (Jannach and Ludewig, 2017): every user's training sequence
+is a session; the current session is the last 20 history items; neighbours are
+the k most similar training sessions (cosine on binary item sets) among the m
+most recent sessions sharing an item; a candidate's score is the summed
+similarity of the neighbours containing it. k in {50, 100, 200, 500} and m in
+{500, 1000, all} are chosen per domain by validation-session MRR only.
+
+### 10e. SASRec
+
+SASRec (Kang and McAuley, 2018) trained per domain on the leave-one-out
+training frame (every user's last item removed): maximum length 50, hidden
+size 64, 2 blocks, 1 head, dropout 0.2, Adam 1e-3, batch 128, binary
+cross-entropy with one sampled negative, seed 0, up to 200 epochs with the
+epoch chosen by validation-session MRR over the 20-candidate pools. Candidates
+are scored by the final hidden state's dot product with their embeddings. No
+other setting is tuned. Trained on a Kaggle GPU.
+
+Primary for 10d and 10e: Exp9b final vs SKNN and vs SASRec per model, MRR and
+HR@1, Holm over the model's 15 cells; plus the 10c intervals against each.
+
+### 10f. Confirmation on fresh sessions
+
+A new sample with sampling seed 1, drawn only from sessions outside every
+earlier sample (the seed-0 sample of 500 per domain), 500 at L2 and 300 at L1
+and L3 per domain, the same pools and levels. Run: Exp9b (`--experiment
+counts_choice`) for Qwen 2.5 7B and Gemma 3 4B; item-KNN, the count rule, SKNN
+and SASRec are scored on the same sessions. Pre-registered hypotheses, tested
+only here: (H1) each model is non-inferior to item-KNN (10c margins) on MRR and
+HR@1; (H2) Qwen 7B's pooled MRR is above item-KNN (one-sided). The debiased
+ensemble's slot priors use the new sample's validation sessions only.
+
+### 10g. Titles hidden and counts hidden (Qwen 2.5 7B, all five domains)
+
+- Titles hidden (`context_collab_v3_anon`): every item, in the history, the
+  candidates and inside the count fields, is shown as "item <id>"; counts as
+  in Exp9b; same eight prompts and balanced second look.
+- Counts hidden (`--experiment title_choice`): titles only, no grounding fields;
+  the same eight prompts answered with letters, the same debiased ensemble and
+  balanced second look.
+Compared with Exp9b final on the seed-0 sessions (MRR and HR@1, Holm over 15
+cells): the drop when titles are hidden measures what language adds; the drop
+when counts are hidden measures what the counts add.
+
+No setting above is tuned on test sessions. A non-significant difference is
+not evidence of equality; only 10c and H1 test equality.
