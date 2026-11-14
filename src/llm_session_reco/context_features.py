@@ -302,9 +302,15 @@ class ContextFeatureBuilder:
             for item, (_, link, follows) in self._collab_evidence(recent, candidate_item_ids).items()
         }
 
-    def _collab_counts_fields(self, recent: Sequence[int], candidates: Sequence[int],
-                              support_shown: int = 2) -> dict[int, str]:
-        """Addendum v35 fields: co-choice and transition counts behind each candidate."""
+    def collab_counts(self, recent: Sequence[int], candidates: Sequence[int]) -> dict[int, dict]:
+        """Addendum v35/v37: the numbers behind ``context_collab_v3``, per candidate.
+
+        ``support`` lists (history item, users who chose both) by count, most
+        recent first on ties; ``users`` is how many training users chose the
+        candidate; ``supported`` how many recent history items have any such
+        users; ``link`` the v2 label; ``follows`` the recent item it most often
+        directly follows and ``follows_times`` how often (0 when none).
+        """
 
         r = self.retriever
         links = {item: link for item, (_, link, _) in self._collab_evidence(recent, candidates).items()}
@@ -315,21 +321,32 @@ class ContextFeatureBuilder:
         out = {}
         for item in candidates:
             if item not in r.column or co is None:
-                support, users, supported = [], 0, 0
+                support, users = [], 0
             else:
                 users = int(round(r.norms[r.column[item]] ** 2))
                 counts = co[:, r.column[item]].toarray().ravel()
                 ranked = sorted((k for k in range(len(history)) if counts[k] > 0),
                                 key=lambda k: (-counts[k], -k))
-                supported = len(ranked)
-                support = [f"{_short(self.titles[history[k]])} ({int(counts[k])} of {users} users)"
-                           for k in ranked[:support_shown]]
+                support = [(history[k], int(counts[k])) for k in ranked]
             follows = max(last, key=lambda h: self.transitions[h][item], default=None)
             times = self.transitions[follows][item] if follows is not None else 0
-            follows_text = f"{_short(self.titles[follows])} ({times} times)" if times > 0 else "none"
+            out[item] = {"support": support, "users": users, "supported": len(support),
+                         "history_len": len(history), "link": links[item],
+                         "follows": follows if times > 0 else None, "follows_times": int(times)}
+        return out
+
+    def _collab_counts_fields(self, recent: Sequence[int], candidates: Sequence[int],
+                              support_shown: int = 2) -> dict[int, str]:
+        """Addendum v35 fields: co-choice and transition counts behind each candidate."""
+
+        out = {}
+        for item, c in self.collab_counts(recent, candidates).items():
+            support = [f"{_short(self.titles[h])} ({n} of {c['users']} users)" for h, n in c["support"][:support_shown]]
+            follows_text = (f"{_short(self.titles[c['follows']])} ({c['follows_times']} times)"
+                            if c["follows"] is not None else "none")
             out[item] = (f"chosen_with={', '.join(support) if support else 'none'}; "
-                         f"supported_by={supported} of your last {len(history)}; "
-                         f"link={links[item]}; follows={follows_text}")
+                         f"supported_by={c['supported']} of your last {c['history_len']}; "
+                         f"link={c['link']}; follows={follows_text}")
         return out
 
     def _collab_evidence(self, recent: Sequence[int], candidates: Sequence[int]) -> dict[int, tuple[str, str, str]]:
