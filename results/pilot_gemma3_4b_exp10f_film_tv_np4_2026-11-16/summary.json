@@ -1,0 +1,421 @@
+{
+  "random_shuffled": {
+    "amazon_film": {
+      "hybrid_mrr": {
+        "item_knn": 0.4296,
+        "sequential_transitions": 0.2715,
+        "genre_overlap": 0.228,
+        "title_overlap": 0.2788,
+        "newest_first": 0.2186,
+        "llm": 0.4458,
+        "nonllm_blend": 0.4356,
+        "hybrid": 0.4356,
+        "item_knn+llm": 0.4607,
+        "sequential+llm": 0.4488
+      },
+      "hybrid_llm_weight": {
+        "hybrid": 0.0,
+        "item_knn+llm": 1.8,
+        "sequential+llm": 0.1
+      },
+      "hybrid_primary": {
+        "hybrid_vs_nonllm_blend": {
+          "diff": 0.0,
+          "p": 1.0
+        }
+      },
+      "test_sessions": 219,
+      "validation_sessions": 81,
+      "preselected_single_prompt": "rule_out_rank_v2:context_collab_v3",
+      "mrr": {
+        "single_prompt_preselected": 0.3793,
+        "naive_mean": 0.4583,
+        "zscore_mean": 0.4522,
+        "debiased_ensemble": 0.4458,
+        "rwra_recorded": 0.4562
+      },
+      "primary": {
+        "debiased_ensemble_vs_single_prompt_preselected": {
+          "diff": 0.0665,
+          "p_holm": 0.0014
+        },
+        "debiased_ensemble_vs_naive_mean": {
+          "diff": -0.0125,
+          "p_holm": 0.1255
+        }
+      },
+      "rwra": {
+        "rwra_recorded_vs_single_prompt_preselected": {
+          "diff": 0.0769,
+          "p_holm": 0.0008
+        },
+        "rwra_recorded_vs_naive_mean": {
+          "diff": -0.0022,
+          "p_holm": 0.573
+        }
+      },
+      "member_test_mrr": {
+        "baseline_scores_v1": 0.3899,
+        "closest_match_v2": 0.395,
+        "long_term_taste_v2": 0.4022,
+        "next_step_v2": 0.4066,
+        "preference_enjoy_v2": 0.4083,
+        "preference_pick_now_v2": 0.4241,
+        "rule_out_rank_v2": 0.3793,
+        "skip_risk_v2": 0.394
+      },
+      "member_agreement_tau_b": 0.16686271621161067,
+      "max_prompt_tokens": 2228
+    },
+    "amazon_tv": {
+      "hybrid_mrr": {
+        "item_knn": 0.6006,
+        "sequential_transitions": 0.4515,
+        "genre_overlap": 0.2661,
+        "title_overlap": 0.5733,
+        "newest_first": 0.2259,
+        "llm": 0.5619,
+        "nonllm_blend": 0.5928,
+        "hybrid": 0.5928,
+        "item_knn+llm": 0.5994,
+        "sequential+llm": 0.569
+      },
+      "hybrid_llm_weight": {
+        "hybrid": 0.0,
+        "item_knn+llm": 0.5,
+        "sequential+llm": 0.1
+      },
+      "hybrid_primary": {
+        "hybrid_vs_nonllm_blend": {
+          "diff": 0.0,
+          "p": 1.0
+        }
+      },
+      "test_sessions": 212,
+      "validation_sessions": 88,
+      "preselected_single_prompt": "skip_risk_v2:context_collab_v3",
+      "mrr": {
+        "single_prompt_preselected": 0.5006,
+        "naive_mean": 0.5666,
+        "zscore_mean": 0.5685,
+        "debiased_ensemble": 0.5619,
+        "rwra_recorded": 0.5674
+      },
+      "primary": {
+        "debiased_ensemble_vs_single_prompt_preselected": {
+          "diff": 0.0613,
+          "p_holm": 0.0004
+        },
+        "debiased_ensemble_vs_naive_mean": {
+          "diff": -0.0047,
+          "p_holm": 0.3633
+        }
+      },
+      "rwra": {
+        "rwra_recorded_vs_single_prompt_preselected": {
+          "diff": 0.0667,
+          "p_holm": 0.0002
+        },
+        "rwra_recorded_vs_naive_mean": {
+          "diff": 0.0008,
+          "p_holm": 0.5611
+        }
+      },
+      "member_test_mrr": {
+        "baseline_scores_v1": 0.5216,
+        "closest_match_v2": 0.5137,
+        "long_term_taste_v2": 0.5471,
+        "next_step_v2": 0.5212,
+        "preference_enjoy_v2": 0.5,
+        "preference_pick_now_v2": 0.5192,
+        "rule_out_rank_v2": 0.501,
+        "skip_risk_v2": 0.5006
+      },
+      "member_agreement_tau_b": 0.1646003742205014,
+      "max_prompt_tokens": 2808
+    }
+  },
+  "popularity_matched_shuffled": {
+    "amazon_film": {
+      "hybrid_mrr": {
+        "item_knn": 0.3942,
+        "sequential_transitions": 0.253,
+        "genre_overlap": 0.2282,
+        "title_overlap": 0.2727,
+        "newest_first": 0.2352,
+        "llm": 0.4059,
+        "nonllm_blend": 0.4191,
+        "hybrid": 0.4253,
+        "item_knn+llm": 0.4033,
+        "sequential+llm": 0.416
+      },
+      "hybrid_llm_weight": {
+        "hybrid": 0.1,
+        "item_knn+llm": 1.6,
+        "sequential+llm": 1.9
+      },
+      "hybrid_primary": {
+        "hybrid_vs_nonllm_blend": {
+          "diff": 0.0062,
+          "p": 0.0438
+        }
+      },
+      "test_sessions": 365,
+      "validation_sessions": 135,
+      "preselected_single_prompt": "long_term_taste_v2:context_collab_v3",
+      "mrr": {
+        "single_prompt_preselected": 0.3703,
+        "naive_mean": 0.4018,
+        "zscore_mean": 0.4005,
+        "debiased_ensemble": 0.4059,
+        "rwra_recorded": 0.4015
+      },
+      "primary": {
+        "debiased_ensemble_vs_single_prompt_preselected": {
+          "diff": 0.0355,
+          "p_holm": 0.0116
+        },
+        "debiased_ensemble_vs_naive_mean": {
+          "diff": 0.004,
+          "p_holm": 0.4534
+        }
+      },
+      "rwra": {
+        "rwra_recorded_vs_single_prompt_preselected": {
+          "diff": 0.0311,
+          "p_holm": 0.0416
+        },
+        "rwra_recorded_vs_naive_mean": {
+          "diff": -0.0004,
+          "p_holm": 0.9214
+        }
+      },
+      "member_test_mrr": {
+        "baseline_scores_v1": 0.3413,
+        "closest_match_v2": 0.3759,
+        "long_term_taste_v2": 0.3703,
+        "next_step_v2": 0.3788,
+        "preference_enjoy_v2": 0.3451,
+        "preference_pick_now_v2": 0.3631,
+        "rule_out_rank_v2": 0.3447,
+        "skip_risk_v2": 0.3552
+      },
+      "member_agreement_tau_b": 0.16689040370486577,
+      "max_prompt_tokens": 2989
+    },
+    "amazon_tv": {
+      "hybrid_mrr": {
+        "item_knn": 0.5611,
+        "sequential_transitions": 0.4166,
+        "genre_overlap": 0.2545,
+        "title_overlap": 0.5395,
+        "newest_first": 0.235,
+        "llm": 0.561,
+        "nonllm_blend": 0.5825,
+        "hybrid": 0.5884,
+        "item_knn+llm": 0.5792,
+        "sequential+llm": 0.5704
+      },
+      "hybrid_llm_weight": {
+        "hybrid": 0.1,
+        "item_knn+llm": 0.1,
+        "sequential+llm": 1.8
+      },
+      "hybrid_primary": {
+        "hybrid_vs_nonllm_blend": {
+          "diff": 0.0059,
+          "p": 0.2051
+        }
+      },
+      "test_sessions": 351,
+      "validation_sessions": 149,
+      "preselected_single_prompt": "next_step_v2:context_collab_v3",
+      "mrr": {
+        "single_prompt_preselected": 0.5218,
+        "naive_mean": 0.5527,
+        "zscore_mean": 0.5524,
+        "debiased_ensemble": 0.561,
+        "rwra_recorded": 0.5533
+      },
+      "primary": {
+        "debiased_ensemble_vs_single_prompt_preselected": {
+          "diff": 0.0392,
+          "p_holm": 0.0046
+        },
+        "debiased_ensemble_vs_naive_mean": {
+          "diff": 0.0083,
+          "p_holm": 0.0987
+        }
+      },
+      "rwra": {
+        "rwra_recorded_vs_single_prompt_preselected": {
+          "diff": 0.0315,
+          "p_holm": 0.0298
+        },
+        "rwra_recorded_vs_naive_mean": {
+          "diff": 0.0006,
+          "p_holm": 0.9093
+        }
+      },
+      "member_test_mrr": {
+        "baseline_scores_v1": 0.5132,
+        "closest_match_v2": 0.4811,
+        "long_term_taste_v2": 0.4917,
+        "next_step_v2": 0.5218,
+        "preference_enjoy_v2": 0.4885,
+        "preference_pick_now_v2": 0.4829,
+        "rule_out_rank_v2": 0.4971,
+        "skip_risk_v2": 0.4993
+      },
+      "member_agreement_tau_b": 0.15728232348390528,
+      "max_prompt_tokens": 2833
+    }
+  },
+  "attribute_matched_shuffled": {
+    "amazon_film": {
+      "hybrid_mrr": {
+        "item_knn": 0.3947,
+        "sequential_transitions": 0.2468,
+        "genre_overlap": 0.1427,
+        "title_overlap": 0.2805,
+        "newest_first": 0.2556,
+        "llm": 0.4013,
+        "nonllm_blend": 0.3673,
+        "hybrid": 0.4169,
+        "item_knn+llm": 0.4109,
+        "sequential+llm": 0.3947
+      },
+      "hybrid_llm_weight": {
+        "hybrid": 1.2,
+        "item_knn+llm": 1.3,
+        "sequential+llm": 1.5
+      },
+      "hybrid_primary": {
+        "hybrid_vs_nonllm_blend": {
+          "diff": 0.0497,
+          "p": 0.0266
+        }
+      },
+      "test_sessions": 219,
+      "validation_sessions": 81,
+      "preselected_single_prompt": "preference_pick_now_v2:context_collab_v3",
+      "mrr": {
+        "single_prompt_preselected": 0.3476,
+        "naive_mean": 0.4051,
+        "zscore_mean": 0.4051,
+        "debiased_ensemble": 0.4013,
+        "rwra_recorded": 0.4002
+      },
+      "primary": {
+        "debiased_ensemble_vs_single_prompt_preselected": {
+          "diff": 0.0537,
+          "p_holm": 0.0036
+        },
+        "debiased_ensemble_vs_naive_mean": {
+          "diff": -0.0037,
+          "p_holm": 0.5443
+        }
+      },
+      "rwra": {
+        "rwra_recorded_vs_single_prompt_preselected": {
+          "diff": 0.0525,
+          "p_holm": 0.0052
+        },
+        "rwra_recorded_vs_naive_mean": {
+          "diff": -0.0049,
+          "p_holm": 0.1801
+        }
+      },
+      "member_test_mrr": {
+        "baseline_scores_v1": 0.3572,
+        "closest_match_v2": 0.3578,
+        "long_term_taste_v2": 0.3419,
+        "next_step_v2": 0.3832,
+        "preference_enjoy_v2": 0.3482,
+        "preference_pick_now_v2": 0.3476,
+        "rule_out_rank_v2": 0.3751,
+        "skip_risk_v2": 0.3641
+      },
+      "member_agreement_tau_b": 0.17191877928244706,
+      "max_prompt_tokens": 2546
+    },
+    "amazon_tv": {
+      "hybrid_mrr": {
+        "item_knn": 0.5735,
+        "sequential_transitions": 0.4279,
+        "genre_overlap": 0.1449,
+        "title_overlap": 0.5235,
+        "newest_first": 0.2275,
+        "llm": 0.5469,
+        "nonllm_blend": 0.5829,
+        "hybrid": 0.5829,
+        "item_knn+llm": 0.5678,
+        "sequential+llm": 0.5644
+      },
+      "hybrid_llm_weight": {
+        "hybrid": 0.0,
+        "item_knn+llm": 1.3,
+        "sequential+llm": 1.0
+      },
+      "hybrid_primary": {
+        "hybrid_vs_nonllm_blend": {
+          "diff": 0.0,
+          "p": 1.0
+        }
+      },
+      "test_sessions": 212,
+      "validation_sessions": 88,
+      "preselected_single_prompt": "preference_enjoy_v2:context_collab_v3",
+      "mrr": {
+        "single_prompt_preselected": 0.49,
+        "naive_mean": 0.5527,
+        "zscore_mean": 0.5521,
+        "debiased_ensemble": 0.5469,
+        "rwra_recorded": 0.5478
+      },
+      "primary": {
+        "debiased_ensemble_vs_single_prompt_preselected": {
+          "diff": 0.057,
+          "p_holm": 0.0028
+        },
+        "debiased_ensemble_vs_naive_mean": {
+          "diff": -0.0058,
+          "p_holm": 0.1988
+        }
+      },
+      "rwra": {
+        "rwra_recorded_vs_single_prompt_preselected": {
+          "diff": 0.0578,
+          "p_holm": 0.0034
+        },
+        "rwra_recorded_vs_naive_mean": {
+          "diff": -0.0049,
+          "p_holm": 0.0365
+        }
+      },
+      "member_test_mrr": {
+        "baseline_scores_v1": 0.4805,
+        "closest_match_v2": 0.4902,
+        "long_term_taste_v2": 0.4922,
+        "next_step_v2": 0.5004,
+        "preference_enjoy_v2": 0.49,
+        "preference_pick_now_v2": 0.4964,
+        "rule_out_rank_v2": 0.5035,
+        "skip_risk_v2": 0.4919
+      },
+      "member_agreement_tau_b": 0.15845365717793475,
+      "max_prompt_tokens": 2929
+    }
+  },
+  "context_ok": true,
+  "rerank_sessions": {
+    "amazon_film_random_shuffled_counts_choice_rerank": 300,
+    "amazon_film_popularity_matched_shuffled_counts_choice_rerank": 500,
+    "amazon_film_attribute_matched_shuffled_counts_choice_rerank": 300,
+    "amazon_tv_random_shuffled_counts_choice_rerank": 300,
+    "amazon_tv_popularity_matched_shuffled_counts_choice_rerank": 500,
+    "amazon_tv_attribute_matched_shuffled_counts_choice_rerank": 300
+  },
+  "rerank_failures": [],
+  "elapsed_minutes": 252.8
+}
