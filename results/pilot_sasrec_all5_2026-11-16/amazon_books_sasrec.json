@@ -1,0 +1,8 @@
+{
+  "domain": "amazon_books",
+  "best_epoch": 200,
+  "validation_mrr": 0.41991876453322063,
+  "minutes": 7.202769207954407,
+  "items": 22281,
+  "training_sequences": 24426
+}

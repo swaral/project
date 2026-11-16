@@ -1,0 +1,8 @@
+{
+  "domain": "amazon_music",
+  "best_epoch": 190,
+  "validation_mrr": 0.3386186292293168,
+  "minutes": 6.697028605143229,
+  "items": 22132,
+  "training_sequences": 22653
+}

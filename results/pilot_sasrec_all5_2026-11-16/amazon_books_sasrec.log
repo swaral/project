@@ -1,0 +1,43 @@
+/tmp/project/scripts/sasrec_baseline.py:51: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, BLOCKS)
+amazon_books epoch 5: loss 1.4791 validation MRR 0.2044
+amazon_books epoch 10: loss 1.3165 validation MRR 0.2642
+amazon_books epoch 15: loss 1.2583 validation MRR 0.2850
+amazon_books epoch 20: loss 1.1856 validation MRR 0.3049
+amazon_books epoch 25: loss 1.2030 validation MRR 0.3057
+amazon_books epoch 30: loss 1.1621 validation MRR 0.3001
+amazon_books epoch 35: loss 1.1066 validation MRR 0.3020
+amazon_books epoch 40: loss 1.0690 validation MRR 0.3029
+amazon_books epoch 45: loss 1.0462 validation MRR 0.3195
+amazon_books epoch 50: loss 0.9927 validation MRR 0.3236
+amazon_books epoch 55: loss 0.9309 validation MRR 0.3255
+amazon_books epoch 60: loss 0.8907 validation MRR 0.3445
+amazon_books epoch 65: loss 0.8879 validation MRR 0.3423
+amazon_books epoch 70: loss 0.7694 validation MRR 0.3581
+amazon_books epoch 75: loss 0.7987 validation MRR 0.3642
+amazon_books epoch 80: loss 0.7592 validation MRR 0.3567
+amazon_books epoch 85: loss 0.7058 validation MRR 0.3556
+amazon_books epoch 90: loss 0.7375 validation MRR 0.3592
+amazon_books epoch 95: loss 0.6505 validation MRR 0.3561
+amazon_books epoch 100: loss 0.6310 validation MRR 0.3690
+amazon_books epoch 105: loss 0.6592 validation MRR 0.3686
+amazon_books epoch 110: loss 0.5527 validation MRR 0.3762
+amazon_books epoch 115: loss 0.6041 validation MRR 0.3712
+amazon_books epoch 120: loss 0.5862 validation MRR 0.3813
+amazon_books epoch 125: loss 0.5235 validation MRR 0.3887
+amazon_books epoch 130: loss 0.4952 validation MRR 0.3924
+amazon_books epoch 135: loss 0.5188 validation MRR 0.3873
+amazon_books epoch 140: loss 0.4552 validation MRR 0.3832
+amazon_books epoch 145: loss 0.4263 validation MRR 0.3888
+amazon_books epoch 150: loss 0.4447 validation MRR 0.3980
+amazon_books epoch 155: loss 0.4269 validation MRR 0.3888
+amazon_books epoch 160: loss 0.4067 validation MRR 0.3923
+amazon_books epoch 165: loss 0.3900 validation MRR 0.4053
+amazon_books epoch 170: loss 0.4126 validation MRR 0.4088
+amazon_books epoch 175: loss 0.3270 validation MRR 0.4154
+amazon_books epoch 180: loss 0.3955 validation MRR 0.4114
+amazon_books epoch 185: loss 0.3705 validation MRR 0.4138
+amazon_books epoch 190: loss 0.3412 validation MRR 0.4117
+amazon_books epoch 195: loss 0.3332 validation MRR 0.4104
+amazon_books epoch 200: loss 0.3134 validation MRR 0.4199
+amazon_books: best epoch 200, validation MRR 0.4199

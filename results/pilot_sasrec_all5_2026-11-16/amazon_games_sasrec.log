@@ -1,0 +1,26 @@
+/tmp/project/scripts/sasrec_baseline.py:51: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, BLOCKS)
+amazon_games epoch 5: loss 1.0874 validation MRR 0.3152
+amazon_games epoch 10: loss 1.0141 validation MRR 0.3102
+amazon_games epoch 15: loss 1.0493 validation MRR 0.3108
+amazon_games epoch 20: loss 0.9003 validation MRR 0.3463
+amazon_games epoch 25: loss 0.9999 validation MRR 0.3512
+amazon_games epoch 30: loss 0.9430 validation MRR 0.3966
+amazon_games epoch 35: loss 0.8700 validation MRR 0.4019
+amazon_games epoch 40: loss 0.7647 validation MRR 0.4196
+amazon_games epoch 45: loss 0.7237 validation MRR 0.4224
+amazon_games epoch 50: loss 0.6989 validation MRR 0.4379
+amazon_games epoch 55: loss 0.6706 validation MRR 0.4512
+amazon_games epoch 60: loss 0.5982 validation MRR 0.4479
+amazon_games epoch 65: loss 0.6380 validation MRR 0.4609
+amazon_games epoch 70: loss 0.6150 validation MRR 0.4648
+amazon_games epoch 75: loss 0.5458 validation MRR 0.4698
+amazon_games epoch 80: loss 0.6337 validation MRR 0.4701
+amazon_games epoch 85: loss 0.4637 validation MRR 0.4680
+amazon_games epoch 90: loss 0.4887 validation MRR 0.4885
+amazon_games epoch 95: loss 0.5476 validation MRR 0.4870
+amazon_games epoch 100: loss 0.5352 validation MRR 0.4702
+amazon_games epoch 105: loss 0.6044 validation MRR 0.4771
+amazon_games epoch 110: loss 0.5922 validation MRR 0.4779
+amazon_games epoch 115: loss 0.4592 validation MRR 0.4791
+amazon_games: best epoch 90, validation MRR 0.4885

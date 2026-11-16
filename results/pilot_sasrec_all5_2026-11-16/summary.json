@@ -1,0 +1,22 @@
+{
+  "amazon_games": {
+    "exit_code": 0,
+    "rows": 1100
+  },
+  "amazon_film": {
+    "exit_code": 0,
+    "rows": 1100
+  },
+  "amazon_tv": {
+    "exit_code": 0,
+    "rows": 1100
+  },
+  "amazon_books": {
+    "exit_code": 0,
+    "rows": 1100
+  },
+  "amazon_music": {
+    "exit_code": 0,
+    "rows": 1100
+  }
+}

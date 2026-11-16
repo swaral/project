@@ -1,0 +1,8 @@
+{
+  "domain": "amazon_tv",
+  "best_epoch": 200,
+  "validation_mrr": 0.37714854315010055,
+  "minutes": 0.9801934639612834,
+  "items": 3104,
+  "training_sequences": 3177
+}

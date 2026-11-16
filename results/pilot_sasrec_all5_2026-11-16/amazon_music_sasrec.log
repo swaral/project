@@ -1,0 +1,43 @@
+/tmp/project/scripts/sasrec_baseline.py:51: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, BLOCKS)
+amazon_music epoch 5: loss 1.5094 validation MRR 0.1973
+amazon_music epoch 10: loss 1.3946 validation MRR 0.2130
+amazon_music epoch 15: loss 1.2795 validation MRR 0.2262
+amazon_music epoch 20: loss 1.2610 validation MRR 0.2385
+amazon_music epoch 25: loss 1.2554 validation MRR 0.2285
+amazon_music epoch 30: loss 1.2202 validation MRR 0.2375
+amazon_music epoch 35: loss 1.1879 validation MRR 0.2337
+amazon_music epoch 40: loss 1.1929 validation MRR 0.2435
+amazon_music epoch 45: loss 1.1309 validation MRR 0.2449
+amazon_music epoch 50: loss 1.1613 validation MRR 0.2472
+amazon_music epoch 55: loss 1.0852 validation MRR 0.2371
+amazon_music epoch 60: loss 1.0765 validation MRR 0.2450
+amazon_music epoch 65: loss 1.0105 validation MRR 0.2480
+amazon_music epoch 70: loss 1.0204 validation MRR 0.2484
+amazon_music epoch 75: loss 0.9886 validation MRR 0.2538
+amazon_music epoch 80: loss 0.9577 validation MRR 0.2550
+amazon_music epoch 85: loss 0.9384 validation MRR 0.2544
+amazon_music epoch 90: loss 0.8789 validation MRR 0.2635
+amazon_music epoch 95: loss 0.9085 validation MRR 0.2621
+amazon_music epoch 100: loss 0.8344 validation MRR 0.2670
+amazon_music epoch 105: loss 0.7902 validation MRR 0.2693
+amazon_music epoch 110: loss 0.7218 validation MRR 0.2765
+amazon_music epoch 115: loss 0.7020 validation MRR 0.2797
+amazon_music epoch 120: loss 0.6979 validation MRR 0.2791
+amazon_music epoch 125: loss 0.6561 validation MRR 0.2817
+amazon_music epoch 130: loss 0.6028 validation MRR 0.2840
+amazon_music epoch 135: loss 0.5766 validation MRR 0.2901
+amazon_music epoch 140: loss 0.5721 validation MRR 0.2889
+amazon_music epoch 145: loss 0.5332 validation MRR 0.2975
+amazon_music epoch 150: loss 0.5118 validation MRR 0.3059
+amazon_music epoch 155: loss 0.5843 validation MRR 0.3059
+amazon_music epoch 160: loss 0.4748 validation MRR 0.3168
+amazon_music epoch 165: loss 0.4732 validation MRR 0.3159
+amazon_music epoch 170: loss 0.4442 validation MRR 0.3188
+amazon_music epoch 175: loss 0.4185 validation MRR 0.3244
+amazon_music epoch 180: loss 0.4045 validation MRR 0.3246
+amazon_music epoch 185: loss 0.3902 validation MRR 0.3244
+amazon_music epoch 190: loss 0.4099 validation MRR 0.3386
+amazon_music epoch 195: loss 0.3720 validation MRR 0.3362
+amazon_music epoch 200: loss 0.3835 validation MRR 0.3373
+amazon_music: best epoch 190, validation MRR 0.3386

@@ -1,0 +1,17 @@
+{
+  "started_utc": "2026-11-16T08:49:36Z",
+  "experiment": "sasrec",
+  "domains": [
+    "amazon_games",
+    "amazon_film",
+    "amazon_tv",
+    "amazon_books",
+    "amazon_music"
+  ],
+  "gpus": [
+    "Tesla T4",
+    "Tesla T4"
+  ],
+  "code_sha256": "a18d28294689db0249cbe6899974546dceb6ea91ee2a92c107a87563fe345816",
+  "finished_utc": "2026-11-16T09:36:59Z"
+}

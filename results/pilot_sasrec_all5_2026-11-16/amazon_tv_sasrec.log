@@ -1,0 +1,43 @@
+/tmp/project/scripts/sasrec_baseline.py:51: UserWarning: enable_nested_tensor is True, but self.use_nested_tensor is False because encoder_layer.norm_first was True
+  self.encoder = nn.TransformerEncoder(layer, BLOCKS)
+amazon_tv epoch 5: loss 5.0023 validation MRR 0.1754
+amazon_tv epoch 10: loss 3.6078 validation MRR 0.1781
+amazon_tv epoch 15: loss 2.5116 validation MRR 0.1882
+amazon_tv epoch 20: loss 1.8906 validation MRR 0.1888
+amazon_tv epoch 25: loss 1.5949 validation MRR 0.1951
+amazon_tv epoch 30: loss 1.4739 validation MRR 0.1940
+amazon_tv epoch 35: loss 1.4457 validation MRR 0.2161
+amazon_tv epoch 40: loss 1.4011 validation MRR 0.2187
+amazon_tv epoch 45: loss 1.3879 validation MRR 0.2372
+amazon_tv epoch 50: loss 1.3217 validation MRR 0.2315
+amazon_tv epoch 55: loss 1.3484 validation MRR 0.2344
+amazon_tv epoch 60: loss 1.2604 validation MRR 0.2459
+amazon_tv epoch 65: loss 1.3051 validation MRR 0.2529
+amazon_tv epoch 70: loss 1.2596 validation MRR 0.2626
+amazon_tv epoch 75: loss 1.1928 validation MRR 0.2743
+amazon_tv epoch 80: loss 1.1976 validation MRR 0.2715
+amazon_tv epoch 85: loss 1.1965 validation MRR 0.2815
+amazon_tv epoch 90: loss 1.1594 validation MRR 0.2882
+amazon_tv epoch 95: loss 1.0545 validation MRR 0.2884
+amazon_tv epoch 100: loss 1.1095 validation MRR 0.2890
+amazon_tv epoch 105: loss 1.1460 validation MRR 0.3025
+amazon_tv epoch 110: loss 1.0481 validation MRR 0.3055
+amazon_tv epoch 115: loss 1.0175 validation MRR 0.3174
+amazon_tv epoch 120: loss 1.0301 validation MRR 0.3181
+amazon_tv epoch 125: loss 0.9901 validation MRR 0.3218
+amazon_tv epoch 130: loss 0.9474 validation MRR 0.3212
+amazon_tv epoch 135: loss 1.0048 validation MRR 0.3319
+amazon_tv epoch 140: loss 0.9077 validation MRR 0.3331
+amazon_tv epoch 145: loss 0.8876 validation MRR 0.3461
+amazon_tv epoch 150: loss 0.9421 validation MRR 0.3511
+amazon_tv epoch 155: loss 0.9343 validation MRR 0.3519
+amazon_tv epoch 160: loss 0.8870 validation MRR 0.3527
+amazon_tv epoch 165: loss 0.7952 validation MRR 0.3593
+amazon_tv epoch 170: loss 0.8533 validation MRR 0.3623
+amazon_tv epoch 175: loss 0.7801 validation MRR 0.3646
+amazon_tv epoch 180: loss 0.7511 validation MRR 0.3619
+amazon_tv epoch 185: loss 0.7716 validation MRR 0.3658
+amazon_tv epoch 190: loss 0.7320 validation MRR 0.3683
+amazon_tv epoch 195: loss 0.7473 validation MRR 0.3761
+amazon_tv epoch 200: loss 0.7086 validation MRR 0.3771
+amazon_tv: best epoch 200, validation MRR 0.3771

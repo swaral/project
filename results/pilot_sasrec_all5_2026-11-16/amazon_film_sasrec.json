@@ -1,0 +1,8 @@
+{
+  "domain": "amazon_film",
+  "best_epoch": 20,
+  "validation_mrr": 0.2580445774661679,
+  "minutes": 0.9045965353647868,
+  "items": 13211,
+  "training_sequences": 13187
+}

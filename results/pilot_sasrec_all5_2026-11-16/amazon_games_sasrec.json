@@ -1,0 +1,8 @@
+{
+  "domain": "amazon_games",
+  "best_epoch": 90,
+  "validation_mrr": 0.48845613278830646,
+  "minutes": 15.790074026584625,
+  "items": 25612,
+  "training_sequences": 94762
+}
