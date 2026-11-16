@@ -171,3 +171,21 @@ def test_collab_counts_context_shows_counts_support_and_transitions():
     prompt = render_baseline_prompt([1, 3], [2, 6], TITLES, context_variant_id="context_collab_v3",
                                     item_fields=(history, candidates))
     assert "supported_by=2 of your last 2" in prompt.user_message
+
+
+def test_anonymous_counts_context_hides_every_title():
+    from llm_session_reco.context_features import anonymize_titles
+    titles = anonymize_titles(TITLES)
+    rows = []
+    for u in range(10, 20):
+        rows += [(u, 1, 5, 100), (u, 2, 4, 200), (u, 3, 5, 300)]
+    rows += [(99, 1, 5, 100), (99, 3, 2, 200)]
+    training = pd.DataFrame(rows, columns=["user_id", "item_id", "rating", "timestamp"])
+    popularity = training["item_id"].value_counts().to_dict()
+    builder = ContextFeatureBuilder(training, titles, GENRES, ItemKNNRetriever(training, list(TITLES), popularity),
+                                    year_source="title")
+    history, candidates = builder.fields("context_collab_v3_anon", 99, [1, 3], [2, 6])
+    prompt = render_baseline_prompt([1, 3], [2, 6], titles, context_variant_id="context_collab_v3_anon",
+                                    item_fields=(history, candidates))
+    assert "item 2" in prompt.user_message and "chosen_with=item 3 (10 of 10 users)" in prompt.user_message
+    assert not any(t in prompt.user_message for t in TITLES.values())

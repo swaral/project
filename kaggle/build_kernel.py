@@ -77,7 +77,7 @@ def main() -> None:
         default="wording",
         choices=("wording", "strategy", "context", "context2b", "grounded", "evidence",
                  "evidence_guided", "choice", "strict_choice", "rated_choice", "rotation_rerank",
-                 "counts_choice", "sasrec"),
+                 "counts_choice", "sasrec", "anon_counts_choice", "title_choice"),
         help="ensemble members: original wordings, 8 strategy prompts (Experiment 1), "
         "5 semantic contexts (Experiment 2b), the 8 strategy prompts grounded with "
         "co-purchase evidence (Experiment 3, Addendum v20), the same plus the evidence-rule "

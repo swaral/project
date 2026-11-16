@@ -91,9 +91,13 @@ GUIDED_EVIDENCE_CONTEXT = "context_evidence_v2"
 STRICT_EVIDENCE_CONTEXT = "context_evidence_v3"
 RATED_CONTEXT = "context_collab_rated_v1"
 COUNTS_CONTEXT = "context_collab_v3"
+ANON_COUNTS_CONTEXT = "context_collab_v3_anon"
+TITLE_CONTEXT = "context_title_v1"
 # Second-pass experiments and the item fields their second pass shows.
 RERANK_EXPERIMENTS = {"rated_choice": RATED_CONTEXT, "rotation_rerank": RATED_CONTEXT,
-                      "counts_choice": COUNTS_CONTEXT}
+                      "counts_choice": COUNTS_CONTEXT,
+                      # Addendum v37 (Experiment 10g): titles hidden; counts hidden.
+                      "anon_counts_choice": ANON_COUNTS_CONTEXT, "title_choice": TITLE_CONTEXT}
 # Addendum v35 (Experiment 9a): second pass only, with all five cyclic
 # rotations, over Experiment 8 first-pass orders shipped with the kernel.
 RERANK_ONLY_EXPERIMENTS = ("rotation_rerank",)
@@ -104,13 +108,16 @@ SASREC_INPUT_DIR = "kaggle_inputs/sasrec_sessions"
 SAMPLE_SEED = int(os.environ.get("PILOT_SAMPLE_SEED", "0"))
 RERANK_INPUT_DIR = "kaggle_inputs/first_pass"
 RERANK_ARGS = {"rated_choice": [], "rotation_rerank": ["--orders", "rotations", "--combine", "mean_logprob"],
-               "counts_choice": ["--orders", "rotations", "--combine", "mean_logprob"]}
+               "counts_choice": ["--orders", "rotations", "--combine", "mean_logprob"],
+               "anon_counts_choice": ["--orders", "rotations", "--combine", "mean_logprob"],
+               "title_choice": ["--orders", "rotations", "--combine", "mean_logprob"]}
 # Experiments whose candidate order per (session, prompt) is keyed to the
 # title-only run, so only the context or answer format changes.
 TITLE_KEYED_EXPERIMENTS = ("grounded", "evidence", "evidence_guided", "choice", "strict_choice", "rated_choice",
-                           "counts_choice")
+                           "counts_choice", "anon_counts_choice", "title_choice")
 # Experiments answered with one letter scored by its token probabilities.
-CHOICE_EXPERIMENTS = ("choice", "strict_choice", "rated_choice", "rotation_rerank", "counts_choice")
+CHOICE_EXPERIMENTS = ("choice", "strict_choice", "rated_choice", "rotation_rerank", "counts_choice",
+                      "anon_counts_choice", "title_choice")
 # Addendum v28 diagnostics: the first EXTRA_CHUNKS chunks of the L2 sample
 # (100 sessions) run once more, unchanged (Experiment 5: repeat noise) or
 # with the letters reversed (Experiment 6: label bias). Not part of the
@@ -417,6 +424,10 @@ def member_args():
         members = [f"{p}:{RATED_CONTEXT}" for p in STRATEGY_PROMPTS]
     elif EXPERIMENT == "counts_choice":
         members = [f"{p}:{COUNTS_CONTEXT}" for p in STRATEGY_PROMPTS]
+    elif EXPERIMENT == "anon_counts_choice":
+        members = [f"{p}:{ANON_COUNTS_CONTEXT}" for p in STRATEGY_PROMPTS]
+    elif EXPERIMENT == "title_choice":
+        members = [f"{p}:{TITLE_CONTEXT}" for p in STRATEGY_PROMPTS]
     elif EXPERIMENT == "context":
         members = [f"baseline_scores_v1:{c}" for c in FIELD_CONTEXTS]
     elif EXPERIMENT == "context2b":

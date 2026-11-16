@@ -95,6 +95,16 @@ def _ordinal(position: int) -> str:
     return _ORDINALS.get(position, f"{position}th most recent")
 
 
+#: Addendum v37 (Experiment 10g): contexts that show every item as "item <id>".
+ANON_CONTEXTS = ("context_collab_v3_anon",)
+
+
+def anonymize_titles(titles: dict[int, str]) -> dict[int, str]:
+    """Every item named only by its number, so no title reaches the prompt."""
+
+    return {item: f"item {item}" for item in titles}
+
+
 def _short(title: str, limit: int = 40) -> str:
     title = title.strip()
     return title if len(title) <= limit else title[: limit - 1].rstrip() + "…"
@@ -240,7 +250,8 @@ class ContextFeatureBuilder:
                     history[item] = f"your_rating={score:g}/5 ({label})"
             return history, self._collab_fields(recent, candidate_item_ids)
 
-        if variant == "context_collab_v3":
+        if variant in ("context_collab_v3", "context_collab_v3_anon"):
+            # The anonymous variant is the same; its builder holds anonymized titles.
             return {}, self._collab_counts_fields(recent, candidate_item_ids)
 
         if variant in ("context_collab_v2", "context_evidence_v3"):

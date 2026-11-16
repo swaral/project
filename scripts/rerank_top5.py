@@ -40,6 +40,7 @@ if str(_PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(_PROJECT_ROOT))
 
 from llm_session_reco.debiasing import calibrated_scores, fit_slot_priors, mean_scores  # noqa: E402
+from llm_session_reco.context_features import ANON_CONTEXTS, anonymize_titles  # noqa: E402
 from llm_session_reco.llm_client import LLMRequestError, create_client  # noqa: E402
 from llm_session_reco.prompts import choice_labels, render_baseline_prompt  # noqa: E402
 from scripts.compare_grounding import _by_prompt  # noqa: E402
@@ -171,6 +172,8 @@ def main() -> None:
         parser.error("--output is required unless --first-pass-only")
 
     titles, genres, noun = _load_item_context(args.domain, args.data_root, None, args.items_file)
+    if args.context in ANON_CONTEXTS:
+        titles = anonymize_titles(titles)  # Addendum v37: titles hidden
     builder = _context_feature_builder(Namespace(items_file=args.items_file, domain=args.domain,
                                                  data_root=args.data_root), titles, genres)
     examples = {str(r["session_id"]): r for r in read_jsonl(args.examples)}
@@ -193,7 +196,10 @@ def main() -> None:
             record.setdefault("prefix_item_ids", [int(i) for i in example["prefix_item_ids"]])
             prefix, pool = record["prefix_item_ids"], record["candidate_item_ids"]
             user_id = int(example["user_id"])
-            history_fields, candidate_fields = builder.fields(args.context, user_id, prefix, pool)
+            if args.context == "context_title_v1":  # Addendum v37: no item fields at all
+                history_fields, candidate_fields = {}, {i: "" for i in pool}
+            else:
+                history_fields, candidate_fields = builder.fields(args.context, user_id, prefix, pool)
 
             def render(order, prefix=prefix, history_fields=history_fields, candidate_fields=candidate_fields):
                 prompt = render_baseline_prompt(

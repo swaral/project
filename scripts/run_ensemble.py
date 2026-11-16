@@ -22,6 +22,7 @@ from pathlib import Path
 from llm_session_reco.amazon_games import load_items as load_amazon_items
 from llm_session_reco.amazon_media import CATEGORIES as MEDIA_CATEGORIES
 from llm_session_reco.domains import AMAZON_MOVIES_MEDIA, DOMAINS
+from llm_session_reco.context_features import ANON_CONTEXTS, anonymize_titles
 from llm_session_reco.ensemble import RWRA_PROTOCOL, AggregatedRanking, EnsembleMember, combine_ensemble
 from llm_session_reco.llm_client import (
     LLMRequestError,
@@ -514,6 +515,8 @@ def main() -> None:
     item_titles, item_genres, domain_noun = _load_item_context(
         args.domain, args.data_root, args.id_map, args.items_file
     )
+    if any(context in ANON_CONTEXTS for _, context in members_config):
+        item_titles = anonymize_titles(item_titles)  # Addendum v37: titles hidden
     feature_builder = None
     if any(context in FIELD_CONTEXT_VARIANTS for _, context in members_config):
         feature_builder = _context_feature_builder(args, item_titles, item_genres)
