@@ -97,6 +97,11 @@ RERANK_EXPERIMENTS = {"rated_choice": RATED_CONTEXT, "rotation_rerank": RATED_CO
 # Addendum v35 (Experiment 9a): second pass only, with all five cyclic
 # rotations, over Experiment 8 first-pass orders shipped with the kernel.
 RERANK_ONLY_EXPERIMENTS = ("rotation_rerank",)
+# Addendum v37 (Experiment 10e): SASRec scored on shipped session lists, no LLM.
+SASREC_INPUT_DIR = "kaggle_inputs/sasrec_sessions"
+# Addendum v37 (Experiment 10f): the confirmation sample uses seed 1 and
+# excludes every session of the seed-0 sample.
+SAMPLE_SEED = int(os.environ.get("PILOT_SAMPLE_SEED", "0"))
 RERANK_INPUT_DIR = "kaggle_inputs/first_pass"
 RERANK_ARGS = {"rated_choice": [], "rotation_rerank": ["--orders", "rotations", "--combine", "mean_logprob"],
                "counts_choice": ["--orders", "rotations", "--combine", "mean_logprob"]}
@@ -358,6 +363,10 @@ def write_sampled_pools(processed, prefix):
     with (processed / f"{prefix}_pool_popularity_matched.jsonl").open() as handle:
         ordered = sorted((json.loads(line) for line in handle), key=lambda r: str(r["session_id"]))
     main = [r["session_id"] for r in _random.Random(0).sample(ordered, min(PILOT_SESSIONS, len(ordered)))]
+    if SAMPLE_SEED != 0:
+        used = set(main)  # the seed-0 sample of every earlier run
+        rest = [r for r in ordered if r["session_id"] not in used]
+        main = [r["session_id"] for r in _random.Random(SAMPLE_SEED).sample(rest, min(PILOT_SESSIONS, len(rest)))]
     ladder = set(_random.Random(1).sample(main, min(LADDER_SESSIONS, len(main))))
     for pool in SAMPLED_POOLS:
         keep = set(main) if pool == "popularity_matched" else ladder
@@ -682,11 +691,35 @@ def analyse(condition):
     return summary
 
 
+def run_sasrec(started):
+    """Addendum v37, Experiment 10e: train and score SASRec per domain (no LLM)."""
+    prepare_data()
+    summary = {}
+    for domain, spec in DOMAINS.items():
+        prefix = spec["prefix"]
+        out = OUT / f"{prefix}_sasrec.csv"
+        cmd = [sys.executable, "scripts/sasrec_baseline.py", "--domain", domain,
+               "--sessions", f"{SASREC_INPUT_DIR}/{prefix}.jsonl", "--output", str(out)]
+        log("$ " + " ".join(cmd))
+        with (OUT / f"{prefix}_sasrec.log").open("w") as handle:
+            code = subprocess.run(cmd, cwd=PROJECT, stdout=handle, stderr=subprocess.STDOUT).returncode
+        summary[domain] = {"exit_code": code, "rows": sum(1 for _ in open(out)) - 1 if out.is_file() else 0}
+    manifest = {"started_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(started)), "experiment": EXPERIMENT,
+                "domains": list(DOMAINS), "gpus": gpu_names(),
+                "code_sha256": hashlib.sha256(PAYLOAD.encode()).hexdigest(),
+                "finished_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+    (OUT / "run_manifest.json").write_text(json.dumps(manifest, indent=2))
+    (OUT / "summary.json").write_text(json.dumps(summary, indent=2))
+
+
 def main():
     started = time.time()
     OUT.mkdir(parents=True, exist_ok=True)
     extract_project()
     check_internet()
+    if EXPERIMENT == "sasrec":
+        run_sasrec(started)
+        return
     ollama_version = install_ollama()
     gpus = gpu_names()
     log(f"GPUs: {gpus}")
@@ -720,7 +753,7 @@ def main():
         "answer_format": "choice" if EXPERIMENT in CHOICE_EXPERIMENTS else "scores",
         "top_logprobs_returned": top_logprobs,
         "ladder_sessions_per_domain": LADDER_SESSIONS,
-        "sample_seed": 0,
+        "sample_seed": SAMPLE_SEED,
         "code_sha256": hashlib.sha256(PAYLOAD.encode()).hexdigest(),
     }
     (OUT / "run_manifest.json").write_text(json.dumps(manifest, indent=2))

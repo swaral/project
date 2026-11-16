@@ -1,0 +1,122 @@
+{
+  "Qwen 2.5 7B": {
+    "RR": {
+      "diff": 0.017122038941674415,
+      "ci_low": 0.008188631181194582,
+      "ci_high": 0.02599362384046826,
+      "margin": 0.02,
+      "non_inferior": true,
+      "equivalent": false,
+      "superior": true,
+      "sessions": 3831,
+      "users": 1737
+    },
+    "HR@1": {
+      "diff": 0.011011050204472284,
+      "ci_low": -0.001781861831219506,
+      "ci_high": 0.023725599563222573,
+      "margin": 0.03,
+      "non_inferior": true,
+      "equivalent": true,
+      "superior": false,
+      "sessions": 3831,
+      "users": 1737
+    }
+  },
+  "Qwen 2.5 3B": {
+    "RR": {
+      "diff": -0.001972350936297827,
+      "ci_low": -0.010986437554075872,
+      "ci_high": 0.00728168685733704,
+      "margin": 0.02,
+      "non_inferior": true,
+      "equivalent": true,
+      "superior": false,
+      "sessions": 3831,
+      "users": 1737
+    },
+    "HR@1": {
+      "diff": -0.004128600017401896,
+      "ci_low": -0.017053450032924918,
+      "ci_high": 0.008817926822858903,
+      "margin": 0.03,
+      "non_inferior": true,
+      "equivalent": true,
+      "superior": false,
+      "sessions": 3831,
+      "users": 1737
+    }
+  },
+  "Gemma 3 4B": {
+    "RR": {
+      "diff": 0.004954234905714798,
+      "ci_low": -0.0040505163109022125,
+      "ci_high": 0.013823127772155629,
+      "margin": 0.02,
+      "non_inferior": true,
+      "equivalent": true,
+      "superior": false,
+      "sessions": 3831,
+      "users": 1737
+    },
+    "HR@1": {
+      "diff": -0.0009962585921865477,
+      "ci_low": -0.014325740775269769,
+      "ci_high": 0.012152608391005714,
+      "margin": 0.03,
+      "non_inferior": true,
+      "equivalent": true,
+      "superior": false,
+      "sessions": 3831,
+      "users": 1737
+    }
+  },
+  "Llama 3.2 3B": {
+    "RR": {
+      "diff": -0.009818147187339536,
+      "ci_low": -0.017977394253749782,
+      "ci_high": -0.001495984337720944,
+      "margin": 0.02,
+      "non_inferior": true,
+      "equivalent": true,
+      "superior": false,
+      "sessions": 3831,
+      "users": 1737
+    },
+    "HR@1": {
+      "diff": -0.024227790829200384,
+      "ci_low": -0.036808069337970255,
+      "ci_high": -0.011616777683654803,
+      "margin": 0.03,
+      "non_inferior": false,
+      "equivalent": false,
+      "superior": false,
+      "sessions": 3831,
+      "users": 1737
+    }
+  },
+  "Llama 3.2 1B": {
+    "RR": {
+      "diff": -0.09442904334792647,
+      "ci_low": -0.10663725266511896,
+      "ci_high": -0.08236216081466854,
+      "margin": 0.02,
+      "non_inferior": false,
+      "equivalent": false,
+      "superior": false,
+      "sessions": 3831,
+      "users": 1737
+    },
+    "HR@1": {
+      "diff": -0.12080831810667361,
+      "ci_low": -0.13835746397097823,
+      "ci_high": -0.10396073581393354,
+      "margin": 0.03,
+      "non_inferior": false,
+      "equivalent": false,
+      "superior": false,
+      "sessions": 3831,
+      "users": 1737
+    }
+  }
+}

@@ -66,6 +66,8 @@ def main() -> None:
     parser.add_argument("--pool-size", type=int, default=20, help="candidates per pool (target included)")
     parser.add_argument("--include", type=Path, action="append", default=[],
                         help="extra project directory to ship with the kernel (e.g. kaggle_inputs)")
+    parser.add_argument("--sample-seed", type=int, default=0,
+                        help="session sample seed; not 0 = a fresh sample disjoint from seed 0 (Addendum v37)")
     parser.add_argument("--extra-chunks", type=int, default=4,
                         help="25-session chunks of the Addendum v28 diagnostics (0 skips them)")
     parser.add_argument("--num-parallel", type=int, default=1,
@@ -75,7 +77,7 @@ def main() -> None:
         default="wording",
         choices=("wording", "strategy", "context", "context2b", "grounded", "evidence",
                  "evidence_guided", "choice", "strict_choice", "rated_choice", "rotation_rerank",
-                 "counts_choice"),
+                 "counts_choice", "sasrec"),
         help="ensemble members: original wordings, 8 strategy prompts (Experiment 1), "
         "5 semantic contexts (Experiment 2b), the 8 strategy prompts grounded with "
         "co-purchase evidence (Experiment 3, Addendum v20), the same plus the evidence-rule "
@@ -119,7 +121,7 @@ def main() -> None:
     if not domains or set(domains) - allowed_domains:
         parser.error(f"--domains must be drawn from {sorted(allowed_domains)}")
     # A second-pass-only run is short, so it may cover all five domains.
-    if len(domains) > (5 if args.experiment == "rotation_rerank" else 2):
+    if len(domains) > (5 if args.experiment in ("rotation_rerank", "sasrec") else 2):
         parser.error("--domains takes at most two domains (Kaggle's 12-hour limit)")
     # Addendum v15: MovieLens, the combined Movies & TV domain and the
     # co-purchase context experiment are retired from runs.
@@ -156,6 +158,8 @@ def main() -> None:
         suffix += f"-p{args.pool_size}"
     if args.num_parallel != 1:
         suffix += f"-np{args.num_parallel}"
+    if args.sample_seed != 0:
+        suffix += f"-s{args.sample_seed}"  # a fresh sample never reuses a seed-0 kernel
     slug = KERNEL_SLUG
     if (args.model != DEFAULT_MODEL or conditions != ["fixed"] or pools != ["stress"]
             or args.context != "title" or args.experiment != "wording"
@@ -188,6 +192,8 @@ def main() -> None:
             'int(os.environ.get("PILOT_NUM_PARALLEL", "1"))', repr(args.num_parallel)
         ).replace(
             'int(os.environ.get("PILOT_EXTRA_CHUNKS", "4"))', repr(args.extra_chunks)
+        ).replace(
+            'int(os.environ.get("PILOT_SAMPLE_SEED", "0"))', repr(args.sample_seed)
         ).replace(
             'os.environ.get("PILOT_CONTEXT", "title")', repr(args.context)
         ).replace(
