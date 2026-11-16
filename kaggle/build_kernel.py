@@ -171,6 +171,8 @@ def main() -> None:
         # Kaggle rejects longer titles, and a new kernel's slug must match its title.
         if len(f"LLM Reco {suffix}") > KAGGLE_TITLE_LIMIT:
             suffix = suffix.replace("-ladder", "")
+        if len(f"LLM Reco {suffix}") > KAGGLE_TITLE_LIMIT:
+            suffix = suffix.replace("-books-music", "-bm").replace("-film-tv", "-ft")
         title, slug = f"LLM Reco {suffix}", f"llm-reco-{suffix}"
         if len(title) > KAGGLE_TITLE_LIMIT:
             parser.error(f"kernel title '{title}' exceeds {KAGGLE_TITLE_LIMIT} characters")
