@@ -1,0 +1,64 @@
+{
+  "missing_runs": [
+    "Qwen 2.5 7B: amazon_games",
+    "Gemma 3 4B: amazon_games"
+  ],
+  "Qwen 2.5 7B": {
+    "sessions": 3112,
+    "domains": [
+      "books",
+      "film",
+      "music",
+      "tv"
+    ],
+    "RR": {
+      "exp9b": 0.5123800336843003,
+      "item_knn": 0.4896668583673947,
+      "count_rule": 0.4922794555965126,
+      "diff_vs_knn": 0.02271317531690554,
+      "ci_low": 0.012963261141743884,
+      "ci_high": 0.032552689905660646,
+      "H1_non_inferior": true,
+      "superior": true
+    },
+    "HR@1": {
+      "exp9b": 0.3833547557840617,
+      "item_knn": 0.35895994001713794,
+      "count_rule": 0.3641816623821766,
+      "diff_vs_knn": 0.024394815766923733,
+      "ci_low": 0.01030970278613348,
+      "ci_high": 0.038742249816909984,
+      "H1_non_inferior": true,
+      "superior": true
+    }
+  },
+  "Gemma 3 4B": {
+    "sessions": 3112,
+    "domains": [
+      "books",
+      "film",
+      "music",
+      "tv"
+    ],
+    "RR": {
+      "exp9b": 0.49249656631642474,
+      "item_knn": 0.4896668583673947,
+      "count_rule": 0.4922794555965126,
+      "diff_vs_knn": 0.0028297079490299686,
+      "ci_low": -0.0073199533826718574,
+      "ci_high": 0.012894881045357012,
+      "H1_non_inferior": true,
+      "superior": false
+    },
+    "HR@1": {
+      "exp9b": 0.3570051413881748,
+      "item_knn": 0.35895994001713794,
+      "count_rule": 0.3641816623821766,
+      "diff_vs_knn": -0.001954798628963153,
+      "ci_low": -0.017035005331830475,
+      "ci_high": 0.013134386902366221,
+      "H1_non_inferior": true,
+      "superior": false
+    }
+  }
+}
