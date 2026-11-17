@@ -1,0 +1,217 @@
+{
+  "random_shuffled": {
+    "amazon_games": {
+      "hybrid_mrr": {
+        "item_knn": 0.5858,
+        "sequential_transitions": 0.4087,
+        "genre_overlap": 0.3714,
+        "title_overlap": 0.4518,
+        "newest_first": 0.2015,
+        "llm": 0.5834,
+        "nonllm_blend": 0.6252,
+        "hybrid": 0.6388,
+        "item_knn+llm": 0.6037,
+        "sequential+llm": 0.5884
+      },
+      "hybrid_llm_weight": {
+        "hybrid": 1.9,
+        "item_knn+llm": 1.4,
+        "sequential+llm": 0.1
+      },
+      "hybrid_primary": {
+        "hybrid_vs_nonllm_blend": {
+          "diff": 0.0137,
+          "p": 0.4268
+        }
+      },
+      "test_sessions": 209,
+      "validation_sessions": 91,
+      "preselected_single_prompt": "long_term_taste_v2:context_collab_v3",
+      "mrr": {
+        "single_prompt_preselected": 0.5341,
+        "naive_mean": 0.577,
+        "zscore_mean": 0.5817,
+        "debiased_ensemble": 0.5834,
+        "rwra_recorded": 0.5758
+      },
+      "primary": {
+        "debiased_ensemble_vs_single_prompt_preselected": {
+          "diff": 0.0493,
+          "p_holm": 0.0208
+        },
+        "debiased_ensemble_vs_naive_mean": {
+          "diff": 0.0064,
+          "p_holm": 0.4809
+        }
+      },
+      "rwra": {
+        "rwra_recorded_vs_single_prompt_preselected": {
+          "diff": 0.0417,
+          "p_holm": 0.0402
+        },
+        "rwra_recorded_vs_naive_mean": {
+          "diff": -0.0012,
+          "p_holm": 0.5227
+        }
+      },
+      "member_test_mrr": {
+        "baseline_scores_v1": 0.5566,
+        "closest_match_v2": 0.4863,
+        "long_term_taste_v2": 0.5341,
+        "next_step_v2": 0.5456,
+        "preference_enjoy_v2": 0.5399,
+        "preference_pick_now_v2": 0.5432,
+        "rule_out_rank_v2": 0.5194,
+        "skip_risk_v2": 0.2757
+      },
+      "member_agreement_tau_b": 0.21443147863849185,
+      "max_prompt_tokens": 2370
+    }
+  },
+  "popularity_matched_shuffled": {
+    "amazon_games": {
+      "hybrid_mrr": {
+        "item_knn": 0.4431,
+        "sequential_transitions": 0.3294,
+        "genre_overlap": 0.3722,
+        "title_overlap": 0.3776,
+        "newest_first": 0.3056,
+        "llm": 0.4406,
+        "nonllm_blend": 0.5164,
+        "hybrid": 0.5164,
+        "item_knn+llm": 0.4551,
+        "sequential+llm": 0.4388
+      },
+      "hybrid_llm_weight": {
+        "hybrid": 0.0,
+        "item_knn+llm": 1.9,
+        "sequential+llm": 1.1
+      },
+      "hybrid_primary": {
+        "hybrid_vs_nonllm_blend": {
+          "diff": 0.0,
+          "p": 1.0
+        }
+      },
+      "test_sessions": 357,
+      "validation_sessions": 143,
+      "preselected_single_prompt": "long_term_taste_v2:context_collab_v3",
+      "mrr": {
+        "single_prompt_preselected": 0.3917,
+        "naive_mean": 0.4448,
+        "zscore_mean": 0.4433,
+        "debiased_ensemble": 0.4406,
+        "rwra_recorded": 0.4459
+      },
+      "primary": {
+        "debiased_ensemble_vs_single_prompt_preselected": {
+          "diff": 0.0489,
+          "p_holm": 0.0036
+        },
+        "debiased_ensemble_vs_naive_mean": {
+          "diff": -0.0042,
+          "p_holm": 0.5178
+        }
+      },
+      "rwra": {
+        "rwra_recorded_vs_single_prompt_preselected": {
+          "diff": 0.0542,
+          "p_holm": 0.0006
+        },
+        "rwra_recorded_vs_naive_mean": {
+          "diff": 0.0011,
+          "p_holm": 0.5964
+        }
+      },
+      "member_test_mrr": {
+        "baseline_scores_v1": 0.4245,
+        "closest_match_v2": 0.3608,
+        "long_term_taste_v2": 0.3917,
+        "next_step_v2": 0.4033,
+        "preference_enjoy_v2": 0.3698,
+        "preference_pick_now_v2": 0.4117,
+        "rule_out_rank_v2": 0.3922,
+        "skip_risk_v2": 0.212
+      },
+      "member_agreement_tau_b": 0.2091310696101539,
+      "max_prompt_tokens": 2440
+    }
+  },
+  "attribute_matched_shuffled": {
+    "amazon_games": {
+      "hybrid_mrr": {
+        "item_knn": 0.3727,
+        "sequential_transitions": 0.2885,
+        "genre_overlap": 0.254,
+        "title_overlap": 0.3217,
+        "newest_first": 0.245,
+        "llm": 0.3755,
+        "nonllm_blend": 0.407,
+        "hybrid": 0.407,
+        "item_knn+llm": 0.3885,
+        "sequential+llm": 0.3777
+      },
+      "hybrid_llm_weight": {
+        "hybrid": 0.0,
+        "item_knn+llm": 1.0,
+        "sequential+llm": 0.6
+      },
+      "hybrid_primary": {
+        "hybrid_vs_nonllm_blend": {
+          "diff": 0.0,
+          "p": 1.0
+        }
+      },
+      "test_sessions": 209,
+      "validation_sessions": 91,
+      "preselected_single_prompt": "long_term_taste_v2:context_collab_v3",
+      "mrr": {
+        "single_prompt_preselected": 0.3248,
+        "naive_mean": 0.3699,
+        "zscore_mean": 0.373,
+        "debiased_ensemble": 0.3755,
+        "rwra_recorded": 0.3654
+      },
+      "primary": {
+        "debiased_ensemble_vs_single_prompt_preselected": {
+          "diff": 0.0508,
+          "p_holm": 0.0076
+        },
+        "debiased_ensemble_vs_naive_mean": {
+          "diff": 0.0056,
+          "p_holm": 0.5467
+        }
+      },
+      "rwra": {
+        "rwra_recorded_vs_single_prompt_preselected": {
+          "diff": 0.0407,
+          "p_holm": 0.0126
+        },
+        "rwra_recorded_vs_naive_mean": {
+          "diff": -0.0045,
+          "p_holm": 0.2925
+        }
+      },
+      "member_test_mrr": {
+        "baseline_scores_v1": 0.3218,
+        "closest_match_v2": 0.3066,
+        "long_term_taste_v2": 0.3248,
+        "next_step_v2": 0.3413,
+        "preference_enjoy_v2": 0.3008,
+        "preference_pick_now_v2": 0.3555,
+        "rule_out_rank_v2": 0.3346,
+        "skip_risk_v2": 0.208
+      },
+      "member_agreement_tau_b": 0.21941638175583555,
+      "max_prompt_tokens": 2624
+    }
+  },
+  "context_ok": true,
+  "rerank_sessions": {
+    "amazon_games_random_shuffled_counts_choice_rerank": 300,
+    "amazon_games_popularity_matched_shuffled_counts_choice_rerank": 500,
+    "amazon_games_attribute_matched_shuffled_counts_choice_rerank": 300
+  },
+  "rerank_failures": [],
+  "elapsed_minutes": 148.2
+}
