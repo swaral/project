@@ -1,0 +1,10 @@
+{
+  "output": "/kaggle/working/pilot/amazon_music_popularity_matched_shuffled_anon_counts_choice_rerank.jsonl",
+  "sessions_written": 500,
+  "skipped_existing": 0,
+  "second_pass_failures": 0,
+  "context": "context_collab_v3_anon",
+  "top_k": 5,
+  "orders": "rotations",
+  "combine": "mean_logprob"
+}
