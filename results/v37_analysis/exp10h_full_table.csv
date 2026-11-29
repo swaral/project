@@ -1,0 +1,169 @@
+method,domain,level,sessions,MRR,HR@1
+Item-KNN,games,L1,700,0.5508,0.4136
+Count rule,games,L1,700,0.5719,0.4470
+Qwen 2.5 7B,games,L1,700,0.5818,0.4657
+Gemma 3 4B,games,L1,700,0.5901,0.4700
+Qwen 2.5 3B,games,L1,700,0.5790,0.4557
+Llama 3.2 3B,games,L1,700,0.5746,0.4500
+Llama 3.2 1B,games,L1,700,0.4549,0.2971
+Item-KNN,games,L2,700,0.4346,0.3027
+Count rule,games,L2,700,0.4112,0.2697
+Qwen 2.5 7B,games,L2,700,0.4423,0.3114
+Gemma 3 4B,games,L2,700,0.4359,0.2971
+Qwen 2.5 3B,games,L2,700,0.4260,0.2843
+Llama 3.2 3B,games,L2,700,0.4156,0.2714
+Llama 3.2 1B,games,L2,700,0.3276,0.1814
+Item-KNN,games,L3,700,0.3799,0.2357
+Count rule,games,L3,700,0.3635,0.2087
+Qwen 2.5 7B,games,L3,700,0.3748,0.2229
+Gemma 3 4B,games,L3,700,0.3733,0.2214
+Qwen 2.5 3B,games,L3,700,0.3598,0.2086
+Llama 3.2 3B,games,L3,700,0.3557,0.1971
+Llama 3.2 1B,games,L3,700,0.2990,0.1600
+Item-KNN,games,all,2100,0.4551,0.3173
+Count rule,games,all,2100,0.4488,0.3085
+Qwen 2.5 7B,games,all,2100,0.4663,0.3333
+Gemma 3 4B,games,all,2100,0.4664,0.3295
+Qwen 2.5 3B,games,all,2100,0.4549,0.3162
+Llama 3.2 3B,games,all,2100,0.4486,0.3062
+Llama 3.2 1B,games,all,2100,0.3605,0.2129
+Item-KNN,film,L1,706,0.3930,0.2421
+Count rule,film,L1,706,0.4173,0.2728
+Qwen 2.5 7B,film,L1,706,0.4285,0.2904
+Gemma 3 4B,film,L1,706,0.4114,0.2620
+Qwen 2.5 3B,film,L1,706,0.4100,0.2705
+Llama 3.2 3B,film,L1,706,0.4057,0.2606
+Llama 3.2 1B,film,L1,706,0.3471,0.1912
+Item-KNN,film,L2,706,0.3638,0.2131
+Count rule,film,L2,706,0.3619,0.2184
+Qwen 2.5 7B,film,L2,706,0.3711,0.2139
+Gemma 3 4B,film,L2,706,0.3794,0.2394
+Qwen 2.5 3B,film,L2,706,0.3636,0.2210
+Llama 3.2 3B,film,L2,706,0.3639,0.2181
+Llama 3.2 1B,film,L2,706,0.3049,0.1459
+Item-KNN,film,L3,706,0.3563,0.2155
+Count rule,film,L3,706,0.3382,0.1899
+Qwen 2.5 7B,film,L3,706,0.3594,0.2125
+Gemma 3 4B,film,L3,706,0.3663,0.2224
+Qwen 2.5 3B,film,L3,706,0.3430,0.2025
+Llama 3.2 3B,film,L3,706,0.3468,0.2011
+Llama 3.2 1B,film,L3,706,0.2917,0.1303
+Item-KNN,film,all,2118,0.3710,0.2236
+Count rule,film,all,2118,0.3725,0.2270
+Qwen 2.5 7B,film,all,2118,0.3863,0.2389
+Gemma 3 4B,film,all,2118,0.3857,0.2413
+Qwen 2.5 3B,film,all,2118,0.3722,0.2314
+Llama 3.2 3B,film,all,2118,0.3721,0.2266
+Llama 3.2 1B,film,all,2118,0.3145,0.1558
+Item-KNN,tv,L1,719,0.5996,0.4909
+Count rule,tv,L1,719,0.6026,0.5010
+Qwen 2.5 7B,tv,L1,719,0.6155,0.5076
+Gemma 3 4B,tv,L1,719,0.5901,0.4701
+Qwen 2.5 3B,tv,L1,719,0.5729,0.4548
+Llama 3.2 3B,tv,L1,719,0.5749,0.4451
+Llama 3.2 1B,tv,L1,719,0.4589,0.2823
+Item-KNN,tv,L2,719,0.5719,0.4458
+Count rule,tv,L2,719,0.5860,0.4687
+Qwen 2.5 7B,tv,L2,719,0.5931,0.4743
+Gemma 3 4B,tv,L2,719,0.5681,0.4437
+Qwen 2.5 3B,tv,L2,719,0.5641,0.4423
+Llama 3.2 3B,tv,L2,719,0.5714,0.4409
+Llama 3.2 1B,tv,L2,719,0.4576,0.2976
+Item-KNN,tv,L3,719,0.5613,0.4366
+Count rule,tv,L3,719,0.5720,0.4512
+Qwen 2.5 7B,tv,L3,719,0.5830,0.4548
+Gemma 3 4B,tv,L3,719,0.5715,0.4492
+Qwen 2.5 3B,tv,L3,719,0.5619,0.4409
+Llama 3.2 3B,tv,L3,719,0.5473,0.4047
+Llama 3.2 1B,tv,L3,719,0.4364,0.2629
+Item-KNN,tv,all,2157,0.5776,0.4578
+Count rule,tv,all,2157,0.5869,0.4736
+Qwen 2.5 7B,tv,all,2157,0.5972,0.4789
+Gemma 3 4B,tv,all,2157,0.5765,0.4543
+Qwen 2.5 3B,tv,all,2157,0.5663,0.4460
+Llama 3.2 3B,tv,all,2157,0.5645,0.4302
+Llama 3.2 1B,tv,all,2157,0.4510,0.2809
+Item-KNN,books,L1,690,0.5514,0.4338
+Count rule,books,L1,690,0.5564,0.4363
+Qwen 2.5 7B,books,L1,690,0.5854,0.4652
+Gemma 3 4B,books,L1,690,0.5793,0.4594
+Qwen 2.5 3B,books,L1,690,0.5586,0.4406
+Llama 3.2 3B,books,L1,690,0.5533,0.4188
+Llama 3.2 1B,books,L1,690,0.4833,0.3377
+Item-KNN,books,L2,690,0.4858,0.3585
+Count rule,books,L2,690,0.4722,0.3357
+Qwen 2.5 7B,books,L2,690,0.5102,0.3725
+Gemma 3 4B,books,L2,690,0.4971,0.3623
+Qwen 2.5 3B,books,L2,690,0.4782,0.3594
+Llama 3.2 3B,books,L2,690,0.4724,0.3232
+Llama 3.2 1B,books,L2,690,0.4063,0.2681
+Item-KNN,books,L3,690,0.4454,0.3113
+Count rule,books,L3,690,0.4364,0.2966
+Qwen 2.5 7B,books,L3,690,0.4584,0.3174
+Gemma 3 4B,books,L3,690,0.4363,0.2870
+Qwen 2.5 3B,books,L3,690,0.4371,0.3058
+Llama 3.2 3B,books,L3,690,0.4255,0.2725
+Llama 3.2 1B,books,L3,690,0.3652,0.2145
+Item-KNN,books,all,2070,0.4942,0.3679
+Count rule,books,all,2070,0.4883,0.3562
+Qwen 2.5 7B,books,all,2070,0.5180,0.3850
+Gemma 3 4B,books,all,2070,0.5042,0.3696
+Qwen 2.5 3B,books,all,2070,0.4913,0.3686
+Llama 3.2 3B,books,all,2070,0.4838,0.3382
+Llama 3.2 1B,books,all,2070,0.4183,0.2734
+Item-KNN,music,L1,677,0.4914,0.3614
+Count rule,music,L1,677,0.5027,0.3797
+Qwen 2.5 7B,music,L1,677,0.5257,0.4003
+Gemma 3 4B,music,L1,677,0.5056,0.3752
+Qwen 2.5 3B,music,L1,676,0.4843,0.3536
+Llama 3.2 3B,music,L1,677,0.4854,0.3471
+Llama 3.2 1B,music,L1,677,0.4096,0.2496
+Item-KNN,music,L2,677,0.4772,0.3448
+Count rule,music,L2,677,0.4621,0.3183
+Qwen 2.5 7B,music,L2,677,0.4934,0.3530
+Gemma 3 4B,music,L2,677,0.4807,0.3412
+Qwen 2.5 3B,music,L2,677,0.4729,0.3427
+Llama 3.2 3B,music,L2,677,0.4681,0.3279
+Llama 3.2 1B,music,L2,677,0.3914,0.2452
+Item-KNN,music,L3,677,0.4093,0.2635
+Count rule,music,L3,677,0.3968,0.2443
+Qwen 2.5 7B,music,L3,677,0.4154,0.2614
+Gemma 3 4B,music,L3,677,0.4006,0.2437
+Qwen 2.5 3B,music,L3,677,0.4024,0.2555
+Llama 3.2 3B,music,L3,677,0.3913,0.2275
+Llama 3.2 1B,music,L3,677,0.3396,0.1920
+Item-KNN,music,all,2031,0.4593,0.3233
+Count rule,music,all,2031,0.4538,0.3141
+Qwen 2.5 7B,music,all,2031,0.4781,0.3383
+Gemma 3 4B,music,all,2031,0.4623,0.3200
+Qwen 2.5 3B,music,all,2030,0.4532,0.3172
+Llama 3.2 3B,music,all,2031,0.4483,0.3008
+Llama 3.2 1B,music,all,2031,0.3802,0.2290
+Item-KNN,all,L1,3492,0.5175,0.3887
+Count rule,all,L1,3492,0.5305,0.4077
+Qwen 2.5 7B,all,L1,3492,0.5476,0.4261
+Gemma 3 4B,all,L1,3492,0.5354,0.4075
+Qwen 2.5 3B,all,L1,3491,0.5212,0.3953
+Llama 3.2 3B,all,L1,3492,0.5190,0.3846
+Llama 3.2 1B,all,L1,3492,0.4308,0.2715
+Item-KNN,all,L2,3492,0.4669,0.3332
+Count rule,all,L2,3492,0.4591,0.3228
+Qwen 2.5 7B,all,L2,3492,0.4823,0.3454
+Gemma 3 4B,all,L2,3492,0.4725,0.3371
+Qwen 2.5 3B,all,L2,3492,0.4612,0.3302
+Llama 3.2 3B,all,L2,3492,0.4586,0.3167
+Llama 3.2 1B,all,L2,3492,0.3777,0.2277
+Item-KNN,all,L3,3492,0.4311,0.2933
+Count rule,all,L3,3492,0.4222,0.2791
+Qwen 2.5 7B,all,L3,3492,0.4390,0.2947
+Gemma 3 4B,all,L3,3492,0.4304,0.2858
+Qwen 2.5 3B,all,L3,3492,0.4215,0.2835
+Llama 3.2 3B,all,L3,3492,0.4141,0.2615
+Llama 3.2 1B,all,L3,3492,0.3468,0.1922
+Item-KNN,all,all,10476,0.4719,0.3384
+Count rule,all,all,10476,0.4706,0.3365
+Qwen 2.5 7B,all,all,10476,0.4896,0.3554
+Gemma 3 4B,all,all,10476,0.4794,0.3435
+Qwen 2.5 3B,all,all,10475,0.4680,0.3363
+Llama 3.2 3B,all,all,10476,0.4639,0.3209
+Llama 3.2 1B,all,all,10476,0.3851,0.2304
