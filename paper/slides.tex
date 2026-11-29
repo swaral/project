@@ -1,0 +1,769 @@
+%% Project presentation (33 slides). Compile with pdfLaTeX (e.g. on Overleaf).
+\documentclass[aspectratio=169,11pt]{beamer}
+\usetheme{Madrid}
+\usecolortheme{default}
+\definecolor{nitblue}{RGB}{0,63,125}
+\definecolor{good}{RGB}{0,128,60}
+\definecolor{bad}{RGB}{190,30,45}
+\setbeamercolor{structure}{fg=nitblue}
+\setbeamercolor{palette primary}{bg=nitblue,fg=white}
+\setbeamercolor{palette secondary}{bg=nitblue!80!black,fg=white}
+\setbeamercolor{palette tertiary}{bg=nitblue!60!black,fg=white}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}[circle]
+
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.misc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+
+\newcommand{\hl}[1]{\textcolor{nitblue}{\textbf{#1}}}
+\newcommand{\up}[1]{\textcolor{good}{\textbf{#1}}}
+\newcommand{\dn}[1]{\textcolor{bad}{\textbf{#1}}}
+
+\title[Zero-Shot LLM Session Ranking]{Counting Is Not Enough:\\Zero-Shot LLM Ranking with Collaborative Evidence as Text}
+\author[Swaral Gaur]{Swaral Gaur\\[2pt]{\small Supervisor: Dr.\ Naina Yadav}}
+\institute[NIT Jalandhar]{M.Tech CSE, Department of Computer Science and Engineering\\Dr B R Ambedkar National Institute of Technology Jalandhar}
+\date{December 2026}
+
+\begin{document}
+
+%% 1 ---------------------------------------------------------------------------
+\begin{frame}
+\titlepage
+\end{frame}
+
+%% 2 ---------------------------------------------------------------------------
+\begin{frame}{Outline}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\begin{enumerate}
+\item Motivation and research question
+\item Related work
+\item Data and benchmark
+\item Method: the zero-shot pipeline
+\item Experimental setup
+\end{enumerate}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{enumerate}\setcounter{enumi}{5}
+\item The research journey (Exp1--Exp10)
+\item Main results
+\item Where does the gain come from?
+\item Confirmation on fresh sessions
+\item Limitations and conclusion
+\end{enumerate}
+\end{column}
+\end{columns}
+\end{frame}
+
+%% 3 ---------------------------------------------------------------------------
+\begin{frame}{Motivation: next-item session recommendation}
+\begin{columns}[T]
+\begin{column}{0.55\textwidth}
+\begin{itemize}
+\item Given what a user chose recently, predict what they choose \hl{next}.
+\item Classic methods (item-KNN, session-KNN, SASRec) learn from many users' behaviour.
+\item LLMs already \hl{know} books, films, music and games, and can rank \hl{without training}.
+\item But LLM rankers are \dn{unstable}: sensitive to prompt wording and candidate order.
+\end{itemize}
+\end{column}
+\begin{column}{0.42\textwidth}
+\begin{block}{Example (Books)}
+\small
+History: \emph{The Name of the Wind}, \emph{Mistborn}, \emph{The Way of Kings}\\[4pt]
+Next? \quad 20 candidates, one is correct:\\
+\emph{The Wise Man's Fear} \checkmark\\
+\emph{A Cookbook for Two}, \emph{Tax Guide 2020}, \dots
+\end{block}
+\end{column}
+\end{columns}
+\end{frame}
+
+%% 4 ---------------------------------------------------------------------------
+\begin{frame}{Research question}
+\begin{alertblock}{Research question}
+Can an off-the-shelf LLM, used \textbf{zero-shot} as the \textbf{only ranker}, rank a user's next item as well as item-KNN?
+\end{alertblock}
+\vspace{6pt}
+\textbf{Strict constraints}
+\begin{enumerate}
+\item The LLM is the \hl{only ranker}: no other model's score is mixed into its answer.
+\item \hl{Nothing is trained or fine-tuned.}
+\item Collaborative information may enter \hl{only as text in the prompt} (grounding, not RAG).
+\end{enumerate}
+\vspace{6pt}
+\textbf{Claim}: written as counts, collaborative evidence makes a zero-shot LLM an item-KNN-level ranker; its knowledge of items takes it beyond.
+\end{frame}
+
+%% 5 ---------------------------------------------------------------------------
+\begin{frame}{Related work and the gap}
+\small
+\begin{tabular}{p{3.0cm}p{5.2cm}p{4.4cm}}
+\toprule
+Work & Idea & Limitation for our question \\
+\midrule
+LLMRank (Hou et al., 2024) & LLM as zero-shot ranker of candidates & Order bias; below trained models \\
+TALLRec (Bao et al., 2023) & Fine-tune the LLM on recommendation data & Needs training \\
+Llama4Rec (Luo et al., 2024) & Combine LLM with a trained recommender & LLM is not the only ranker \\
+PO4ISR (Sun et al., 2024) & Optimise prompts by self-reflection, rerank 20 candidates & Prompts drift; costly optimisation \\
+PO4ISR++ (2026) & Reproduction of PO4ISR & Parsing failures; prompts do not transfer across domains \\
+\bottomrule
+\end{tabular}
+\vspace{8pt}
+\begin{block}{Our gap}
+Fixed prompts for all domains, no training, no output parsing, collaborative evidence only as text, and a strict comparison with KNN baselines on identical candidates.
+\end{block}
+\end{frame}
+
+%% 6 ---------------------------------------------------------------------------
+\begin{frame}{Data: five Amazon Reviews 2023 domains}
+\centering
+\begin{tabular}{lrrrl}
+\toprule
+Domain & Ratings & Users & Items & Note \\
+\midrule
+Games & 814,586 & 94,762 & 25,612 & all users \\
+Film & 162,705 & 13,187 & 13,211 & Movies \& TV split by category, title, run time \\
+TV & 30,307 & 3,177 & 3,104 & \\
+Books & 263,357 & 24,426 & 22,281 & 10\% of users kept \\
+Music & 269,882 & 22,653 & 22,132 & 30\% of users kept \\
+\bottomrule
+\end{tabular}
+\vspace{10pt}
+\begin{itemize}
+\item 5-core rating files: every user and item has at least 5 ratings.
+\item MovieLens was dropped: its timestamps do not give a real viewing order.
+\end{itemize}
+\end{frame}
+
+%% 7 ---------------------------------------------------------------------------
+\begin{frame}{Preprocessing}
+\begin{center}
+\begin{tikzpicture}[node distance=4mm, box/.style={draw, rounded corners, fill=nitblue!8, align=center, font=\small, minimum height=1.1cm, text width=2.1cm}, >=Stealth]
+\node[box] (a) {Raw ratings\\(user, item, rating, time)};
+\node[box, right=of a] (b) {Sample users\\and re-apply\\5-core};
+\node[box, right=of b] (c) {Sort each user\\by time\\$\to$ history};
+\node[box, right=of c] (d) {Target = last item\\(if rated 4--5, later, new)};
+\node[box, right=of d] (e) {Leave-one-out\\training frame};
+\foreach \x/\y in {a/b,b/c,c/d,d/e} \draw[->, thick] (\x) -- (\y);
+\end{tikzpicture}
+\end{center}
+\begin{itemize}
+\item \textbf{Clean target}: rated 4 or 5, strictly later than the previous item, not already in the history: a real, liked, new choice.
+\item \textbf{Leave-one-out}: every user's last item is removed before any count is computed, so the answer never leaks into the evidence.
+\item 30\% of users form a \hl{validation} split (calibration and tuning only); 70\% are \hl{test}.
+\end{itemize}
+\end{frame}
+
+%% 8 ---------------------------------------------------------------------------
+\begin{frame}{The task: rank 20 candidates}
+\begin{columns}[c]
+\begin{column}{0.5\textwidth}
+\begin{itemize}
+\item Input: the user's history (last 50 items) and \hl{20 candidates}.
+\item Candidates = the true target + \hl{19 negatives} never in the history.
+\item Output: a full ranking of the 20.
+\item Every method (LLM and baselines) ranks the \hl{same} candidates.
+\end{itemize}
+\end{column}
+\begin{column}{0.45\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.55]
+\foreach \i in {0,...,19} {
+  \pgfmathtruncatemacro{\r}{\i/5}
+  \pgfmathtruncatemacro{\c}{mod(\i,5)}
+  \ifnum\i=7
+    \fill[good!70] (\c*1.2,-\r*1.2) rectangle ++(1,1);
+  \else
+    \fill[gray!25] (\c*1.2,-\r*1.2) rectangle ++(1,1);
+  \fi
+}
+\node[font=\small] at (2.9,-4.6) {1 target (green) + 19 negatives};
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\vspace{6pt}
+\small Sample per domain: 500 sessions at L2 and 300 at each of L1 and L3; 5 domains $\times$ 3 levels = \hl{15 cells per model}.
+\end{frame}
+
+%% 9 ---------------------------------------------------------------------------
+\begin{frame}{Difficulty levels}
+\centering
+\begin{tabular}{llp{6.5cm}}
+\toprule
+Level & Negatives are \dots & Purpose \\
+\midrule
+\textbf{L1} & random items & easy; sanity check \\
+\textbf{L2} & items as popular as the target & stops a model winning by picking popular items \\
+\textbf{L3} & as popular \emph{and} same genre/platform & hardest: negatives look like the target \\
+\bottomrule
+\end{tabular}
+\vspace{12pt}
+\begin{block}{Why this matters}
+Early pilots found a \dn{popularity shortcut}: with easy negatives the LLM looked good for the wrong reason. The L1/L2/L3 ladder controls negative difficulty (cf.\ Krichene and Rendle, 2020, on sampled metrics).
+\end{block}
+\end{frame}
+
+%% 10 --------------------------------------------------------------------------
+\begin{frame}{The final pipeline (Experiment 9b)}
+\centering
+\begin{tikzpicture}[node distance=3mm, box/.style={draw, rounded corners, fill=nitblue!8, align=center, font=\small, minimum width=11cm, minimum height=0.7cm}, >=Stealth]
+\node[box] (a) {\textbf{1.} History + 20 candidates, each with collaborative \hl{counts} written as text};
+\node[box, below=of a] (b) {\textbf{2.} \hl{8 strategy prompts}; candidates shuffled and labelled A--T};
+\node[box, below=of b] (c) {\textbf{3.} LLM answers \hl{one letter}; read the probabilities of all 20 letters};
+\node[box, below=of c] (d) {\textbf{4.} \hl{Debiased ensemble}: z-score, subtract validation slot priors, average};
+\node[box, below=of d] (e) {\textbf{5.} \hl{Balanced second look} at the top 5 in all 5 rotations (A--E)};
+\node[box, below=of e, fill=good!15] (f) {Final ranking (places 6--20 unchanged) \quad | \quad 13 short LLM calls per session};
+\foreach \x/\y in {a/b,b/c,c/d,d/e,e/f} \draw[->, thick] (\x) -- (\y);
+\end{tikzpicture}
+\end{frame}
+
+%% 11 --------------------------------------------------------------------------
+\begin{frame}{Step 1: collaborative evidence as text}
+For each candidate $c$ and the recent history $H$, from the leave-one-out training frame:
+\begin{itemize}
+\item \texttt{chosen\_with}: the 2 history items most often chosen with $c$, as ``$n$ of $m$ users''
+\item \texttt{supported\_by}: how many recent history items share any users with $c$
+\item \texttt{link}: strong / medium / weak / none (best item--item cosine, ranked among the 20)
+\item \texttt{follows}: the recent item $c$ most often directly follows, and how many times
+\end{itemize}
+\begin{exampleblock}{One candidate line in the prompt}
+\footnotesize\ttfamily
+J. title=The Wise Man's Fear by Patrick Rothfuss; chosen\_with=The Name of the Wind (2 of 8 users); supported\_by=1 of your last 6; link=strong; follows=The Name of the Wind (1 times)
+\end{exampleblock}
+The prompt explains the fields but gives \hl{no rule} for using them.
+\end{frame}
+
+%% 12 --------------------------------------------------------------------------
+\begin{frame}{Step 2: eight strategy prompts}
+\begin{columns}[T]
+\begin{column}{0.5\textwidth}
+The same question from 8 angles:
+\begin{enumerate}
+\item Next step
+\item Long-term taste
+\item Closest match
+\item Rule-out
+\item Enjoyment
+\item Pick now
+\item Skip risk
+\item Baseline wording
+\end{enumerate}
+\end{column}
+\begin{column}{0.47\textwidth}
+\begin{block}{Why eight?}
+Single prompts disagree with each other and are close to random on their own (Exp1). Averaging several views is more stable.
+\end{block}
+\begin{block}{Why shuffle?}
+LLMs prefer certain positions. Each prompt sees the candidates in a different seeded order, so position effects average out.
+\end{block}
+\end{column}
+\end{columns}
+\end{frame}
+
+%% 13 --------------------------------------------------------------------------
+\begin{frame}{Step 3: one letter, read as probabilities}
+\begin{itemize}
+\item The model answers \hl{one letter} (A--T) at temperature 0.
+\item We read the \hl{probability of every letter} from the returned top-20 tokens: one call scores all 20 candidates.
+\end{itemize}
+\[
+\text{score}(c) \;=\; \operatorname{clip}_{[0,100]}\!\left(100 + \frac{100\,\ln p(\text{letter}_c)}{30}\right)
+\]
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\begin{block}{Before (Exp1--5)}
+Ask for a ranked list of 20 and parse the text: parsing failures, many ties.
+\end{block}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{block}{After (Exp6 onward)}
+No parsing; a full, fine-grained score for every candidate. Big gain, mostly for small models.
+\end{block}
+\end{column}
+\end{columns}
+\end{frame}
+
+%% 14 --------------------------------------------------------------------------
+\begin{frame}{Step 4: debiased ensemble}
+\begin{enumerate}
+\item \textbf{z-score} each prompt's 20 scores within the session.
+\item \textbf{Slot priors}: on \hl{validation} sessions, measure each prompt's mean z-score per presented position (A, B, \dots) and subtract it.
+\item \textbf{Average} the calibrated scores over the 8 prompts.
+\end{enumerate}
+\vspace{6pt}
+\[
+s(c) = \frac{1}{8}\sum_{k=1}^{8}\Big( z_k(c) - \mu_k\big(\text{slot}_k(c)\big) \Big)
+\]
+\vspace{4pt}
+\begin{alertblock}{No test leakage}
+Priors are estimated on validation users only; test users never influence any setting.
+\end{alertblock}
+\end{frame}
+
+%% 15 --------------------------------------------------------------------------
+\begin{frame}{Step 5: balanced second look}
+\begin{columns}[c]
+\begin{column}{0.5\textwidth}
+\begin{itemize}
+\item The top 5 are shown again, labelled A--E.
+\item 5 \hl{cyclic rotations}: each candidate appears at each letter exactly once.
+\item Score = mean of the 5 log-probabilities, so a constant preference for any letter \hl{cancels}.
+\item Places 6--20 keep the first-pass order.
+\end{itemize}
+\end{column}
+\begin{column}{0.45\textwidth}
+\centering
+\begin{tikzpicture}[cell/.style={draw, minimum size=0.62cm, font=\small}]
+\foreach \r/\row in {0/{1,2,3,4,5},1/{2,3,4,5,1},2/{3,4,5,1,2},3/{4,5,1,2,3},4/{5,1,2,3,4}} {
+  \foreach \v [count=\c from 0] in \row {
+    \ifnum\v=3 \node[cell, fill=nitblue!25] at (\c*0.62,-\r*0.62) {\v};
+    \else \node[cell] at (\c*0.62,-\r*0.62) {\v}; \fi
+  }
+}
+\foreach \l [count=\c from 0] in {A,B,C,D,E} \node[font=\small\bfseries] at (\c*0.62,0.6) {\l};
+\node[font=\scriptsize, align=center] at (1.24,-3.5) {candidate 3 (shaded) sits at\\every letter once};
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\end{frame}
+
+%% 16 --------------------------------------------------------------------------
+\begin{frame}{Models and experimental setup}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\textbf{Five open models, three families}
+\begin{itemize}
+\item Qwen 2.5 7B and 3B (Instruct)
+\item Gemma 3 4B
+\item Llama 3.2 3B and 1B (Instruct)
+\end{itemize}
+\vspace{6pt}
+\textbf{Serving}
+\begin{itemize}
+\item Ollama 0.32.15, pinned model digests
+\item Temperature 0, top-20 log-probabilities
+\end{itemize}
+\end{column}
+\begin{column}{0.48\textwidth}
+\textbf{Compute}
+\begin{itemize}
+\item Kaggle, 2 $\times$ NVIDIA T4 per run
+\item One Ollama server per GPU, 4 prompts in parallel per GPU
+\item Runs kept under Kaggle's 12-hour limit
+\end{itemize}
+\vspace{6pt}
+\textbf{Reproducibility}
+\begin{itemize}
+\item Each run records model digest, code hash and data fingerprint
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+
+%% 17 --------------------------------------------------------------------------
+\begin{frame}{Baselines (same training frame, same candidates)}
+\centering
+\begin{tabular}{lp{9cm}}
+\toprule
+Baseline & What it does \\
+\midrule
+\textbf{Item-KNN} & Item--item similarity from co-occurrence across users (main reference) \\
+\textbf{Session-KNN} & Neighbouring users' sessions; $k$ and sample size tuned on validation (strongest) \\
+\textbf{SASRec} & Self-attentive sequence model, default configuration \\
+\textbf{Count rule} & Ranks by the same fields the LLM sees: follows, then co-count, then supported-by, then link \\
+Popularity, random, recency & Sanity checks \\
+\bottomrule
+\end{tabular}
+\vspace{8pt}
+\begin{block}{Why the count rule?}
+It answers: does the LLM only read the numbers, or does it add something?
+\end{block}
+\end{frame}
+
+%% 18 --------------------------------------------------------------------------
+\begin{frame}{Metrics, statistics and pre-registration}
+\begin{itemize}
+\item \textbf{Metrics}: MRR and HR@1, with tie-aware ranks.
+\item \textbf{Per cell}: paired sign-flip test; \hl{Holm correction} over a model's 15 cells.
+\item \textbf{Pooled}: 95\% CI from a \hl{user-cluster bootstrap} (10,000 resamples), because one user can appear at several levels.
+\item \textbf{Equivalence margins} fixed in advance: 0.02 MRR and 0.03 HR@1.
+\begin{itemize}
+\item Non-inferior: CI lower end $> -$margin \quad Superior: CI lower end $>0$
+\end{itemize}
+\end{itemize}
+\vspace{4pt}
+\begin{alertblock}{Pre-registration}
+Every experiment, hypothesis and analysis was written into a versioned specification (\texttt{EXPERIMENT\_SPEC.md}, Addenda v2--v38) \hl{before} it ran.
+\end{alertblock}
+\end{frame}
+
+%% 19 --------------------------------------------------------------------------
+\begin{frame}{The research journey}
+\small
+\begin{tabular}{llp{7.6cm}}
+\toprule
+Phase & Experiments & Lesson \\
+\midrule
+Pilots & P1--P4 & Popularity shortcut found $\to$ L1/L2/L3 benchmark built \\
+Prompts & Exp1 & 8 prompts, titles only: ensemble helps, still far below KNN \\
+Item content & Exp2, 2b & Genre and other content did not help; only collaborative evidence did \\
+Grounding & Exp3 & Evidence as labels: large gain for 3--4B models \\
+Answer format & \hl{Exp6} & One letter + probabilities: \up{big gain} \\
+Second look & Exp8 & Second look at top 5 helped models $\geq$3B; found a letter bias \\
+Final system & \hl{Exp9a, 9b} & Rotations fix the bias; counts instead of labels: \up{KNN level} \\
+Validation & \hl{Exp10a--h} & Count rule, evidence split, equivalence, SKNN, SASRec, confirmation, ablations \\
+\bottomrule
+\end{tabular}
+\end{frame}
+
+%% 20 --------------------------------------------------------------------------
+\begin{frame}{What did not help}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\begin{block}{Telling the model what to do (Exp4, 5, 7)}
+\begin{itemize}
+\item A combined evidence score per candidate
+\item ``Give the score weight''
+\item A strict rule: choose from the strongest evidence group
+\end{itemize}
+$\to$ \dn{never improved accuracy}
+\end{block}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{block}{Other attempts}
+\begin{itemize}
+\item Semantic item content (genre, format, sub-genre) (Exp2b)
+\item User's own history ratings (Exp8): $-0.02$ to $+0.03$ MRR, never significant
+\end{itemize}
+\end{block}
+\end{column}
+\end{columns}
+\vspace{10pt}
+\begin{alertblock}{Lesson}
+Changing \emph{what evidence the model sees} and \emph{how its answer is read} helped. Telling it \emph{how to reason} did not.
+\end{alertblock}
+\end{frame}
+
+%% 21 --------------------------------------------------------------------------
+\begin{frame}{Ablation of the pipeline (mean MRR over 15 cells)}
+\centering
+\begin{tabular}{lcc}
+\toprule
+Step & Qwen 2.5 7B & Gemma 3 4B \\
+\midrule
+Label grounding + letter probabilities + ensemble & 0.427 & 0.433 \\
++ counts instead of labels (first pass) & 0.493 & 0.494 \\
++ balanced second look (\hl{final}) & \textbf{0.520} & \textbf{0.503} \\
+\bottomrule
+\end{tabular}
+\vspace{10pt}
+\begin{itemize}
+\item Counts are the \hl{largest single step}: +0.066 MRR for Qwen 7B, better in \up{all 15 cells}, all significant after Holm.
+\item The balanced second look adds a further +0.027 (Qwen 7B).
+\end{itemize}
+\end{frame}
+
+%% 22 --------------------------------------------------------------------------
+\begin{frame}{Main results (3,831 test sessions, all 15 cells)}
+\centering
+\small
+\begin{tabular}{lccl}
+\toprule
+Method & MRR & HR@1 & $\Delta$MRR vs item-KNN [95\% CI] \\
+\midrule
+SASRec (default) & 0.372 & 0.222 & \\
+Item-KNN & 0.496 & 0.369 & reference \\
+Count rule (no LLM) & 0.498 & 0.369 & \\
+Session-KNN & 0.510 & 0.385 & \\
+\midrule
+Llama 3.2 1B & 0.402 & 0.246 & $-0.094$ [$-0.107$, $-0.082$] \quad \dn{below} \\
+Llama 3.2 3B & 0.487 & 0.343 & $-0.010$ [$-0.018$, $-0.002$] \quad equivalent (MRR) \\
+Qwen 2.5 3B & 0.494 & 0.363 & $-0.002$ [$-0.011$, $+0.007$] \quad equivalent \\
+Gemma 3 4B & 0.501 & 0.366 & $+0.005$ [$-0.004$, $+0.014$] \quad equivalent \\
+\textbf{Qwen 2.5 7B} & \textbf{0.513} & \textbf{0.378} & $+0.017$ [$+0.008$, $+0.026$] \quad \up{better} \\
+\bottomrule
+\end{tabular}
+\vspace{6pt}
+
+Qwen 7B is also non-inferior to session-KNN: $+0.003$ MRR [$-0.006$, $+0.013$].
+\end{frame}
+
+%% 23 --------------------------------------------------------------------------
+\begin{frame}{Main results at a glance}
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  ybar, bar width=9pt, width=13.5cm, height=6.3cm,
+  ymin=0, ymax=0.6, ylabel={score},
+  symbolic x coords={SASRec,Llama 1B,Llama 3B,Qwen 3B,Item-KNN,Count rule,Gemma 4B,Session-KNN,Qwen 7B},
+  xtick=data, x tick label style={rotate=25, anchor=east, font=\small},
+  legend style={at={(0.02,0.98)}, anchor=north west, font=\small},
+  nodes near coords, every node near coord/.append style={font=\tiny, rotate=90, anchor=west},
+  enlarge x limits=0.07]
+\addplot[fill=nitblue] coordinates {(SASRec,0.372) (Llama 1B,0.402) (Llama 3B,0.487) (Qwen 3B,0.494) (Item-KNN,0.496) (Count rule,0.498) (Gemma 4B,0.501) (Session-KNN,0.510) (Qwen 7B,0.513)};
+\addplot[fill=orange!80] coordinates {(SASRec,0.222) (Llama 1B,0.246) (Llama 3B,0.343) (Qwen 3B,0.363) (Item-KNN,0.369) (Count rule,0.369) (Gemma 4B,0.366) (Session-KNN,0.385) (Qwen 7B,0.378)};
+\legend{MRR, HR@1}
+\end{axis}
+\end{tikzpicture}
+\end{frame}
+
+%% 24 --------------------------------------------------------------------------
+\begin{frame}{Equivalence to item-KNN (MRR, 95\% CI)}
+\centering
+\begin{tikzpicture}[x=90cm, y=0.75cm]
+\fill[good!12] (-0.02,-0.6) rectangle (0.02,4.6);
+\draw[dashed] (0,-0.6) -- (0,4.6);
+\draw[good, dashed] (-0.02,-0.6) -- (-0.02,4.6) node[above, font=\scriptsize] {$-0.02$};
+\draw[good, dashed] (0.02,-0.6) -- (0.02,4.6) node[above, font=\scriptsize] {$+0.02$};
+\foreach \y/\name/\lo/\m/\hi in {4/Qwen 2.5 7B/0.008/0.017/0.026, 3/Gemma 3 4B/-0.004/0.005/0.014, 2/Qwen 2.5 3B/-0.011/-0.002/0.007, 1/Llama 3.2 3B/-0.018/-0.010/-0.002, 0/Llama 3.2 1B/-0.107/-0.094/-0.082} {
+  \pgfmathsetmacro{\lob}{max(\lo,-0.04)}
+  \draw[very thick, nitblue] (\lob,\y) -- (\hi,\y);
+  \ifdim \m pt > -0.04pt \fill[nitblue] (\m,\y) circle (2.5pt); \fi
+  \node[anchor=east, font=\small] at (-0.042,\y) {\name};
+}
+\node[font=\scriptsize, bad, anchor=west] at (-0.04,0.35) {$\leftarrow$ $-0.094$ (far below)};
+\draw[->] (-0.04,-0.6) -- (0.035,-0.6) node[right, font=\scriptsize] {$\Delta$MRR};
+\end{tikzpicture}
+\vspace{4pt}
+
+\small Shaded band = equivalence margin. Qwen 7B lies fully above 0 (\up{superior}); Gemma and Qwen 3B lie inside the band (\hl{equivalent}).
+\end{frame}
+
+%% 25 --------------------------------------------------------------------------
+\begin{frame}{Where does the gain come from? (1) Counts alone and the evidence split}
+\begin{columns}[T]
+\begin{column}{0.4\textwidth}
+\textbf{Counts alone = item-KNN}
+\begin{itemize}
+\item Count rule: 0.498 MRR vs item-KNN 0.496
+\item Top-1 agrees with KNN in 70.2\% of sessions
+\item In disagreements: LLM right 204, KNN right 215
+\end{itemize}
+\end{column}
+\begin{column}{0.58\textwidth}
+\small
+\begin{tabular}{lccc}
+\toprule
+Target group (n) & KNN & Rule & Qwen 7B \\
+\midrule
+Link: none (1,283) & 0.119 & 0.118 & \up{0.167}$^*$ \\
+Link: weak/medium (323) & 0.160 & 0.213 & 0.154 \\
+Link: strong (2,225) & 0.763 & 0.758 & 0.766 \\
+\midrule
+Rare item (1,003) & 0.417 & 0.409 & \up{0.451}$^*$ \\
+Popular item (2,159) & 0.541 & 0.550 & 0.550 \\
+\bottomrule
+\end{tabular}
+\end{column}
+\end{columns}
+\vspace{8pt}
+\begin{alertblock}{Finding}
+Where the counts are \hl{silent} (no link), the LLM is \up{40\% better} than item-KNN. All 3B--7B models are significantly better there.
+\end{alertblock}
+\end{frame}
+
+%% 26 --------------------------------------------------------------------------
+\begin{frame}{Where does the gain come from? (2) Titles hidden}
+\begin{itemize}
+\item Every title (history, candidates, inside the evidence) replaced by ``item \#'', counts kept.
+\item Qwen 2.5 7B, Books and Music:
+\end{itemize}
+\vspace{4pt}
+\centering
+\begin{tabular}{lcc}
+\toprule
+Condition & MRR & HR@1 \\
+\midrule
+Qwen 7B, titles + counts (final) & \textbf{0.540} & \textbf{0.403} \\
+Qwen 7B, counts only (titles hidden) & 0.514 & 0.382 \\
+Item-KNN & 0.513 & 0.385 \\
+\bottomrule
+\end{tabular}
+\vspace{8pt}
+\begin{block}{Interpretation}
+\hl{Counts} carry the LLM up to item-KNN level. \hl{Knowledge of the items} (titles) carries it beyond.
+\end{block}
+\end{frame}
+
+%% 27 --------------------------------------------------------------------------
+\begin{frame}{A problem found and fixed: letter bias}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\begin{block}{Exp8: mirror order}
+Top 5 shown in one order and its reverse: the middle candidate stays at \textbf{C} both times.
+\begin{itemize}
+\item Llama 1B chose it \dn{71.3\%} of the time (chance 20\%)
+\item 712 correct first places turned wrong, only 375 fixed
+\end{itemize}
+\end{block}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{block}{Exp9a: 5 rotations}
+Every candidate at every letter once.
+\begin{itemize}
+\item Effect removed: 496 vs 477
+\item Llama 1B MRR \up{0.332 $\to$ 0.377}, better in 15/15 cells (7 significant)
+\item Small gains for every other model; no significant loss anywhere
+\end{itemize}
+\end{block}
+\end{column}
+\end{columns}
+\end{frame}
+
+%% 28 --------------------------------------------------------------------------
+\begin{frame}{Exp10h: a second, larger confirmation}
+\begin{columns}[T]
+\begin{column}{0.52\textwidth}
+\begin{block}{Sample (pre-registered, Addendum v38)}
+\small
+\begin{itemize}
+\item New random sample (seed 2), \hl{1,000 sessions} per domain and level
+\item Same users at L1, L2 and L3
+\item Excludes \hl{every session} used in any earlier run, including Exp10f
+\item 15,000 sessions per model; \hl{10,476 test sessions} scored
+\end{itemize}
+\end{block}
+\begin{block}{Hypotheses fixed before running}
+\small
+\textbf{H1}: Qwen 7B and Gemma 4B are non-inferior to item-KNN (MRR margin 0.02, HR@1 margin 0.03).\\
+\textbf{H2}: Qwen 7B's MRR is above item-KNN.
+\end{block}
+\end{column}
+\begin{column}{0.44\textwidth}
+\begin{block}{How it was run}
+\small
+\begin{itemize}
+\item Same final pipeline (Exp9b), no changes
+\item One Kaggle kernel per model and domain (T4 $\times$ 2, Ollama, temperature 0)
+\item Four Kaggle accounts in parallel, roughly 100 GPU hours
+\item 13 LLM calls per session
+\item Every run checked: 1,000 sessions per level, \up{zero overlap} with earlier sessions
+\end{itemize}
+\end{block}
+\end{column}
+\end{columns}
+\end{frame}
+
+%% 29 --------------------------------------------------------------------------
+\begin{frame}{Confirmation on fresh sessions: results}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llcccc}
+\toprule
+Sample & Method & MRR & HR@1 & $\Delta$MRR [95\% CI] & $\Delta$HR@1 [95\% CI] \\
+\midrule
+\textbf{Exp10f} & Item-KNN & 0.484 & 0.352 & -- & -- \\
+3,887 sessions & Gemma 3 4B & 0.491 & 0.353 & $+0.007$ [$-0.002$, $+0.016$] & $+0.001$ [$-0.012$, $+0.016$] \\
+ & \textbf{Qwen 2.5 7B} & \textbf{0.505} & \textbf{0.373} & $+0.021$ [$+0.012$, $+0.029$] & $+0.021$ [$+0.008$, $+0.034$] \\
+\midrule
+\textbf{Exp10h} & Item-KNN & 0.472 & 0.338 & -- & -- \\
+10,476 sessions & Count rule & 0.471 & 0.337 & -- & -- \\
+ & Llama 3.2 3B & 0.464 & 0.321 & $-0.008$ [$-0.013$, $-0.003$] & $-0.018$ [$-0.026$, $-0.010$] \\
+ & Qwen 2.5 3B & 0.468 & 0.336 & $-0.004$ [$-0.009$, $+0.002$] & $-0.002$ [$-0.010$, $+0.006$] \\
+ & Gemma 3 4B & 0.479 & 0.343 & $+0.008$ [$+0.002$, $+0.013$] & $+0.005$ [$-0.003$, $+0.013$] \\
+ & \textbf{Qwen 2.5 7B} & \textbf{0.490} & \textbf{0.355} & $+0.018$ [$+0.012$, $+0.023$] & $+0.017$ [$+0.009$, $+0.025$] \\
+\bottomrule
+\end{tabular}
+\vspace{6pt}
+
+\raggedright
+\small
+\up{H1 and H2 confirmed twice.} All four models stay inside the non-inferiority margins. Qwen 7B is significantly better on MRR and HR@1 in both samples; Gemma 4B's MRR gain is also significant in Exp10h. User-cluster bootstrap CIs (10,000 resamples).
+\end{frame}
+
+%% 30 --------------------------------------------------------------------------
+\begin{frame}{Exp10h: every domain and every level}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lccccc|ccc}
+\toprule
+MRR & Games & Film & TV & Books & Music & L1 & L2 & L3 \\
+\midrule
+Item-KNN & 0.455 & 0.371 & 0.578 & 0.494 & 0.459 & 0.518 & 0.467 & 0.431 \\
+Count rule & 0.449 & 0.372 & \textbf{0.587} & 0.488 & 0.454 & 0.530 & 0.459 & 0.422 \\
+\midrule
+Llama 3.2 3B & 0.449 & 0.372 & 0.565 & 0.484 & 0.448 & 0.519 & 0.459 & 0.414 \\
+Qwen 2.5 3B & 0.455 & 0.372 & 0.566 & 0.491 & 0.453 & 0.521 & 0.461 & 0.422 \\
+Gemma 3 4B & \textbf{0.466} & 0.386 & 0.577 & 0.504 & 0.462 & 0.535 & 0.472 & 0.430 \\
+\textbf{Qwen 2.5 7B} & \textbf{0.466} & \textbf{0.386} & \textbf{0.597} & \textbf{0.518} & \textbf{0.478} & \textbf{0.548} & \textbf{0.482} & \textbf{0.439} \\
+\bottomrule
+\end{tabular}
+\vspace{10pt}
+\begin{alertblock}{Findings}
+\begin{itemize}
+\item Qwen 7B is above item-KNN in \up{all 5 domains} and \up{all 3 difficulty levels}.
+\item The advantage appears only from \hl{4B parameters} upward; the 3B models match item-KNN.
+\item The gain is largest on the easy level (L1, +0.030) and smallest on the hardest (L3, +0.008).
+\end{itemize}
+\end{alertblock}
+\end{frame}
+
+%% 31 --------------------------------------------------------------------------
+\begin{frame}{Exp10h: difference to item-KNN (MRR, 95\% CI)}
+\centering
+\begin{tikzpicture}[x=200cm, y=0.95cm]
+\fill[good!12] (-0.02,-0.6) rectangle (0.03,3.6);
+\draw[dashed] (0,-0.6) -- (0,3.6);
+\draw[good, dashed] (-0.02,-0.6) -- (-0.02,3.6) node[above, font=\scriptsize] {margin $-0.02$};
+\foreach \y/\name/\lo/\m/\hi in {3/Qwen 2.5 7B/0.012/0.018/0.023, 2/Gemma 3 4B/0.002/0.008/0.013, 1/Qwen 2.5 3B/-0.009/-0.004/0.002, 0/Llama 3.2 3B/-0.013/-0.008/-0.003} {
+  \draw[very thick, nitblue] (\lo,\y) -- (\hi,\y);
+  \fill[nitblue] (\m,\y) circle (2.5pt);
+  \node[anchor=east, font=\small] at (-0.022,\y) {\name};
+  \node[anchor=west, font=\scriptsize] at (\hi+0.001,\y) {$\m$};
+}
+\draw[->] (-0.02,-0.6) -- (0.03,-0.6) node[right, font=\scriptsize] {$\Delta$MRR};
+\foreach \x in {-0.01,0,0.01,0.02} \draw (\x,-0.65) -- (\x,-0.55) node[below=3pt, font=\tiny] {\x};
+\end{tikzpicture}
+\vspace{6pt}
+
+\small Every interval lies above the $-0.02$ margin (\hl{non-inferior}). Qwen 7B and Gemma 4B lie fully above 0 (\up{better than item-KNN}).
+\end{frame}
+
+%% 32 --------------------------------------------------------------------------
+\begin{frame}{Limitations, contributions and conclusion}
+\begin{columns}[T]
+\begin{column}{0.47\textwidth}
+\begin{block}{Limitations}
+\small
+\begin{itemize}
+\item 20 sampled candidates: ranking, not full-catalogue retrieval
+\item Models $\leq$ 7B; 13 LLM calls per session
+\item SASRec default and partly unconverged
+\item Titles-hidden test on Books+Music only
+\end{itemize}
+\end{block}
+\end{column}
+\begin{column}{0.5\textwidth}
+\begin{block}{Contributions}
+\small
+\begin{enumerate}
+\item Zero-shot method: counts as text, letter probabilities, debiased ensemble, balanced second look
+\item Pre-registered evaluation: 5 domains, 3 levels, 5 models, equivalence tests, two confirmations on fresh sessions
+\item Explanation of the gain and documented negative results
+\end{enumerate}
+\end{block}
+\end{column}
+\end{columns}
+\vspace{6pt}
+\begin{alertblock}{Conclusion}
+Counts make a zero-shot LLM an item-KNN-level ranker; every model from 3B to 7B matches item-KNN, and Qwen 2.5 7B beats it, confirmed twice on fresh sessions (10,476 in Exp10h).
+\end{alertblock}
+\end{frame}
+
+%% 33 --------------------------------------------------------------------------
+\begin{frame}
+\centering
+\vspace{1.2cm}
+{\Huge \textcolor{nitblue}{Thank you}}\\[14pt]
+{\Large Questions?}\\[24pt]
+\small Swaral Gaur \quad | \quad Supervisor: Dr.\ Naina Yadav\\
+Dr B R Ambedkar National Institute of Technology Jalandhar\\[8pt]
+Code, pre-registrations and results: \url{https://github.com/swaral/project}
+\end{frame}
+
+\end{document}

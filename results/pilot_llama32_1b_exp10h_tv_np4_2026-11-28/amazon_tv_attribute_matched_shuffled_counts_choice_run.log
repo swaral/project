@@ -1,0 +1,2040 @@
+{
+  "output": "/kaggle/working/pilot/amazon_tv_attribute_matched_shuffled_counts_choice_chunk0_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 2.46,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_tv",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v3"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v3"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v3"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v3"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v3"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v3"
+    ]
+  ],
+  "shuffle_candidates": true
+}
+{
+  "output": "/kaggle/working/pilot/amazon_tv_attribute_matched_shuffled_counts_choice_chunk1_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 2.59,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_tv",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v3"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v3"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v3"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v3"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v3"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v3"
+    ]
+  ],
+  "shuffle_candidates": true
+}
+{
+  "output": "/kaggle/working/pilot/amazon_tv_attribute_matched_shuffled_counts_choice_chunk2_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 2.63,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_tv",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v3"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v3"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v3"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v3"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v3"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v3"
+    ]
+  ],
+  "shuffle_candidates": true
+}
+{
+  "output": "/kaggle/working/pilot/amazon_tv_attribute_matched_shuffled_counts_choice_chunk3_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 2.68,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_tv",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v3"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v3"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v3"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v3"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v3"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v3"
+    ]
+  ],
+  "shuffle_candidates": true
+}
+{
+  "output": "/kaggle/working/pilot/amazon_tv_attribute_matched_shuffled_counts_choice_chunk4_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 2.72,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_tv",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v3"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v3"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v3"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v3"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v3"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v3"
+    ]
+  ],
+  "shuffle_candidates": true
+}
+{
+  "output": "/kaggle/working/pilot/amazon_tv_attribute_matched_shuffled_counts_choice_chunk5_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 2.72,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_tv",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v3"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v3"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v3"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v3"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v3"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v3"
+    ]
+  ],
+  "shuffle_candidates": true
+}
+{
+  "output": "/kaggle/working/pilot/amazon_tv_attribute_matched_shuffled_counts_choice_chunk6_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 3.2,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_tv",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v3"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v3"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v3"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v3"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v3"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v3"
+    ]
+  ],
+  "shuffle_candidates": true
+}
+{
+  "output": "/kaggle/working/pilot/amazon_tv_attribute_matched_shuffled_counts_choice_chunk7_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 2.93,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_tv",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v3"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v3"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v3"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v3"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v3"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v3"
+    ]
+  ],
+  "shuffle_candidates": true
+}
+{
+  "output": "/kaggle/working/pilot/amazon_tv_attribute_matched_shuffled_counts_choice_chunk8_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 2.69,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_tv",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v3"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v3"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v3"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v3"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v3"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v3"
+    ]
+  ],
+  "shuffle_candidates": true
+}
+{
+  "output": "/kaggle/working/pilot/amazon_tv_attribute_matched_shuffled_counts_choice_chunk9_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 2.75,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_tv",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v3"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v3"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v3"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v3"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v3"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v3"
+    ]
+  ],
+  "shuffle_candidates": true
+}
+{
+  "output": "/kaggle/working/pilot/amazon_tv_attribute_matched_shuffled_counts_choice_chunk10_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 2.58,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_tv",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v3"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v3"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v3"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v3"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v3"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v3"
+    ]
+  ],
+  "shuffle_candidates": true
+}
+{
+  "output": "/kaggle/working/pilot/amazon_tv_attribute_matched_shuffled_counts_choice_chunk11_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 2.72,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_tv",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v3"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v3"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v3"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v3"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v3"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v3"
+    ]
+  ],
+  "shuffle_candidates": true
+}
+{
+  "output": "/kaggle/working/pilot/amazon_tv_attribute_matched_shuffled_counts_choice_chunk12_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 2.6,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_tv",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v3"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v3"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v3"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v3"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v3"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v3"
+    ]
+  ],
+  "shuffle_candidates": true
+}
+{
+  "output": "/kaggle/working/pilot/amazon_tv_attribute_matched_shuffled_counts_choice_chunk13_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 2.81,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_tv",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v3"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v3"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v3"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v3"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v3"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v3"
+    ]
+  ],
+  "shuffle_candidates": true
+}
+{
+  "output": "/kaggle/working/pilot/amazon_tv_attribute_matched_shuffled_counts_choice_chunk14_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 2.57,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_tv",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v3"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v3"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v3"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v3"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v3"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v3"
+    ]
+  ],
+  "shuffle_candidates": true
+}
+{
+  "output": "/kaggle/working/pilot/amazon_tv_attribute_matched_shuffled_counts_choice_chunk15_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 2.67,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_tv",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v3"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v3"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v3"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v3"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v3"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v3"
+    ]
+  ],
+  "shuffle_candidates": true
+}
+{
+  "output": "/kaggle/working/pilot/amazon_tv_attribute_matched_shuffled_counts_choice_chunk16_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 2.67,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_tv",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v3"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v3"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v3"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v3"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v3"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v3"
+    ]
+  ],
+  "shuffle_candidates": true
+}
+{
+  "output": "/kaggle/working/pilot/amazon_tv_attribute_matched_shuffled_counts_choice_chunk17_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 2.44,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_tv",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v3"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v3"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v3"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v3"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v3"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v3"
+    ]
+  ],
+  "shuffle_candidates": true
+}
+{
+  "output": "/kaggle/working/pilot/amazon_tv_attribute_matched_shuffled_counts_choice_chunk18_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 2.46,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_tv",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v3"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v3"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v3"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v3"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v3"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v3"
+    ]
+  ],
+  "shuffle_candidates": true
+}
+{
+  "output": "/kaggle/working/pilot/amazon_tv_attribute_matched_shuffled_counts_choice_chunk19_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 2.45,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_tv",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v3"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v3"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v3"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v3"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v3"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v3"
+    ]
+  ],
+  "shuffle_candidates": true
+}
+{
+  "output": "/kaggle/working/pilot/amazon_tv_attribute_matched_shuffled_counts_choice_chunk20_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 2.93,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_tv",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v3"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v3"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v3"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v3"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v3"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v3"
+    ]
+  ],
+  "shuffle_candidates": true
+}
+{
+  "output": "/kaggle/working/pilot/amazon_tv_attribute_matched_shuffled_counts_choice_chunk21_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 2.82,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_tv",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v3"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v3"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v3"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v3"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v3"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v3"
+    ]
+  ],
+  "shuffle_candidates": true
+}
+{
+  "output": "/kaggle/working/pilot/amazon_tv_attribute_matched_shuffled_counts_choice_chunk22_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 2.55,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_tv",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v3"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v3"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v3"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v3"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v3"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v3"
+    ]
+  ],
+  "shuffle_candidates": true
+}
+{
+  "output": "/kaggle/working/pilot/amazon_tv_attribute_matched_shuffled_counts_choice_chunk23_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 2.56,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_tv",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v3"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v3"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v3"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v3"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v3"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v3"
+    ]
+  ],
+  "shuffle_candidates": true
+}
+{
+  "output": "/kaggle/working/pilot/amazon_tv_attribute_matched_shuffled_counts_choice_chunk24_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 2.52,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_tv",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v3"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v3"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v3"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v3"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v3"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v3"
+    ]
+  ],
+  "shuffle_candidates": true
+}
+{
+  "output": "/kaggle/working/pilot/amazon_tv_attribute_matched_shuffled_counts_choice_chunk25_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 2.56,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_tv",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v3"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v3"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v3"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v3"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v3"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v3"
+    ]
+  ],
+  "shuffle_candidates": true
+}
+{
+  "output": "/kaggle/working/pilot/amazon_tv_attribute_matched_shuffled_counts_choice_chunk26_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 2.51,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_tv",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v3"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v3"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v3"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v3"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v3"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v3"
+    ]
+  ],
+  "shuffle_candidates": true
+}
+{
+  "output": "/kaggle/working/pilot/amazon_tv_attribute_matched_shuffled_counts_choice_chunk27_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 2.63,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_tv",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v3"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v3"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v3"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v3"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v3"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v3"
+    ]
+  ],
+  "shuffle_candidates": true
+}
+{
+  "output": "/kaggle/working/pilot/amazon_tv_attribute_matched_shuffled_counts_choice_chunk28_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 2.69,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_tv",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v3"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v3"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v3"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v3"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v3"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v3"
+    ]
+  ],
+  "shuffle_candidates": true
+}
+{
+  "output": "/kaggle/working/pilot/amazon_tv_attribute_matched_shuffled_counts_choice_chunk29_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 2.51,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_tv",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v3"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v3"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v3"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v3"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v3"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v3"
+    ]
+  ],
+  "shuffle_candidates": true
+}
+{
+  "output": "/kaggle/working/pilot/amazon_tv_attribute_matched_shuffled_counts_choice_chunk30_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 2.61,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_tv",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v3"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v3"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v3"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v3"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v3"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v3"
+    ]
+  ],
+  "shuffle_candidates": true
+}
+{
+  "output": "/kaggle/working/pilot/amazon_tv_attribute_matched_shuffled_counts_choice_chunk31_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 2.97,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_tv",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v3"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v3"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v3"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v3"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v3"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v3"
+    ]
+  ],
+  "shuffle_candidates": true
+}
+{
+  "output": "/kaggle/working/pilot/amazon_tv_attribute_matched_shuffled_counts_choice_chunk32_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 2.58,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_tv",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v3"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v3"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v3"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v3"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v3"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v3"
+    ]
+  ],
+  "shuffle_candidates": true
+}
+{
+  "output": "/kaggle/working/pilot/amazon_tv_attribute_matched_shuffled_counts_choice_chunk33_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 2.65,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_tv",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v3"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v3"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v3"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v3"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v3"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v3"
+    ]
+  ],
+  "shuffle_candidates": true
+}
+{
+  "output": "/kaggle/working/pilot/amazon_tv_attribute_matched_shuffled_counts_choice_chunk34_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 2.55,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_tv",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v3"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v3"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v3"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v3"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v3"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v3"
+    ]
+  ],
+  "shuffle_candidates": true
+}
+{
+  "output": "/kaggle/working/pilot/amazon_tv_attribute_matched_shuffled_counts_choice_chunk35_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 2.08,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_tv",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v3"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v3"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v3"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v3"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v3"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v3"
+    ]
+  ],
+  "shuffle_candidates": true
+}
+{
+  "output": "/kaggle/working/pilot/amazon_tv_attribute_matched_shuffled_counts_choice_chunk36_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 2.05,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_tv",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v3"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v3"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v3"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v3"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v3"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v3"
+    ]
+  ],
+  "shuffle_candidates": true
+}
+{
+  "output": "/kaggle/working/pilot/amazon_tv_attribute_matched_shuffled_counts_choice_chunk37_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 2.08,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_tv",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v3"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v3"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v3"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v3"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v3"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v3"
+    ]
+  ],
+  "shuffle_candidates": true
+}
+{
+  "output": "/kaggle/working/pilot/amazon_tv_attribute_matched_shuffled_counts_choice_chunk38_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 1.94,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_tv",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v3"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v3"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v3"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v3"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v3"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v3"
+    ]
+  ],
+  "shuffle_candidates": true
+}
+{
+  "output": "/kaggle/working/pilot/amazon_tv_attribute_matched_shuffled_counts_choice_chunk39_pilot_trials.jsonl",
+  "trials": 25,
+  "completed_this_run": 25,
+  "remaining": 0,
+  "stopped_early": false,
+  "repaired_tail_bytes": 0,
+  "elapsed_minutes": 0.96,
+  "skipped_existing": 0,
+  "ensembles_combined": 25,
+  "ensembles_failed": 0,
+  "member_parse_failures": 0,
+  "member_request_failures": 0,
+  "provider": "chat-completions",
+  "domain": "amazon_tv",
+  "members": [
+    [
+      "baseline_scores_v1",
+      "context_collab_v3"
+    ],
+    [
+      "next_step_v2",
+      "context_collab_v3"
+    ],
+    [
+      "long_term_taste_v2",
+      "context_collab_v3"
+    ],
+    [
+      "closest_match_v2",
+      "context_collab_v3"
+    ],
+    [
+      "rule_out_rank_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_enjoy_v2",
+      "context_collab_v3"
+    ],
+    [
+      "preference_pick_now_v2",
+      "context_collab_v3"
+    ],
+    [
+      "skip_risk_v2",
+      "context_collab_v3"
+    ]
+  ],
+  "shuffle_candidates": true
+}

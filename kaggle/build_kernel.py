@@ -123,6 +123,13 @@ def main() -> None:
     # A second-pass-only run is short, so it may cover all five domains.
     if len(domains) > (5 if args.experiment in ("rotation_rerank", "sasrec") else 2):
         parser.error("--domains takes at most two domains (Kaggle's 12-hour limit)")
+    # Addendum v38: a sample seed of 2 or more excludes the listed earlier sessions.
+    if args.sample_seed >= 2:
+        missing = [d for d in domains
+                   if Path(f"kaggle_inputs/used_sessions/{d}.json") not in [Path(p) for p in args.include]]
+        if missing:
+            parser.error(f"--sample-seed {args.sample_seed} needs --include kaggle_inputs/used_sessions/<domain>.json "
+                         f"for {', '.join(missing)}")
     # Addendum v15: MovieLens, the combined Movies & TV domain and the
     # co-purchase context experiment are retired from runs.
     retired = sorted(set(domains) & {"movielens", "amazon_movies"})

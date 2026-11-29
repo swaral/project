@@ -2552,3 +2552,33 @@ when counts are hidden measures what the counts add.
 
 No setting above is tuned on test sessions. A non-significant difference is
 not evidence of equality; only 10c and H1 test equality.
+
+## Addendum v38: Experiment 10h, a larger confirmation on unseen sessions
+
+Recorded 2026-11-28, before any Experiment 10h run, after the Experiment 10f
+confirmation results (seed 1) were seen. Experiment 10h repeats the 10f
+confirmation on a larger, fully unseen sample. Nothing in Experiments 1-10g
+changes, and the 10f result stays reported as it is.
+
+- **Sample.** Sampling seed 2, 1,000 sessions per level (L1, L2, L3) per
+  domain, the same 1,000 users at every level, all five Amazon domains. It is
+  drawn only from sessions outside every earlier run: the seed-0 sample, the
+  seed-1 confirmation sample and every session of the early pilots, listed per
+  domain from `results/` in `kaggle_inputs/used_sessions/<domain>.json`
+  (Games 1,731, Film 1,097, TV 1,095, Books 1,000, Music 1,000 sessions). The
+  same 30% validation split of users applies; slot priors use the new sample's
+  validation sessions only.
+- **Run.** Exp9b (`--experiment counts_choice`, `--num-parallel 4`, pinned
+  model digests and Ollama 0.32.15, temperature 0) for all five models:
+  Qwen 2.5 7B, Gemma 3 4B, Qwen 2.5 3B, Llama 3.2 3B and Llama 3.2 1B, one
+  Kaggle kernel per model and domain. Item-KNN and the count rule are scored on
+  the same sessions.
+- **Hypotheses, tested only on the seed-2 test sessions.** (H1) Qwen 7B and
+  Gemma 4B are each non-inferior to item-KNN (10c margins, 0.02 MRR, 0.03
+  HR@1) on MRR and HR@1; (H2) Qwen 7B's pooled MRR is above item-KNN
+  (one-sided). Same user-cluster bootstrap (10,000 resamples) as 10c. The other
+  three models are reported with the same intervals as secondary results.
+- **Supporting, not confirmatory.** The seed-1 and seed-2 test sessions pooled.
+- If a run stops early (Kaggle's time limit), its finished sessions are
+  reported and the shortfall is recorded; no run is repeated to change a
+  result.

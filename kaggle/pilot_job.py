@@ -106,6 +106,9 @@ SASREC_INPUT_DIR = "kaggle_inputs/sasrec_sessions"
 # Addendum v37 (Experiment 10f): the confirmation sample uses seed 1 and
 # excludes every session of the seed-0 sample.
 SAMPLE_SEED = int(os.environ.get("PILOT_SAMPLE_SEED", "0"))
+# Addendum v38 (Experiment 10h): a sample seed of 2 or more also excludes every
+# session listed here (all sessions of all earlier runs, per domain).
+USED_SESSIONS_DIR = "kaggle_inputs/used_sessions"
 RERANK_INPUT_DIR = "kaggle_inputs/first_pass"
 RERANK_ARGS = {"rated_choice": [], "rotation_rerank": ["--orders", "rotations", "--combine", "mean_logprob"],
                "counts_choice": ["--orders", "rotations", "--combine", "mean_logprob"],
@@ -372,7 +375,13 @@ def write_sampled_pools(processed, prefix):
     main = [r["session_id"] for r in _random.Random(0).sample(ordered, min(PILOT_SESSIONS, len(ordered)))]
     if SAMPLE_SEED != 0:
         used = set(main)  # the seed-0 sample of every earlier run
-        rest = [r for r in ordered if r["session_id"] not in used]
+        if SAMPLE_SEED >= 2:
+            # Addendum v38: also every session of any earlier run (seed 0, the
+            # seed-1 confirmation and the early pilots), listed from results/.
+            listed = PROJECT / USED_SESSIONS_DIR / f"{prefix}.json"
+            used |= set(json.loads(listed.read_text()))
+        used = {str(s) for s in used}
+        rest = [r for r in ordered if str(r["session_id"]) not in used]
         main = [r["session_id"] for r in _random.Random(SAMPLE_SEED).sample(rest, min(PILOT_SESSIONS, len(rest)))]
     ladder = set(_random.Random(1).sample(main, min(LADDER_SESSIONS, len(main))))
     for pool in SAMPLED_POOLS:

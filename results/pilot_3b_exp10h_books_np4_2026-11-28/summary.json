@@ -1,0 +1,217 @@
+{
+  "random_shuffled": {
+    "amazon_books": {
+      "hybrid_mrr": {
+        "item_knn": 0.5514,
+        "sequential_transitions": 0.3461,
+        "genre_overlap": 0.3168,
+        "title_overlap": 0.4266,
+        "newest_first": 0.2649,
+        "llm": 0.549,
+        "nonllm_blend": 0.6021,
+        "hybrid": 0.6014,
+        "item_knn+llm": 0.5723,
+        "sequential+llm": 0.5535
+      },
+      "hybrid_llm_weight": {
+        "hybrid": 0.2,
+        "item_knn+llm": 1.0,
+        "sequential+llm": 1.3
+      },
+      "hybrid_primary": {
+        "hybrid_vs_nonllm_blend": {
+          "diff": -0.0007,
+          "p": 0.9007
+        }
+      },
+      "test_sessions": 690,
+      "validation_sessions": 310,
+      "preselected_single_prompt": "baseline_scores_v1:context_collab_v3",
+      "mrr": {
+        "single_prompt_preselected": 0.4727,
+        "naive_mean": 0.5563,
+        "zscore_mean": 0.5496,
+        "debiased_ensemble": 0.549,
+        "rwra_recorded": 0.5564
+      },
+      "primary": {
+        "debiased_ensemble_vs_single_prompt_preselected": {
+          "diff": 0.0762,
+          "p_holm": 0.0002
+        },
+        "debiased_ensemble_vs_naive_mean": {
+          "diff": -0.0073,
+          "p_holm": 0.0698
+        }
+      },
+      "rwra": {
+        "rwra_recorded_vs_single_prompt_preselected": {
+          "diff": 0.0837,
+          "p_holm": 0.0002
+        },
+        "rwra_recorded_vs_naive_mean": {
+          "diff": 0.0001,
+          "p_holm": 0.9497
+        }
+      },
+      "member_test_mrr": {
+        "baseline_scores_v1": 0.4727,
+        "closest_match_v2": 0.4629,
+        "long_term_taste_v2": 0.495,
+        "next_step_v2": 0.4638,
+        "preference_enjoy_v2": 0.4945,
+        "preference_pick_now_v2": 0.4894,
+        "rule_out_rank_v2": 0.4584,
+        "skip_risk_v2": 0.4668
+      },
+      "member_agreement_tau_b": 0.0851148905425813,
+      "max_prompt_tokens": 6344
+    }
+  },
+  "popularity_matched_shuffled": {
+    "amazon_books": {
+      "hybrid_mrr": {
+        "item_knn": 0.4858,
+        "sequential_transitions": 0.3094,
+        "genre_overlap": 0.295,
+        "title_overlap": 0.404,
+        "newest_first": 0.2595,
+        "llm": 0.4625,
+        "nonllm_blend": 0.5314,
+        "hybrid": 0.5314,
+        "item_knn+llm": 0.4888,
+        "sequential+llm": 0.465
+      },
+      "hybrid_llm_weight": {
+        "hybrid": 0.0,
+        "item_knn+llm": 0.6,
+        "sequential+llm": 1.2
+      },
+      "hybrid_primary": {
+        "hybrid_vs_nonllm_blend": {
+          "diff": 0.0,
+          "p": 1.0
+        }
+      },
+      "test_sessions": 690,
+      "validation_sessions": 310,
+      "preselected_single_prompt": "closest_match_v2:context_collab_v3",
+      "mrr": {
+        "single_prompt_preselected": 0.3977,
+        "naive_mean": 0.4593,
+        "zscore_mean": 0.4567,
+        "debiased_ensemble": 0.4625,
+        "rwra_recorded": 0.4596
+      },
+      "primary": {
+        "debiased_ensemble_vs_single_prompt_preselected": {
+          "diff": 0.0648,
+          "p_holm": 0.0002
+        },
+        "debiased_ensemble_vs_naive_mean": {
+          "diff": 0.0032,
+          "p_holm": 0.4617
+        }
+      },
+      "rwra": {
+        "rwra_recorded_vs_single_prompt_preselected": {
+          "diff": 0.0618,
+          "p_holm": 0.0002
+        },
+        "rwra_recorded_vs_naive_mean": {
+          "diff": 0.0002,
+          "p_holm": 0.8317
+        }
+      },
+      "member_test_mrr": {
+        "baseline_scores_v1": 0.3935,
+        "closest_match_v2": 0.3977,
+        "long_term_taste_v2": 0.3934,
+        "next_step_v2": 0.394,
+        "preference_enjoy_v2": 0.4135,
+        "preference_pick_now_v2": 0.4029,
+        "rule_out_rank_v2": 0.3991,
+        "skip_risk_v2": 0.3796
+      },
+      "member_agreement_tau_b": 0.0801541628452776,
+      "max_prompt_tokens": 6588
+    }
+  },
+  "attribute_matched_shuffled": {
+    "amazon_books": {
+      "hybrid_mrr": {
+        "item_knn": 0.4454,
+        "sequential_transitions": 0.3053,
+        "genre_overlap": 0.1794,
+        "title_overlap": 0.3784,
+        "newest_first": 0.2855,
+        "llm": 0.4223,
+        "nonllm_blend": 0.4739,
+        "hybrid": 0.4739,
+        "item_knn+llm": 0.4523,
+        "sequential+llm": 0.4328
+      },
+      "hybrid_llm_weight": {
+        "hybrid": 0.0,
+        "item_knn+llm": 0.1,
+        "sequential+llm": 1.3
+      },
+      "hybrid_primary": {
+        "hybrid_vs_nonllm_blend": {
+          "diff": 0.0,
+          "p": 1.0
+        }
+      },
+      "test_sessions": 690,
+      "validation_sessions": 310,
+      "preselected_single_prompt": "preference_enjoy_v2:context_collab_v3",
+      "mrr": {
+        "single_prompt_preselected": 0.3749,
+        "naive_mean": 0.4195,
+        "zscore_mean": 0.4197,
+        "debiased_ensemble": 0.4223,
+        "rwra_recorded": 0.4214
+      },
+      "primary": {
+        "debiased_ensemble_vs_single_prompt_preselected": {
+          "diff": 0.0474,
+          "p_holm": 0.0002
+        },
+        "debiased_ensemble_vs_naive_mean": {
+          "diff": 0.0028,
+          "p_holm": 0.5343
+        }
+      },
+      "rwra": {
+        "rwra_recorded_vs_single_prompt_preselected": {
+          "diff": 0.0465,
+          "p_holm": 0.0002
+        },
+        "rwra_recorded_vs_naive_mean": {
+          "diff": 0.0019,
+          "p_holm": 0.1805
+        }
+      },
+      "member_test_mrr": {
+        "baseline_scores_v1": 0.3675,
+        "closest_match_v2": 0.356,
+        "long_term_taste_v2": 0.3665,
+        "next_step_v2": 0.365,
+        "preference_enjoy_v2": 0.3749,
+        "preference_pick_now_v2": 0.3422,
+        "rule_out_rank_v2": 0.3569,
+        "skip_risk_v2": 0.3576
+      },
+      "member_agreement_tau_b": 0.079036816615265,
+      "max_prompt_tokens": 6762
+    }
+  },
+  "context_ok": true,
+  "rerank_sessions": {
+    "amazon_books_random_shuffled_counts_choice_rerank": 1000,
+    "amazon_books_popularity_matched_shuffled_counts_choice_rerank": 1000,
+    "amazon_books_attribute_matched_shuffled_counts_choice_rerank": 1000
+  },
+  "rerank_failures": [],
+  "elapsed_minutes": 171.0
+}

@@ -1,0 +1,273 @@
+%% Zero-shot LLM session ranking with collaborative evidence as text.
+%% ACM sigconf template (acmart). Compile: pdflatex main && bibtex main && pdflatex main && pdflatex main
+\documentclass[sigconf]{acmart}
+
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+
+%% Fill in when the venue is fixed.
+\setcopyright{none}
+\settopmatter{printacmref=false}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\acmConference[Conference'XX]{Conference name}{Month Year}{City, Country}
+
+\begin{document}
+
+\title{Counting Is Not Enough: Zero-Shot LLM Ranking\\with Collaborative Evidence as Text}
+
+\author{Swaral Gaur}
+\affiliation{%
+  \institution{Department of Computer Science and Engineering,\\Dr B R Ambedkar National Institute of Technology Jalandhar}
+  \city{Jalandhar}
+  \state{Punjab}
+  \country{India}}
+\email{email@example.com} % TODO: author email
+
+\author{Naina Yadav}
+\affiliation{%
+  \institution{Department of Computer Science and Engineering,\\Dr B R Ambedkar National Institute of Technology Jalandhar}
+  \city{Jalandhar}
+  \state{Punjab}
+  \country{India}}
+\email{email@example.com} % TODO: author email
+
+\renewcommand{\shortauthors}{Gaur and Yadav}
+
+\begin{abstract}
+Can an off-the-shelf large language model (LLM), used zero-shot as the \emph{only} ranker, recommend a user's next item as well as a collaborative baseline? We rank 20 candidates per session with no training: each candidate is annotated with collaborative evidence written as plain text (how many users chose it together with the user's past items, and how often it directly follows them); eight differently worded prompts are answered with a single letter whose token probabilities score every candidate; a debiased ensemble combines the prompts; and a second look at the top five, presented in all cyclic rotations, refines the first place. Across five Amazon domains, three difficulty levels and five open models from three families, every model from 3B to 7B parameters matches item-KNN, and Qwen~2.5~7B is better, with a mean reciprocal rank (MRR) gain of $+0.017$ (95\% CI $[+0.008, +0.026]$). Two pre-registered confirmations on fresh sessions reproduce the result: $+0.021$ MRR on 3,887 sessions and $+0.018$ MRR (95\% CI $[+0.012, +0.023]$) on 10,476 sessions, both significant. Ablations show where the gain comes from: a simple rule over the same counts only matches item-KNN; with item titles hidden the LLM falls back to item-KNN level; and the LLM's largest advantage is on sessions whose correct item has no collaborative link to the history, where it outperforms item-KNN by 40\%. Collaborative counts make a zero-shot LLM a KNN-level ranker; its knowledge of the items is what takes it beyond.
+\end{abstract}
+
+\begin{CCSXML}
+<ccs2012>
+<concept><concept_id>10002951.10003317.10003347.10003350</concept_id>
+<concept_desc>Information systems~Recommender systems</concept_desc><concept_significance>500</concept_significance></concept>
+<concept><concept_id>10010147.10010178.10010179</concept_id>
+<concept_desc>Computing methodologies~Natural language processing</concept_desc><concept_significance>300</concept_significance></concept>
+</ccs2012>
+\end{CCSXML}
+\ccsdesc[500]{Information systems~Recommender systems}
+\ccsdesc[300]{Computing methodologies~Natural language processing}
+
+\keywords{Session-based recommendation, large language models, zero-shot ranking, collaborative evidence, pre-registration}
+
+\maketitle
+
+%% ---------------------------------------------------------------------------
+\section{Introduction}
+
+Large language models carry broad knowledge about books, films, music and games, and can be asked to rank items without any training. Whether such zero-shot ranking competes with simple collaborative methods is less clear. Prior work finds LLM rankers sensitive to prompt wording and candidate order~\cite{hou2024llmrank,zheng2024selectors}, improves them through prompt optimisation~\cite{sun2024po4isr,tiwari2026po4isrpp}, or combines them with trained recommenders~\cite{luo2024llama4rec}. We ask a narrower question with a strict constraint: \emph{can a zero-shot LLM, as the only ranker, match or beat item-KNN at next-item ranking?} No model is trained or fine-tuned, and no collaborative score is merged into the output; collaborative information may enter only as text in the prompt.
+
+Our contributions are:
+\begin{enumerate}
+\item A zero-shot ranking method that writes collaborative evidence as counts, reads one-letter answers as probabilities over all candidates, combines eight prompts with a validation-calibrated debiased ensemble, and refines the top five with a position-balanced second look (Section~\ref{sec:method}).
+\item A pre-registered evaluation on five Amazon domains, three difficulty levels and five models, with paired tests, equivalence intervals and two independent confirmations on fresh sessions (Sections~\ref{sec:setup}--\ref{sec:confirm}). Qwen~2.5~7B is significantly better than item-KNN on MRR and HR@1 in both confirmations; Gemma~3~4B and Qwen~2.5~3B are equivalent to it.
+\item An analysis of \emph{where} the gain comes from: the counts alone reach item-KNN level, and the LLM's knowledge of items adds the rest, mainly on sessions where collaborative evidence is missing (Section~\ref{sec:analysis}). We also report a letter-position bias in second-look reranking and a simple fix, and interventions that did not help (Section~\ref{sec:negative}).
+\end{enumerate}
+
+%% ---------------------------------------------------------------------------
+\section{Related Work}
+
+\textbf{LLMs as recommenders.} LLMs have been used as zero-shot rankers of candidate lists~\cite{hou2024llmrank}, fine-tuned on recommendation data~\cite{bao2023tallrec}, and combined with conventional models through data and prompt augmentation and adaptive aggregation~\cite{luo2024llama4rec}. For session-based recommendation, PO4ISR~\cite{sun2024po4isr} optimises prompts by self-reflection to infer session intents and reranks 20 candidates; PO4ISR++~\cite{tiwari2026po4isrpp} reproduces it and reports parsing failures when item titles contain numbers, and prompts that do not transfer across domains. Our method keeps the LLM as the only ranker, uses fixed prompts across all domains, and avoids output parsing by reading token probabilities.
+
+\textbf{Order and label sensitivity.} LLM rankers prefer certain positions in the candidate list~\cite{hou2024llmrank}, and multiple-choice answers favour particular option letters~\cite{zheng2024selectors}. We shuffle candidates per prompt, calibrate slot preferences on validation sessions, and balance letters in the second look.
+
+\textbf{Collaborative baselines.} Neighbourhood methods remain strong for sparse sessions: item-KNN~\cite{sarwar2001itemknn} and session-KNN~\cite{jannach2017sknn} are competitive with neural models such as SASRec~\cite{kang2018sasrec} on many datasets. Ranking a small sampled candidate set inflates absolute scores~\cite{krichene2020sampled}; we therefore control negative difficulty and compare all methods on identical candidates.
+
+%% ---------------------------------------------------------------------------
+\section{Method}
+\label{sec:method}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[node distance=3.5mm, every node/.style={draw, rounded corners, align=center, font=\footnotesize, minimum width=7.6cm, inner sep=3pt}, >=Stealth]
+\node (a) {History + 20 candidates, each with collaborative counts as text};
+\node (b) [below=of a] {8 strategy prompts; candidates shuffled and labelled A--T};
+\node (c) [below=of b] {Zero-shot LLM answers one letter; probabilities of all 20 letters};
+\node (d) [below=of c] {Debiased ensemble (z-score, validation slot priors, mean)};
+\node (e) [below=of d] {Second look at the top 5 in all 5 rotations (A--E); mean log-probability};
+\node (f) [below=of e] {Final ranking (places 6--20 unchanged)};
+\foreach \x/\y in {a/b,b/c,c/d,d/e,e/f} \draw[->] (\x) -- (\y);
+\end{tikzpicture}
+\caption{The zero-shot ranking pipeline. Nothing is trained; the LLM is the only ranker.}
+\label{fig:pipeline}
+\end{figure}
+
+Figure~\ref{fig:pipeline} summarises the pipeline.
+
+\textbf{Collaborative evidence as text.} All statistics come from a leave-one-out training frame in which every user's last interaction is removed, so no evaluated target contributes. For each candidate $c$ and the user's recent history $H$ (last 50 items) we write: the two history items most often chosen by the same users as $c$, each as ``$n$ of $m$ users'' ($n$ users chose both, $m$ chose $c$); how many items of $H$ share any users with $c$; a link label (strong, medium, weak, none) ranking $c$'s best item-to-item cosine similarity among the 20 candidates; and the item of the last five that $c$ most often directly follows in training sequences, with the number of times. An example line:
+
+\begin{quote}\small\ttfamily
+J. title=The Wise Man's Fear by Patrick Rothfuss; chosen\_with=The Name of the Wind by Patrick Rothfuss (2 of 8 users); supported\_by=1 of your last 6; link=strong; follows=The Name of the Wind by Patrick Rothfuss (1 times)
+\end{quote}
+
+The prompt describes these fields but gives no rule for using them.
+
+\textbf{Letter-probability answers.} Eight prompts ask the same question from different angles (next step, long-term taste, closest match, rule-out, enjoyment, pick-now, skip risk, and a baseline wording). Candidates are shuffled per prompt and labelled A--T; the model answers one letter at temperature~0. A candidate's score is $100 + 100 \ln p / 30$, clipped to $[0,100]$, where $p$ is its letter's probability among the top-20 returned tokens.
+
+\textbf{Debiased ensemble.} Each prompt's scores are z-scored within the session; each prompt's mean z-score per presented slot, estimated on validation sessions, is subtracted; the calibrated scores are averaged across prompts.
+
+\textbf{Balanced second look.} The top five are shown again, labelled A--E, in a seeded order and its four cyclic rotations, so each candidate appears at each letter exactly once. A candidate's score is the mean of its five log-probabilities, so any constant preference for a letter adds the same amount to every candidate and cancels. Places 6--20 keep the first-pass order. One session costs 13 short LLM calls.
+
+%% ---------------------------------------------------------------------------
+\section{Experimental Setup}
+\label{sec:setup}
+
+\textbf{Data.} We use five categories of Amazon Reviews 2023~\cite{hou2024amazon} (5-core rating files). Movies \& TV is split into Film and TV by category, title and run time; Film, TV, Books and Music keep a hashed fraction of users (15\%, 15\%, 10\% and 30\%) and are re-filtered to 5-core. A user's final interaction is the target if it is rated 4 or 5, strictly later than the previous one and not already in the history. Table~\ref{tab:data} gives the sizes.
+
+\begin{table}[t]
+\caption{Datasets after preprocessing, and test sessions evaluated (seed-0 sample).}
+\label{tab:data}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Domain & Ratings & Users & Items & Test sessions \\
+\midrule
+Games & 814,586 & 94,762 & 25,612 & 708 \\
+Film & 162,705 & 13,187 & 13,211 & 792 \\
+TV & 30,307 & 3,177 & 3,104 & 771 \\
+Books & 263,357 & 24,426 & 22,281 & 823 \\
+Music & 269,882 & 22,653 & 22,132 & 737 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Candidates and difficulty.} Each session ranks the target among 19 negatives that are never in the history: random items (L1), items with the target's training popularity (L2), or items with the target's popularity and genre or platform (L3). Per domain we sample 500 sessions at L2 and 300 at each of L1 and L3; 30\% of users form a validation split used only for calibration and tuning.
+
+\textbf{Models and baselines.} Qwen~2.5 7B and 3B~\cite{qwen2025}, Gemma~3 4B~\cite{gemma2025} and Llama~3.2 3B and 1B~\cite{grattafiori2024llama3}, all instruction-tuned, served by Ollama with pinned versions at temperature~0. Baselines use the same training frame and candidates: item-KNN~\cite{sarwar2001itemknn}; session-KNN~\cite{jannach2017sknn} (neighbourhood size and sample size tuned on validation sessions); SASRec~\cite{kang2018sasrec} (default configuration, epoch chosen on validation); and a \emph{count rule} that ranks candidates by the same fields the LLM sees (follows count, then the largest co-choice count, then supported-by, then link level).
+
+\textbf{Metrics and statistics.} MRR and HR@1 with tie-aware ranks. Paired sign-flip tests with Holm correction across a model's 15 domain--level cells; pooled differences with 95\% confidence intervals from a bootstrap that resamples users (10,000 resamples), since a user can appear at several levels. Pre-registered margins: 0.02 MRR and 0.03 HR@1 for non-inferiority and equivalence. Every experiment, its hypotheses and its analysis were pre-registered in a versioned specification before it ran.
+
+%% ---------------------------------------------------------------------------
+\section{Results}
+\label{sec:results}
+
+Table~\ref{tab:main} pools each method over the same 3,831 test sessions.
+
+\begin{table}[t]
+\caption{Main results, pooled over all 15 domain--level cells (3,831 test sessions). Differences to item-KNN with 95\% user-bootstrap CIs. $\dagger$: significantly above item-KNN; $\approx$: equivalent within the margins (0.02 MRR, 0.03 HR@1).}
+\label{tab:main}
+\small
+\begin{tabular}{lcccc}
+\toprule
+Method & MRR & HR@1 & $\Delta$MRR vs item-KNN & \\
+\midrule
+SASRec (default) & 0.372 & 0.222 & -- & \\
+Item-KNN & 0.496 & 0.369 & -- & \\
+Count rule (no LLM) & 0.498 & 0.369 & -- & \\
+Session-KNN & 0.510 & 0.385 & -- & \\
+\midrule
+Llama 3.2 1B & 0.402 & 0.246 & $-0.094$ [$-0.107$, $-0.082$] & \\
+Llama 3.2 3B & 0.487 & 0.343 & $-0.010$ [$-0.018$, $-0.002$] & \\
+Qwen 2.5 3B & 0.494 & 0.363 & $-0.002$ [$-0.011$, $+0.007$] & $\approx$ \\
+Gemma 3 4B & 0.501 & 0.366 & $+0.005$ [$-0.004$, $+0.014$] & $\approx$ \\
+Qwen 2.5 7B & \textbf{0.513} & \textbf{0.378} & $+0.017$ [$+0.008$, $+0.026$] & $\dagger$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Qwen~2.5~7B is significantly better than item-KNN on MRR; its HR@1 difference ($+0.011$, CI $[-0.002, +0.024]$) is within the equivalence margin. Gemma~3~4B and Qwen~2.5~3B are equivalent to item-KNN on both metrics; Llama~3.2~3B is equivalent on MRR and slightly below on HR@1; Llama~3.2~1B is clearly below. Against session-KNN, the strongest baseline, Qwen~2.5~7B is non-inferior on both metrics ($+0.003$ MRR, CI $[-0.006, +0.013]$). The default SASRec underperforms item-KNN on these sparse domains; three of its five domains had not converged within 200 epochs, so we treat the neighbourhood methods as the reference.
+
+\textbf{Ablation of the pipeline.} Table~\ref{tab:ablation} traces Qwen~2.5~7B and Gemma~3~4B through the main steps (means over each model's 15 cells, each step compared with the previous one on shared sessions). Writing the evidence as counts is the largest step: the first pass with counts beats the earlier label-only grounding in all 15 cells for Qwen~2.5~7B (+0.066 MRR, all significant after Holm correction).
+
+\begin{table}[t]
+\caption{Ablation of the pipeline: mean MRR over 15 cells. Label grounding shows only the best co-chosen item, a strong/medium/weak label and the followed item.}
+\label{tab:ablation}
+\small
+\begin{tabular}{lcc}
+\toprule
+Step & Qwen 2.5 7B & Gemma 3 4B \\
+\midrule
+Label grounding, letter probabilities, ensemble & 0.427 & 0.433 \\
++ counts instead of labels (first pass) & 0.493 & 0.494 \\
++ balanced second look (final) & 0.520 & 0.503 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%% ---------------------------------------------------------------------------
+\section{Where Does the Gain Come From?}
+\label{sec:analysis}
+
+\textbf{The counts alone reach item-KNN.} The count rule, which ranks by exactly the fields in the prompt, scores 0.498 MRR, the same as item-KNN (0.496). The LLM therefore does not gain by reading the counts more cleverly than a rule: a model at this level would only match item-KNN. Qwen~2.5~7B's top candidate agrees with item-KNN's in 70.2\% of sessions; where they disagree, each is right about equally often (204 vs 215 of 1,032 sessions).
+
+\textbf{The LLM wins where the counts are silent.} Table~\ref{tab:split} groups test sessions by the target's collaborative evidence. When the target has no link to the history (1,283 sessions, a third of the total), item-KNN and the count rule have almost nothing to go on (0.119 and 0.118 MRR), while every 3B--7B LLM is significantly better, Qwen~2.5~7B by 40\% (0.167). Qwen~2.5~7B also gains on the rarest third of items (0.451 vs 0.417). With strong evidence, all methods are close.
+
+\begin{table}[t]
+\caption{MRR by the target's collaborative evidence (pooled over 15 cells). $^*$: significantly different from item-KNN (Holm over six groups).}
+\label{tab:split}
+\small
+\begin{tabular}{lccc}
+\toprule
+Group (sessions) & Item-KNN & Count rule & Qwen 2.5 7B \\
+\midrule
+Target link: none (1,283) & 0.119 & 0.118 & \textbf{0.167}$^*$ \\
+Target link: weak/medium (323) & 0.160 & 0.213 & 0.154 \\
+Target link: strong (2,225) & 0.763 & 0.758 & 0.766 \\
+\midrule
+Rare target (1,003) & 0.417 & 0.409 & \textbf{0.451}$^*$ \\
+Middle (669) & 0.470 & 0.463 & 0.488 \\
+Popular target (2,159) & 0.541 & 0.550 & 0.550 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Hiding the titles removes the advantage.} Replacing every title (history, candidates and inside the evidence) with an item number, keeping the counts, drops Qwen~2.5~7B on Books and Music from 0.540 to 0.514 MRR, exactly item-KNN's 0.513 on those sessions (HR@1: 0.403 to 0.382, item-KNN 0.385). The counts carry the LLM to item-KNN level; its knowledge of the items carries it beyond.
+
+\textbf{Letter bias in the second look.} A first version of the second look showed the top five in one order and its reverse, which keeps the middle candidate at letter C both times. Llama~3.2~1B then chose that candidate 71.3\% of the time (chance 20\%), turning 712 correct first places wrong and only 375 wrong ones right. Presenting all five rotations removed the effect (496 and 477), raised Llama~3.2~1B's MRR from 0.332 to 0.377 (better in all 15 cells, 7 significant) and helped every other model slightly; no model became significantly worse in any cell.
+
+%% ---------------------------------------------------------------------------
+\section{Confirmation on Fresh Sessions}
+\label{sec:confirm}
+
+Because the counts and the balanced second look were designed after earlier results, we pre-registered two confirmations on new samples that exclude every session used before, with two hypotheses fixed in advance. H1: Qwen~2.5~7B and Gemma~3~4B are non-inferior to item-KNN on MRR and HR@1. H2: Qwen~2.5~7B's MRR is above item-KNN's. The first (Exp10f, seed~1) has 3,887 test sessions over the five domains. The second, larger one (Exp10h, seed~2) draws 1,000 new sessions per domain and difficulty level, with the same users at all three levels, and excludes every session of all earlier runs including Exp10f; this gives 10,476 test sessions.
+
+\begin{table}[t]
+\caption{Pre-registered confirmations on fresh test sessions. Differences to item-KNN with 95\% user-bootstrap CIs. Qwen~2.5~3B and Llama~3.2~3B are secondary models, run in Exp10h only.}
+\label{tab:confirm}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccc}
+\toprule
+Method & MRR & HR@1 & $\Delta$MRR & $\Delta$HR@1 \\
+\midrule
+\multicolumn{5}{l}{\emph{Exp10f: 3,887 sessions}} \\
+Item-KNN & 0.484 & 0.352 & -- & -- \\
+Count rule & 0.484 & 0.354 & -- & -- \\
+Gemma 3 4B & 0.491 & 0.353 & $+0.007$ [$-0.002$, $+0.016$] & $+0.001$ [$-0.012$, $+0.016$] \\
+Qwen 2.5 7B & \textbf{0.505} & \textbf{0.373} & $+0.021$ [$+0.012$, $+0.029$] & $+0.021$ [$+0.008$, $+0.034$] \\
+\midrule
+\multicolumn{5}{l}{\emph{Exp10h: 10,476 sessions}} \\
+Item-KNN & 0.472 & 0.338 & -- & -- \\
+Count rule & 0.471 & 0.337 & -- & -- \\
+Llama 3.2 3B & 0.464 & 0.321 & $-0.008$ [$-0.013$, $-0.003$] & $-0.018$ [$-0.026$, $-0.010$] \\
+Qwen 2.5 3B & 0.468 & 0.336 & $-0.004$ [$-0.009$, $+0.002$] & $-0.002$ [$-0.010$, $+0.006$] \\
+Gemma 3 4B & 0.479 & 0.343 & $+0.008$ [$+0.002$, $+0.013$] & $+0.005$ [$-0.003$, $+0.013$] \\
+Qwen 2.5 7B & \textbf{0.490} & \textbf{0.355} & $+0.018$ [$+0.012$, $+0.023$] & $+0.017$ [$+0.009$, $+0.025$] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Both hypotheses hold in both samples (Table~\ref{tab:confirm}). Both models are non-inferior, and Qwen~2.5~7B is significantly better than item-KNN on MRR, by $+0.021$ in Exp10f and $+0.018$ in the 2.7 times larger Exp10h, and on HR@1 in both samples as well. In Exp10h, Gemma~3~4B's MRR gain of $+0.008$ is also significant. The count rule again only matches item-KNN. Among the secondary models, Qwen~2.5~3B ties item-KNN, and Llama~3.2~3B is slightly but significantly below it while staying inside the non-inferiority margins: the advantage over item-KNN appears only at 4B parameters and above.
+
+%% ---------------------------------------------------------------------------
+\section{What Did Not Help}
+\label{sec:negative}
+
+Several pre-registered interventions failed, which we report to save others the effort. Adding a combined evidence score to each candidate, a sentence asking the model to give it weight, or a strict instruction to choose from the strongest evidence group never improved accuracy over plain grounding. Adding the user's own ratings of history items changed MRR by $-0.02$ to $+0.03$, never significantly, for any model. Telling the model \emph{what to do} with the evidence did not help; changing \emph{what evidence it sees} and \emph{how its answer is read} did.
+
+%% ---------------------------------------------------------------------------
+\section{Limitations}
+
+We rank 20 sampled candidates that always contain the target; this measures ranking, not retrieval, and sampled metrics overstate full-catalogue accuracy~\cite{krichene2020sampled}. Models are at most 7B parameters, and each session needs 13 LLM calls, far more than item-KNN. Some candidate letters fall outside the top-20 returned tokens and score zero. SASRec was used with its default configuration and partly did not converge, so it is a weak reference here. Batched serving (four prompts per GPU) can change a few answers slightly. The titles-hidden ablation covers Books and Music only.
+
+%% ---------------------------------------------------------------------------
+\section{Conclusion}
+
+Written as counts, collaborative evidence turns a zero-shot LLM into an item-KNN-level ranker: every model from 3B to 7B matches item-KNN, and Qwen~2.5~7B beats it, a result confirmed twice on fresh sessions, the second time on 10,476 sessions. The counts alone explain item-KNN-level accuracy; the LLM's knowledge of items explains the rest, and matters most exactly where collaborative evidence is missing. Code, pre-registrations and all results are available at \url{https://github.com/swaral/project}.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{refs}
+
+\end{document}

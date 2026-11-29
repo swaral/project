@@ -1,0 +1,217 @@
+{
+  "random_shuffled": {
+    "amazon_music": {
+      "hybrid_mrr": {
+        "item_knn": 0.4914,
+        "sequential_transitions": 0.3001,
+        "genre_overlap": 0.3343,
+        "title_overlap": 0.4165,
+        "newest_first": 0.2623,
+        "llm": 0.4779,
+        "nonllm_blend": 0.5693,
+        "hybrid": 0.5679,
+        "item_knn+llm": 0.4939,
+        "sequential+llm": 0.4846
+      },
+      "hybrid_llm_weight": {
+        "hybrid": 0.1,
+        "item_knn+llm": 0.2,
+        "sequential+llm": 2.0
+      },
+      "hybrid_primary": {
+        "hybrid_vs_nonllm_blend": {
+          "diff": -0.0014,
+          "p": 0.6949
+        }
+      },
+      "test_sessions": 676,
+      "validation_sessions": 323,
+      "preselected_single_prompt": "preference_enjoy_v2:context_collab_v3",
+      "mrr": {
+        "single_prompt_preselected": 0.4344,
+        "naive_mean": 0.4749,
+        "zscore_mean": 0.4768,
+        "debiased_ensemble": 0.4779,
+        "rwra_recorded": 0.4752
+      },
+      "primary": {
+        "debiased_ensemble_vs_single_prompt_preselected": {
+          "diff": 0.0435,
+          "p_holm": 0.0002
+        },
+        "debiased_ensemble_vs_naive_mean": {
+          "diff": 0.0031,
+          "p_holm": 0.484
+        }
+      },
+      "rwra": {
+        "rwra_recorded_vs_single_prompt_preselected": {
+          "diff": 0.0408,
+          "p_holm": 0.0006
+        },
+        "rwra_recorded_vs_naive_mean": {
+          "diff": 0.0003,
+          "p_holm": 0.7881
+        }
+      },
+      "member_test_mrr": {
+        "baseline_scores_v1": 0.4014,
+        "closest_match_v2": 0.4067,
+        "long_term_taste_v2": 0.4108,
+        "next_step_v2": 0.3948,
+        "preference_enjoy_v2": 0.4344,
+        "preference_pick_now_v2": 0.4062,
+        "rule_out_rank_v2": 0.4133,
+        "skip_risk_v2": 0.4227
+      },
+      "member_agreement_tau_b": 0.08866356689584455,
+      "max_prompt_tokens": 6855
+    }
+  },
+  "popularity_matched_shuffled": {
+    "amazon_music": {
+      "hybrid_mrr": {
+        "item_knn": 0.4772,
+        "sequential_transitions": 0.2883,
+        "genre_overlap": 0.3213,
+        "title_overlap": 0.4051,
+        "newest_first": 0.2685,
+        "llm": 0.4375,
+        "nonllm_blend": 0.5328,
+        "hybrid": 0.5286,
+        "item_knn+llm": 0.479,
+        "sequential+llm": 0.4522
+      },
+      "hybrid_llm_weight": {
+        "hybrid": 0.1,
+        "item_knn+llm": 0.4,
+        "sequential+llm": 0.1
+      },
+      "hybrid_primary": {
+        "hybrid_vs_nonllm_blend": {
+          "diff": -0.0042,
+          "p": 0.1454
+        }
+      },
+      "test_sessions": 677,
+      "validation_sessions": 323,
+      "preselected_single_prompt": "preference_pick_now_v2:context_collab_v3",
+      "mrr": {
+        "single_prompt_preselected": 0.3883,
+        "naive_mean": 0.4389,
+        "zscore_mean": 0.4395,
+        "debiased_ensemble": 0.4375,
+        "rwra_recorded": 0.437
+      },
+      "primary": {
+        "debiased_ensemble_vs_single_prompt_preselected": {
+          "diff": 0.0492,
+          "p_holm": 0.0002
+        },
+        "debiased_ensemble_vs_naive_mean": {
+          "diff": -0.0014,
+          "p_holm": 0.7591
+        }
+      },
+      "rwra": {
+        "rwra_recorded_vs_single_prompt_preselected": {
+          "diff": 0.0487,
+          "p_holm": 0.0002
+        },
+        "rwra_recorded_vs_naive_mean": {
+          "diff": -0.0019,
+          "p_holm": 0.1806
+        }
+      },
+      "member_test_mrr": {
+        "baseline_scores_v1": 0.372,
+        "closest_match_v2": 0.3819,
+        "long_term_taste_v2": 0.3681,
+        "next_step_v2": 0.3888,
+        "preference_enjoy_v2": 0.38,
+        "preference_pick_now_v2": 0.3883,
+        "rule_out_rank_v2": 0.3679,
+        "skip_risk_v2": 0.3457
+      },
+      "member_agreement_tau_b": 0.0835380847406893,
+      "max_prompt_tokens": 6584
+    }
+  },
+  "attribute_matched_shuffled": {
+    "amazon_music": {
+      "hybrid_mrr": {
+        "item_knn": 0.4093,
+        "sequential_transitions": 0.2805,
+        "genre_overlap": 0.1775,
+        "title_overlap": 0.377,
+        "newest_first": 0.2592,
+        "llm": 0.3856,
+        "nonllm_blend": 0.4467,
+        "hybrid": 0.4467,
+        "item_knn+llm": 0.4166,
+        "sequential+llm": 0.3921
+      },
+      "hybrid_llm_weight": {
+        "hybrid": 0.0,
+        "item_knn+llm": 0.4,
+        "sequential+llm": 2.0
+      },
+      "hybrid_primary": {
+        "hybrid_vs_nonllm_blend": {
+          "diff": 0.0,
+          "p": 1.0
+        }
+      },
+      "test_sessions": 677,
+      "validation_sessions": 323,
+      "preselected_single_prompt": "baseline_scores_v1:context_collab_v3",
+      "mrr": {
+        "single_prompt_preselected": 0.3393,
+        "naive_mean": 0.3845,
+        "zscore_mean": 0.3813,
+        "debiased_ensemble": 0.3856,
+        "rwra_recorded": 0.3816
+      },
+      "primary": {
+        "debiased_ensemble_vs_single_prompt_preselected": {
+          "diff": 0.0463,
+          "p_holm": 0.0004
+        },
+        "debiased_ensemble_vs_naive_mean": {
+          "diff": 0.0011,
+          "p_holm": 0.8197
+        }
+      },
+      "rwra": {
+        "rwra_recorded_vs_single_prompt_preselected": {
+          "diff": 0.0423,
+          "p_holm": 0.0008
+        },
+        "rwra_recorded_vs_naive_mean": {
+          "diff": -0.0029,
+          "p_holm": 0.0253
+        }
+      },
+      "member_test_mrr": {
+        "baseline_scores_v1": 0.3393,
+        "closest_match_v2": 0.317,
+        "long_term_taste_v2": 0.3355,
+        "next_step_v2": 0.335,
+        "preference_enjoy_v2": 0.3353,
+        "preference_pick_now_v2": 0.3217,
+        "rule_out_rank_v2": 0.3216,
+        "skip_risk_v2": 0.3227
+      },
+      "member_agreement_tau_b": 0.08596953905956001,
+      "max_prompt_tokens": 6859
+    }
+  },
+  "context_ok": true,
+  "rerank_sessions": {
+    "amazon_music_random_shuffled_counts_choice_rerank": 999,
+    "amazon_music_popularity_matched_shuffled_counts_choice_rerank": 1000,
+    "amazon_music_attribute_matched_shuffled_counts_choice_rerank": 1000
+  },
+  "rerank_failures": [],
+  "elapsed_minutes": 148.2
+}

@@ -1,0 +1,10 @@
+{
+  "output": "/kaggle/working/pilot/amazon_music_random_shuffled_counts_choice_rerank.jsonl",
+  "sessions_written": 999,
+  "skipped_existing": 0,
+  "second_pass_failures": 0,
+  "context": "context_collab_v3",
+  "top_k": 5,
+  "orders": "rotations",
+  "combine": "mean_logprob"
+}
